@@ -1,0 +1,1178 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório final de QA · Inspemax</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  * { box-sizing: border-box } body { font: 10.5px/1.45 system-ui, 'Segoe UI', sans-serif; color: #1f1f1d; margin: 0 }
+  h1 { font-size: 30px; margin: 0 0 6px } h2 { font-size: 17px; border-top: 3px solid #1f1f1d; padding-top: 8px; margin: 22px 0 10px; break-after: avoid }
+  h2 span { color: #e8321e } h2 small { font-size: 11px; color: #6b6b66; font-weight: 400 }
+  .kicker { color: #e8321e; letter-spacing: .14em; font-size: 10px; font-weight: 700 }
+  .capa { border-bottom: 3px solid #1f1f1d; padding-bottom: 14px; margin-bottom: 8px }
+  .meta { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #1f1f1d; margin-top: 12px }
+  .meta div { padding: 8px 10px; border-right: 1px solid #ccc } .meta div:last-child { border: 0 } .meta b { display: block; font-size: 9px; letter-spacing: .1em; color: #6b6b66 }
+  .nums { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0 } .nums div { border: 1px solid #ccc; padding: 6px 8px } .nums b { font-size: 18px; display: block }
+  .card { border: 1px solid #1f1f1d; margin: 0 0 10px; break-inside: avoid } .card.curto { border-color: #bbb }
+  .card h3 { margin: 0; padding: 7px 9px; border-bottom: 1px solid #ccc; font-size: 11.5px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap }
+  .tag { border: 1px solid #e8321e; color: #e8321e; padding: 1px 5px; font-size: 9px; letter-spacing: .08em }
+  .sev { padding: 1px 5px; font-size: 9px; letter-spacing: .08em; border: 1px solid #1f1f1d } .s-CRÍTICA { background: #e8321e; color: #fff; border-color: #e8321e } .s-ALTA { color: #e8321e; border-color: #e8321e } .s-BAIXA { color: #6b6b66; border-color: #ccc }
+  table { width: 100%; border-collapse: collapse } th { width: 82px; text-align: left; vertical-align: top; color: #6b6b66; font-size: 8.5px; letter-spacing: .08em; text-transform: uppercase; padding: 4px 9px; font-weight: 600 }
+  td { padding: 4px 9px 4px 0; vertical-align: top } ol { margin: 0; padding-left: 16px } code { font-size: 8.5px; color: #555 }
+  .thumbs { display: flex; gap: 6px; padding: 0 9px 9px } .thumbs img { max-width: 48%; max-height: 190px; object-fit: contain; object-position: top; border: 1px solid #ccc }
+  .os th, .os td, .cob th, .cob td { border: 1px solid #ccc; padding: 4px 6px; font-size: 9.5px; text-transform: none; letter-spacing: 0; color: #1f1f1d; width: auto }
+  .os thead th, .cob thead th { background: #1f1f1d; color: #fff; font-size: 8.5px; letter-spacing: .08em; text-transform: uppercase }
+  ul { margin: 4px 0; padding-left: 18px } li { margin: 2px 0 } .top li { margin-bottom: 6px } .vazio { color: #6b6b66 }
+</style></head><body>
+<div class="capa">
+  <div class="kicker">RELATÓRIO FINAL DE QA · INSPEMAX</div>
+  <h1>Teste exploratório e operacional</h1>
+  <div>Ambiente de desenvolvimento (app-dev, portal-dev, field-dev) · execução em 17/11/2026 · relatório gerado em 18/11/2026. Documento confidencial (Termo de Participação, cláusula 4).</div>
+  <div class="meta"><div><b>SISTEMA</b>Inspemax · app v0.1.320 · portal v0.0.287 · API v0.0.1211</div><div><b>ROTEIRO</b>15 OS · RT, UT e MT · 2 clientes, 2 prestadoras</div><div><b>ACHADOS</b>103 · 57 cenários · 6 contas</div></div>
+</div>
+
+<section><h2><span>01</span> · Resumo</h2>
+<p>O cadastro, a ativação das contas, a abertura de solicitações, o aceite pela prestadora, o planejamento e a execução do relatório no app de campo (inclusive sem sinal) funcionam. O isolamento entre empresas se manteve em todos os testes por URL. Porém <b>nenhuma das 15 OS chega à entrega ao cliente</b>: as 10 executáveis param em "Em execução" porque a inspeção não pode receber equipamento, e as 5 de radiografia (RT) não podem nem ser abertas, pois a técnica não está habilitada. A etapa de aprovação pelo Responsável Técnico e a aprovação/encerramento pelo cliente não puderam ser exercidas.</p>
+<p><b>Os três problemas mais graves:</b></p>
+<ol class="top">
+  <li><b>BUG-15 (crítica)</b> — não existem tipos de equipamento: a prestadora não cadastra equipamento, a inspeção fica com pendência e nenhuma OS avança para revisão/entrega.</li>
+  <li><b>BUG-23 (crítica)</b> — a recuperação de senha do app deixa o usuário sem acesso: a senha antiga é invalidada na hora e a senha temporária enviada por e-mail não entra, porque não existe a tela de troca obrigatória. Junto com o BUG-24, qualquer pessoa que saiba o e-mail de um usuário consegue tirar o acesso dele.</li>
+  <li><b>BUG-12 (alta)</b> — os dados da solicitação mudam de campo no caminho (Ativo vira "Projeto", Área vira "Componente"), contaminando a OS, os títulos das inspeções no app de campo e a coluna "técnica" no portal.</li>
+</ol>
+<p>Também são bugs altos: senha temporária enviada em texto por e-mail (BUG-24), links dos e-mails do ambiente de teste apontando para produção (BUG-19), datas da OS que recuam um dia e divergem entre app web e app de campo (BUG-14/BUG-17), RT inexistente para o cliente (BUG-11) e perfil Responsável Técnico com o menu de administrador (BUG-20). Entre os achados de texto, o mais relevante é o portal do Cliente 1 inteiro em inglês, apesar do cadastro em português (TRA-08).</p>
+</section>
+
+<section><h2><span>02</span> · Números</h2>
+<div class="nums"><div><b>30</b>Bug</div><div><b>37</b>Inconsistência</div><div><b>19</b>Tradução</div><div><b>9</b>Digitação</div><div><b>8</b>Melhoria</div></div>
+<div class="nums"><div><b>2</b>Bugs CRÍTICA</div><div><b>7</b>Bugs ALTA</div><div><b>18</b>Bugs MÉDIA</div><div><b>3</b>Bugs BAIXA</div><div><b>30</b>Bugs no total</div></div>
+<p>Tipos e severidades seguem a seção 7 da proposta: <b>só bugs recebem severidade</b>. Inconsistências, erros de tradução e de digitação trazem uma <i>prioridade sugerida</i>, que serve só para ordenar a correção. "Tradução" e "Digitação" foram separadas a pedido, para listar erros de texto e de idioma; pela seção 7 da proposta, entrariam como bugs de severidade BAIXA, já que não afetam o funcionamento.</p>
+</section>
+
+<section><h2><span>03</span> · Bugs críticos e altos <small>9</small></h2>
+<div class="card ">
+  <h3><span class="tag">BUG-15</span><span class="sev s-CRÍTICA">CRÍTICA</span><span>Não há tipos de equipamento: prestadora não cadastra equipamento e nenhuma inspeção pode avançar</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>App de campo</td></tr><tr><th>Perfil</th><td>Prestadora 1 / 2</td></tr><tr><th>OS</th><td>OS-02, 03, 05, 06, 08, 09, 11, 12</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · /equipamentos</td></tr>
+    <tr><th>Passos</th><td><ol><li>Equipamentos → Novo Equipamento</li><li>Abrir o campo 'Tipo *'</li><li>Tentar planejar a inspeção (etapa 2 Equipamento) e executar no app de campo</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Lista de tipos (ex.: aparelho de UT, yoke de MT) para cadastrar o equipamento e vinculá-lo à inspeção</td></tr><tr><th>Obtido</th><td>Lista 'Tipo *' vazia nas duas prestadoras (sem erro de API). Inspeção fica com pendência 'Equipamento da prestadora'; o relatório de campo é salvo e sincronizado, mas a inspeção continua 'Em planejamento' e a OS para em 'Em execução 57% · Inspeção ainda está ativa'. Nenhuma OS chega à revisão/entrega ao cliente</td></tr><tr><th>Frequência</th><td>Sempre</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/cadastros/equipamentos-p1/03-UT-QA-P1-tipo-aberto.png</code><br><code>evidencias/cadastros/equipamentos-p2/03-UT-QA-P2-tipo-aberto.png</code><br><code>evidencias/os/OS-02-app-apos-campo/02-os.png</code></td></tr>
+  </table>
+  <div class="thumbs"><img src="file:///C:/projetos/run-box-cliente-1/evidencias/cadastros/equipamentos-p1/03-UT-QA-P1-tipo-aberto.png"><img src="file:///C:/projetos/run-box-cliente-1/evidencias/cadastros/equipamentos-p2/03-UT-QA-P2-tipo-aberto.png"></div>
+</div>
+<div class="card ">
+  <h3><span class="tag">BUG-23</span><span class="sev s-CRÍTICA">CRÍTICA</span><span>Recuperação de senha do app deixa o usuário sem acesso: senha antiga é invalidada e a senha temporária não entra (falta a tela de troca obrigatória)</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Prestadora 1 (Responsável Técnico)</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · POST /Auth/forgot-password e /Auth/login</td></tr>
+    <tr><th>Passos</th><td><ol><li>app-dev → Forgot password? → informar o e-mail → Send</li><li>Tentar entrar com a senha antiga</li><li>Entrar com a senha temporária recebida por e-mail</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Entrar com a senha temporária e cair na tela de troca obrigatória; a senha antiga só deixaria de valer depois da troca</td></tr><tr><th>Obtido</th><td>Senha antiga passa a dar 401 'Usuário ou Senha incorreta!' logo após o pedido. Com a temporária, a API responde 200 com mustChangePassword=true, mas a tela fica em /login sem mensagem por 20 s. A conta do Responsável Técnico ficou bloqueada</td></tr><tr><th>Frequência</th><td>1 de 1 (conta bloqueada; não repetido para não bloquear outra)</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/recuperacao-senha/1-pedir/03-app.png</code><br><code>evidencias/recuperacao-senha/3-app-troca/01-senha-antiga.png</code><br><code>evidencias/recuperacao-senha/4-app-login-temporaria/03-apos-20s.png</code><br><code>evidencias/recuperacao-senha/4-app-login-temporaria/resposta-login.txt</code></td></tr>
+  </table>
+  <div class="thumbs"><img src="file:///C:/projetos/run-box-cliente-1/evidencias/recuperacao-senha/1-pedir/03-app.png"><img src="file:///C:/projetos/run-box-cliente-1/evidencias/recuperacao-senha/3-app-troca/01-senha-antiga.png"></div>
+</div>
+<div class="card ">
+  <h3><span class="tag">BUG-11</span><span class="sev s-ALTA">ALTA</span><span>Cliente não consegue pedir Radiografia (RT): técnica não aparece na solicitação</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Cliente 1 / Cliente 2</td></tr><tr><th>OS</th><td>OS-01, OS-04, OS-07, OS-10</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287</td></tr>
+    <tr><th>Passos</th><td><ol><li>Portal → Request work order</li><li>Preencher a etapa 1 e avançar</li><li>Ver 'NDT technique(s)' na etapa 2</li></ol></td></tr>
+    <tr><th>Esperado</th><td>RT disponível (a prestadora lista 'Radiografia' no próprio Dashboard)</td></tr><tr><th>Obtido</th><td>Só MT, PT e UT, com as duas prestadoras. As 4 OS de RT abertas por cliente ficam impedidas. Causa provável: em Configurações a prestadora só tem MT/PT/UT como técnicas ativas (RT não contratada no plano) — depende do Backoffice</td></tr><tr><th>Frequência</th><td>Sempre</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/os/solicitacoes-c1-p1/04-OS-01-sem-RT.png</code><br><code>evidencias/mapeamento/app-prestadora1/02-Dashboard.png</code></td></tr>
+  </table>
+  <div class="thumbs"><img src="file:///C:/projetos/run-box-cliente-1/evidencias/os/solicitacoes-c1-p1/04-OS-01-sem-RT.png"><img src="file:///C:/projetos/run-box-cliente-1/evidencias/mapeamento/app-prestadora1/02-Dashboard.png"></div>
+</div>
+<div class="card ">
+  <h3><span class="tag">BUG-12</span><span class="sev s-ALTA">ALTA</span><span>Dados da solicitação chegam à prestadora com rótulos trocados (Ativo vira Projeto, Área vira Componente)</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Cliente 1</td></tr><tr><th>OS</th><td>OS-02</td></tr><tr><th>Ambiente</th><td>portal-dev · API POST /api/portal/service-requests/drafts</td></tr>
+    <tr><th>Passos</th><td><ol><li>Cliente: Asset tag=TAG-OS-02, Asset / Component=&quot;Vaso de pressão OS-02&quot;, Area / Sector=&quot;Área de testes QA&quot;</li><li>Enviar (SOL-2026-0001)</li><li>Prestadora 1: Fila de OS → SOL-2026-0001 → Escopo solicitado</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Componente/Ativo = &quot;Vaso de pressão OS-02&quot;; Área/Setor = &quot;Área de testes QA&quot;</td></tr><tr><th>Obtido</th><td>Prestadora vê Projeto=&quot;Vaso de pressão OS-02&quot; e Componente=&quot;Área de testes QA&quot;; não existe campo Área. A lista da fila mostra o &quot;Projeto&quot; no lugar do ativo. Também: tipo &quot;Inspection / verification&quot; aparece como &quot;Verificação de inspeção&quot; e termos como &quot;Sim · 1.0&quot; (cliente aceitou versão 2026-08)</td></tr><tr><th>Frequência</th><td>8 de 8 solicitações</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/os/solicitacoes-c1-p1/05-OS-02-etapa1.png</code><br><code>evidencias/mapeamento/fila-p1/03-solicitacao-0001.png</code><br><code>evidencias/os/solicitacoes-c1-p1/api.log</code></td></tr>
+  </table>
+  <div class="thumbs"><img src="file:///C:/projetos/run-box-cliente-1/evidencias/os/solicitacoes-c1-p1/05-OS-02-etapa1.png"><img src="file:///C:/projetos/run-box-cliente-1/evidencias/mapeamento/fila-p1/03-solicitacao-0001.png"></div>
+</div>
+<div class="card ">
+  <h3><span class="tag">BUG-14</span><span class="sev s-ALTA">ALTA</span><span>Data limite da OS recua 1 dia ao salvar o planejamento</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Prestadora 1 / 2</td></tr><tr><th>OS</th><td>OS-02, 03, 05, 06, 08, 09, 11, 12</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · PATCH /api/ServiceOrder/{id}/planning · navegador em UTC-3</td></tr>
+    <tr><th>Passos</th><td><ol><li>Aceitar solicitação com Prazo 15/12/2026 17:00</li><li>Lista de OS mostra 15/12/2026</li><li>Continuar Planejamento → preencher EPI/Turno/Hospedagem/Mobilização → Continuar planejamento</li><li>Ver a lista de OS</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Prazo continua 15/12/2026</td></tr><tr><th>Obtido</th><td>Prazo passa a 14/12/2026 nas 8 OS (provável conversão de fuso horário/meia-noite UTC)</td></tr><tr><th>Frequência</th><td>8 de 8</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/os/aceite-p1-OS-02/03-OS-02-apos-aceite.png</code><br><code>evidencias/os/planejamento-p1/04-OS-02-salvo.png</code></td></tr>
+  </table>
+  <div class="thumbs"><img src="file:///C:/projetos/run-box-cliente-1/evidencias/os/aceite-p1-OS-02/03-OS-02-apos-aceite.png"><img src="file:///C:/projetos/run-box-cliente-1/evidencias/os/planejamento-p1/04-OS-02-salvo.png"></div>
+</div>
+<div class="card ">
+  <h3><span class="tag">BUG-17</span><span class="sev s-ALTA">ALTA</span><span>Datas da OS divergem entre o app web e o app de campo (fuso horário)</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>OS</th><td>OS-02</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 x field-dev</td></tr>
+    <tr><th>Passos</th><td><ol><li>Aceitar com início 18/11/2026 08:00 e prazo 15/12/2026 17:00</li><li>Completar planejamento</li><li>Comparar app web e app de campo</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Mesmas datas nos dois sistemas</td></tr><tr><th>Obtido</th><td>App web: Data Limite 14/12/2026 21:00 e Início Previsto 17/11/2026. App de campo: prazo 15/12/2026 e período 18/11/2026</td></tr><tr><th>Frequência</th><td>1 de 1 (OS-02 comparada nos dois apps)</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/os/OS-02-app-apos-campo/02-os.png</code><br><code>evidencias/field/OS-02-iniciar/01-os.png</code></td></tr>
+  </table>
+  <div class="thumbs"><img src="file:///C:/projetos/run-box-cliente-1/evidencias/os/OS-02-app-apos-campo/02-os.png"><img src="file:///C:/projetos/run-box-cliente-1/evidencias/field/OS-02-iniciar/01-os.png"></div>
+</div>
+<div class="card ">
+  <h3><span class="tag">BUG-19</span><span class="sev s-ALTA">ALTA</span><span>Botão 'Abrir no Inspemax' dos e-mails do ambiente de teste leva para PRODUÇÃO (app.inspemax.com) e não abre a OS</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Navegação geral</td></tr><tr><th>Perfil</th><td>Prestadora 1 / 2</td></tr><tr><th>Ambiente</th><td>E-mails 'Nova OS atribuída' / 'Nova inspeção atribuída' do ambiente dev</td></tr>
+    <tr><th>Passos</th><td><ol><li>Aceitar uma solicitação ou criar OS/inspeção no app-dev</li><li>Abrir o e-mail 'Nova OS atribuída' e verificar o link do botão</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Link para https://app-dev.inspemax.com/… direto na OS/inspeção citada</td></tr><tr><th>Obtido</th><td>https://app.inspemax.com/ (produção, página inicial) nos 12 e-mails recebidos</td></tr><tr><th>Frequência</th><td>12 de 12</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/onboarding-email/06-nova-os-atribuida.jpg</code><br><code>evidencias/onboarding-email/07-nova-inspecao-atribuida.jpg</code><br><code>evidencias/onboarding-email/emails-inspemax-17-11-2026.txt</code></td></tr>
+  </table>
+  <div class="thumbs"><img src="file:///C:/projetos/run-box-cliente-1/evidencias/onboarding-email/06-nova-os-atribuida.jpg"><img src="file:///C:/projetos/run-box-cliente-1/evidencias/onboarding-email/07-nova-inspecao-atribuida.jpg"></div>
+</div>
+<div class="card ">
+  <h3><span class="tag">BUG-20</span><span class="sev s-ALTA">ALTA</span><span>Perfil Responsável Técnico vê o mesmo menu do Administrador (Usuários, Novo Usuário, Nova Ordem, Auditoria, Configurações)</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Perfis e permissões</td></tr><tr><th>Perfil</th><td>Prestadora 1 (Responsável Técnico)</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320</td></tr>
+    <tr><th>Passos</th><td><ol><li>Administrador convida usuário com perfil 'Responsável Técnico'</li><li>Ativar pelo e-mail e entrar no app</li><li>Comparar o menu com o do administrador</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Menu e ações conforme o perfil (RT: revisar/assinar relatórios)</td></tr><tr><th>Obtido</th><td>Mesmos 12 itens e botões do administrador; a lista de OS do RT vem vazia ('Ordens de serviços (0)') enquanto o administrador tem 5</td></tr><tr><th>Frequência</th><td>1 de 1</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/app-prestadora1rt/08-Usua_rios.png</code><br><code>evidencias/mapeamento/app-prestadora1rt/12-Auditoria.png</code><br><code>evidencias/mapeamento/app-prestadora1rt/04-Ordens_de_Servic_o.png</code></td></tr>
+  </table>
+  <div class="thumbs"><img src="file:///C:/projetos/run-box-cliente-1/evidencias/mapeamento/app-prestadora1rt/08-Usua_rios.png"><img src="file:///C:/projetos/run-box-cliente-1/evidencias/mapeamento/app-prestadora1rt/12-Auditoria.png"></div>
+</div>
+<div class="card ">
+  <h3><span class="tag">BUG-24</span><span class="sev s-ALTA">ALTA</span><span>App envia a senha temporária em texto no e-mail e troca a senha de qualquer conta só com o endereço de e-mail</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Prestadora (qualquer usuário)</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · e-mail &quot;Inspemax - Recuperação de senha&quot;</td></tr>
+    <tr><th>Passos</th><td><ol><li>Pedir &quot;Forgot password?&quot; informando o e-mail de outra pessoa</li><li>Ver o e-mail recebido</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Link de redefinição de uso único e com prazo (como o portal faz com token); a senha atual continua válida até a pessoa confirmar</td></tr><tr><th>Obtido</th><td>E-mail traz 'Sua senha temporária é: ••••' em texto e a senha atual é invalidada na hora. Qualquer um que saiba o e-mail de um usuário consegue tirar o acesso dele (a mensagem 'Se o email estiver cadastrado, uma nova senha será enviada' não pede confirmação)</td></tr><tr><th>Frequência</th><td>1 de 1</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/onboarding-email/10-recuperacao-app-senha-temporaria.jpg</code><br><code>evidencias/recuperacao-senha/3-app-troca/01-senha-antiga.png</code></td></tr>
+  </table>
+  <div class="thumbs"><img src="file:///C:/projetos/run-box-cliente-1/evidencias/onboarding-email/10-recuperacao-app-senha-temporaria.jpg"><img src="file:///C:/projetos/run-box-cliente-1/evidencias/recuperacao-senha/3-app-troca/01-senha-antiga.png"></div>
+</div></section>
+<section><h2><span>04</span> · Bugs médios e baixos <small>21</small></h2>
+<div class="card curto">
+  <h3><span class="tag">BUG-01</span><span class="sev s-MÉDIA">MÉDIA</span><span>Campo obrigatório 'Tipo de documento empresarial' some no cadastro em português</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Prestadora (cadastro)</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320</td></tr>
+    <tr><th>Passos</th><td><ol><li>Abrir app-dev /register-company</li><li>Comparar os campos em EN, ES e PT</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Mesmos campos nos três idiomas</td></tr><tr><th>Obtido</th><td>EN/ES mostram 'Business document type *' / 'Tipo de documento empresarial *' (obrigatório); em PT o campo não aparece. Em EN/ES o campo é texto livre, sem lista de opções</td></tr><tr><th>Frequência</th><td>Sempre</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/app-idiomas/02-criar-conta-es.png</code><br><code>evidencias/mapeamento/app-idiomas/05-criar-conta-pt.png</code><br><code>evidencias/mapeamento/app-telas/02-criar-conta-en.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">BUG-02</span><span class="sev s-MÉDIA">MÉDIA</span><span>Cadastro da prestadora aceita CNPJ com dígito verificador inválido</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Prestadora (cadastro)</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · Chromium desktop</td></tr>
+    <tr><th>Passos</th><td><ol><li>app-dev /register-company (PT)</li><li>Preencher Documento empresarial com 11.111.111/1111-11 e demais campos válidos</li><li>Enviar para análise</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Erro no campo: CNPJ inválido</td></tr><tr><th>Obtido</th><td>Campo não é marcado; só o e-mail inválido aparece em vermelho. No portal (/signup) o mesmo CNPJ também não é marcado</td></tr><tr><th>Frequência</th><td>Sempre</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/cadastro/prestadora1/03-invalidos.png</code><br><code>evidencias/cadastro/cliente1/03-invalidos.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">BUG-04</span><span class="sev s-MÉDIA">MÉDIA</span><span>Portal diz 'Preencha todos os campos obrigatórios' quando todos estão preenchidos mas com e-mail/CNPJ inválidos</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Cliente (cadastro)</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287</td></tr>
+    <tr><th>Passos</th><td><ol><li>portal-dev /signup</li><li>Preencher todos os campos, com e-mail 'email-invalido@' e CNPJ 11.111.111/1111-11</li><li>Clicar Solicitar acesso</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Mensagem indicando o campo com problema (e-mail inválido) e o campo destacado</td></tr><tr><th>Obtido</th><td>Mensagem genérica de campos vazios, nenhum campo destacado — o usuário não sabe o que corrigir</td></tr><tr><th>Frequência</th><td>Sempre</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/cadastro/cliente1/03-invalidos.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">BUG-05</span><span class="sev s-MÉDIA">MÉDIA</span><span>Reenvio do cadastro com mesmo CNPJ/e-mail retorna erro genérico 400 sem orientação</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Prestadora (cadastro)</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · API /api/provider-onboarding/self-registration</td></tr>
+    <tr><th>Passos</th><td><ol><li>Cadastrar a prestadora (CNPJ 48.213.907/0001-65, e-mail …+inspemax-p1)</li><li>Repetir o mesmo cadastro</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Mensagem que o cadastro já está em análise (como faz o portal do cliente: 'Esta confirmação é igual para empresas novas ou já cadastradas')</td></tr><tr><th>Obtido</th><td>Tela: 'Não foi possível enviar o cadastro. Confira os dados e tente novamente.' API: 400 'Entre em contato por e-mail com o Backoffice' — sem e-mail de contato na tela. Comportamento diferente do portal (inconsistência)</td></tr><tr><th>Frequência</th><td>1 de 1</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/cadastro/prestadora1/05-resultado.png</code><br><code>evidencias/cadastro/prestadora1/api.log</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">BUG-06</span><span class="sev s-MÉDIA">MÉDIA</span><span>Botão 'Ativar empresa' fica abaixo da dobra e a página não rola</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Cliente (ativação)</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287 · Chromium 1366x800</td></tr>
+    <tr><th>Passos</th><td><ol><li>Abrir o link 'Ativar empresa' do e-mail em tela 1366x800</li><li>Errar a senha uma vez (aparece a caixa de erro)</li><li>Tentar rolar até o botão 'Ativar empresa'</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Página rola e o botão fica acessível</td></tr><tr><th>Obtido</th><td>Altura do documento travada em 800px; o botão fica fora da tela e não é clicável. Só deu para ativar apertando Enter no campo 'Confirme a senha'</td></tr><tr><th>Frequência</th><td>3 de 4 tentativas (Cliente 1 ativou; Cliente 2 falhou nas 3)</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/ativacao/cliente2/05-botao-inacessivel.png</code><br><code>evidencias/ativacao/cliente2-tentativa1/04-senhas-diferentes.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">BUG-08</span><span class="sev s-MÉDIA">MÉDIA</span><span>Dashboard mostra números que se contradizem</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Relatórios</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · /dashboard</td></tr>
+    <tr><th>Passos</th><td><ol><li>Entrar como Prestadora 1 sem nenhuma OS</li><li>Ver os cartões do Dashboard</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Indicadores coerentes entre si</td></tr><tr><th>Obtido</th><td>'Clientes monitorados 2' e o cartão 'Clientes 0'; cartão 'Inspeções 2' enquanto Pendentes/Em andamento/Em revisão/Concluídos = 0 e 'Ordens de Serviço 0'</td></tr><tr><th>Frequência</th><td>1 de 1</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/app-prestadora1/02-Dashboard.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">BUG-10</span><span class="sev s-MÉDIA">MÉDIA</span><span>Unidade/planta aceita CEP, número e fuso horário com texto livre</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Cadastros</td></tr><tr><th>Perfil</th><td>Cliente 1</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287 · API POST /api/portal/units</td></tr>
+    <tr><th>Passos</th><td><ol><li>Units / Plants → New unit / plant</li><li>Preencher Number='Planta QA Cliente 1', Postal code='QA-C1-U1', Time zone='Planta QA Cliente 1'</li><li>Save unit</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Validação: número numérico/‘S/N’, CEP 00000-000, fuso de uma lista</td></tr><tr><th>Obtido</th><td>API devolve 201 e a unidade QA-C1-U1 fica ativa com dados inválidos (não pode ser excluída, só desativada)</td></tr><tr><th>Frequência</th><td>1 de 1</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/cadastros/unidade-cliente1/05-preenchido.png</code><br><code>evidencias/cadastros/unidade-cliente1/06-resultado.png</code><br><code>evidencias/cadastros/unidade-cliente1/api.log</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">BUG-13</span><span class="sev s-MÉDIA">MÉDIA</span><span>Diálogo 'Aceitar' abre com Responsável vazio ('—') mesmo havendo um único usuário</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>OS</th><td>OS-02</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320</td></tr>
+    <tr><th>Passos</th><td><ol><li>Fila de OS → solicitação → ⋮ → Aceitar</li><li>Preencher datas e clicar Aceitar</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Responsável pré-selecionado (só existe o administrador) ou erro antes de liberar o botão</td></tr><tr><th>Obtido</th><td>Campo obrigatório vem '—'; só depois do clique aparece 'Este campo é obrigatório.' A 1ª tentativa de aceite não salvou</td></tr><tr><th>Frequência</th><td>Sempre</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/os/aceite-p1-OS-02/03-OS-02-apos-aceite.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">BUG-16</span><span class="sev s-MÉDIA">MÉDIA</span><span>Campo obrigatório 'Espessura (mm) *' do planejamento da inspeção não é exigido (API recebe clearFields: thickness)</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>OS</th><td>OS-02, OS-03</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320</td></tr>
+    <tr><th>Passos</th><td><ol><li>OS → inspeção → Continuar planejamento</li><li>Deixar 'Espessura (mm) *' vazio e salvar</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Bloquear o salvamento até informar a espessura</td></tr><tr><th>Obtido</th><td>Salva com PATCH 200 e clearFields ['providerEquipmentId','thickness']; a pendência só aparece depois no app de campo</td></tr><tr><th>Frequência</th><td>10 de 10 planejamentos de inspeção</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/os/plan-inspecao-p1/api.log</code><br><code>evidencias/field/relatorio-OS-03-offline/01-etapa-1.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">BUG-18</span><span class="sev s-MÉDIA">MÉDIA</span><span>'Endereço / Filial' é obrigatório na Nova Ordem, mas não tem asterisco nem mensagem</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Prestadora 1 / 2</td></tr><tr><th>OS</th><td>OS-14, OS-15</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · Nova Ordem</td></tr>
+    <tr><th>Passos</th><td><ol><li>Ordens de Serviço → Nova Ordem</li><li>Preencher todos os campos com * para um cliente sem unidade</li><li>Criar Ordem de Serviço</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Campo marcado como obrigatório e mensagem 'Cadastre uma unidade para este cliente'</td></tr><tr><th>Obtido</th><td>Nada acontece; o formulário fica inválido em targetCustomerAddressId sem aviso. Com o formulário vazio o botão também não mostra nenhum erro</td></tr><tr><th>Frequência</th><td>Sempre</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/os/OS-14-nova-ordem-p1/02-salvar-vazio.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">BUG-21</span><span class="sev s-MÉDIA">MÉDIA</span><span>Limite de usuários do plano (1) não é aplicado: 2º usuário convidado e ativado</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Perfis e permissões</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · Configurações / Usuários</td></tr>
+    <tr><th>Passos</th><td><ol><li>Configurações: 'Plano Gratuito · LIMITE DE USUÁRIOS 1'</li><li>Usuários → Novo Usuário (perfil Responsável Técnico) → Cadastrar</li><li>Aceitar o convite</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Aviso de limite do plano, ou limite coerente com os 6 perfis oferecidos</td></tr><tr><th>Obtido</th><td>POST /Invite 201 'Usuário cadastrado com sucesso!', convite aceito e login feito — 2 usuários ativos num plano de 1</td></tr><tr><th>Frequência</th><td>1 de 1</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/perfis-app-p1/02-configuracoes.png</code><br><code>evidencias/perfis/prestadora1/05-novo-usuario-resultado.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">BUG-22</span><span class="sev s-MÉDIA">MÉDIA</span><span>Convite de usuário fica em 'Sending...' sem retorno e gera 2 e-mails de convite</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Perfis e permissões</td></tr><tr><th>Perfil</th><td>Cliente 1 (administrador)</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287 · Users → Invite user</td></tr>
+    <tr><th>Passos</th><td><ol><li>Users → Invite user → nome, e-mail, perfil Operator → Send invitation</li><li>Aguardar ~5 s (botão em 'Sending...') e repetir</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Confirmação em poucos segundos; repetir não deveria reenviar sem avisar</td></tr><tr><th>Obtido</th><td>1ª tentativa fica 'Sending...' e a lista mostra 'Pending invitations 0'; o e-mail chegou mesmo assim (14:26). A 2ª tentativa reenviou outro convite (14:27). O token antigo foi invalidado corretamente</td></tr><tr><th>Frequência</th><td>1 de 1</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/onboarding-email/09-convite-operator-cliente1.jpg</code><br><code>evidencias/perfis/cliente1-convite-c1op/05-resultado.png</code><br><code>evidencias/perfis/ativacao-C1op/01-token-antigo-abertura.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">BUG-25</span><span class="sev s-MÉDIA">MÉDIA</span><span>Solicitação aceita data desejada no passado</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Cliente 2</td></tr><tr><th>OS</th><td>extra (fora das 15)</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287 · Solicitar OS</td></tr>
+    <tr><th>Passos</th><td><ol><li>Solicitar OS → etapa 1 com Data desejada = 10/01/2026</li><li>Clicar Próximo</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Bloquear ou avisar: data desejada no passado</td></tr><tr><th>Obtido</th><td>Avança para a etapa 2 sem aviso (a Nova Ordem da prestadora, ao contrário, recusa prazo no passado na API)</td></tr><tr><th>Frequência</th><td>1 de 1</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/gaps/solicitacao-anexo/1-cliente/03-data-passada.png</code><br><code>evidencias/gaps/solicitacao-anexo/1-cliente/04-apos-next-data-passada.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">BUG-26</span><span class="sev s-MÉDIA">MÉDIA</span><span>Campos da solicitação sem limite na tela: a API recusa acima do limite (TAG 100, Ativo 512, Área 256, Norma 256, Descrição 4.096) com erro genérico</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Cliente 2</td></tr><tr><th>Ambiente</th><td>portal-dev · POST /api/portal/service-requests/drafts</td></tr>
+    <tr><th>Passos</th><td><ol><li>Solicitar OS → preencher TAG/Ativo/Área/Norma com 600 caracteres e Descrição com 5.238</li><li>Enviar</li><li>Reenviar exatamente no limite informado pela API</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Limite e contador no campo (4.096), ou mensagem dizendo qual campo passou do tamanho</td></tr><tr><th>Obtido</th><td>Nenhum campo de texto da solicitação tem maxlength (todos aceitaram 4.999 caracteres). A API recusa com 400 e lista o limite de cada campo ('TagId … maximum length of 100', 'Project … 512', 'Component … 256', 'Standard … 256', 'Reason … 4096'), mas a tela mostra só 'Não foi possível enviar a solicitação.' No limite exato tudo chega inteiro à prestadora (SOL-2026-0007, marcador -FIM preservado)</td></tr><tr><th>Frequência</th><td>3 de 3 envios acima do limite</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/gaps/solicitacao-texto-acima-limite/1-cliente/08-enviada.png</code><br><code>evidencias/gaps/solicitacao-texto-acima-limite/1-cliente/api.log</code><br><code>evidencias/limites/resultado.json</code><br><code>evidencias/limites/envio/tentativas.json</code><br><code>evidencias/limites/envio/cliente/03-tentativa-1.png</code><br><code>evidencias/limites/envio/prestadora/02-detalhe.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">BUG-27</span><span class="sev s-MÉDIA">MÉDIA</span><span>Nova Ordem recusada pela API não mostra o motivo (prazo no passado, término antes do início, descrição obrigatória)</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Prestadora 2</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · Nova Ordem · POST /api/ServiceOrder</td></tr>
+    <tr><th>Passos</th><td><ol><li>Nova Ordem com Data Limite 05/01/2026, Início 25/11 e Término 20/11, sem Descrição</li><li>Criar Ordem de Serviço</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Mensagens nos campos: prazo no passado, término antes do início, descrição obrigatória (com asterisco)</td></tr><tr><th>Obtido</th><td>API 400 com 'A data de vencimento não pode estar no passado', 'A data de término prevista deve ser maior ou igual à de início' e 'A descrição é obrigatória'; a tela não mostra nada e 'Descrição' não tem asterisco</td></tr><tr><th>Frequência</th><td>1 de 1</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/gaps/nova-ordem-datas-p2/02-preenchido-datas-invalidas.png</code><br><code>evidencias/gaps/nova-ordem-datas-p2/03-resultado.png</code><br><code>evidencias/gaps/nova-ordem-datas-p2/api.log</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">BUG-28</span><span class="sev s-MÉDIA">MÉDIA</span><span>Dados técnicos não chegam ao inspetor: 'Extensão da inspeção', motivo da solicitação e WPS/EPS somem antes do app de campo</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>App de campo</td></tr><tr><th>Perfil</th><td>Cliente 1 → Prestadora 1 (inspetor)</td></tr><tr><th>OS</th><td>OS-02</td></tr><tr><th>Ambiente</th><td>portal-dev → app-dev → field-dev</td></tr>
+    <tr><th>Passos</th><td><ol><li>Cliente: Extensão = '100% das soldas', Descrição = '[QA Runbox] OS-02 …'</li><li>Prestadora: WPS/EPS = 'WPS-QA-OS-02' no planejamento</li><li>Inspetor abre a inspeção no app de campo (etapa 1 Resumo)</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Inspetor vê extensão, motivo e WPS para executar o ensaio</td></tr><tr><th>Obtido</th><td>Fila mostra 'Extensão da inspeção 100% das soldas' e o Motivo; a OS não mostra a extensão; o app de campo mostra Obra/Projeto, Componente, TAG, Desenho e Normas, mas não extensão, motivo nem WPS. O portal também não mostra o motivo no detalhe da OS</td></tr><tr><th>Frequência</th><td>1 de 1 (rastreio da OS-02)</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/fila-p1/03-solicitacao-0001.png</code><br><code>evidencias/os/OS-02-app-apos-campo/02-os.png</code><br><code>evidencias/field/relatorio-mapa-OS-02/01-etapa-1.png</code><br><code>qa/chave-valor.json</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">BUG-29</span><span class="sev s-MÉDIA">MÉDIA</span><span>Campos numéricos do relatório de campo aceitam letras, negativos e valores absurdos, e o relatório pode ser salvo assim</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>App de campo</td></tr><tr><th>Perfil</th><td>Prestadora 1 (inspetor)</td></tr><tr><th>OS</th><td>OS-14</td></tr><tr><th>Ambiente</th><td>field-dev · Pixel 7 emulado · inspeção UT etapa 4</td></tr>
+    <tr><th>Passos</th><td><ol><li>App de campo → INS-2026-0005-1 (UT) → etapa 4 Execução</li><li>Digitar '-5', 'abc', '1e9', '12,7' e '99999999999' em Espessura nominal, Diâmetro externo e Temperatura da peça</li><li>Seguir até a Revisão</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Só números, faixa válida (espessura e diâmetro &gt; 0), vírgula decimal aceita, mensagem no campo e bloqueio no envio</td></tr><tr><th>Obtido</th><td>Espessura nominal (campo numérico, mín. 0): '-5' fica inválido sem mensagem, '1e9' vira 1.000.000.000 e '99999999999' é aceito. Diâmetro externo e Temperatura são campos de texto: aceitam 'abc', '1e9' e '12,7'. Com -5 em tudo, 'Salvar relatório na fila' continua habilitado</td></tr><tr><th>Frequência</th><td>1 de 1 (não sincronizado)</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/numericos-campo/02-etapa4-valores-invalidos.png</code><br><code>evidencias/numericos-campo/03-revisao-com-negativos.png</code><br><code>evidencias/numericos-campo/resultado.json</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">BUG-30</span><span class="sev s-MÉDIA">MÉDIA</span><span>Portal não salva o idioma escolhido: volta ao idioma da conta ao recarregar ou entrar de novo</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Navegação geral</td></tr><tr><th>Perfil</th><td>Cliente 2 / Operator do Cliente 1</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287 · seletor de idioma do cabeçalho</td></tr>
+    <tr><th>Passos</th><td><ol><li>Portal → seletor do cabeçalho → English (ou Español)</li><li>Navegar pelo menu (funciona)</li><li>Recarregar a página (F5) ou abrir uma tela pelo endereço</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Idioma salvo no perfil (como o app web faz com PUT /User/me/language)</td></tr><tr><th>Obtido</th><td>Troca vale só na sessão da aba: nenhuma chamada à API; ao recarregar volta para 'pt-br' (Cliente 2) ou 'en' (Operator do Cliente 1). Explica por que o Cliente 1 fica preso em inglês (TRA-08) e não há como corrigir pelo portal</td></tr><tr><th>Frequência</th><td>4 de 4 (EN e ES, Cliente 2 e Operator)</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/i18n/portal-c2-troca/03-en-1-mesma-tela.png</code><br><code>evidencias/i18n/portal-c2-troca/05-en-3-apos-recarregar.png</code><br><code>evidencias/i18n/portal-c2-troca/08-es-3-apos-recarregar.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">BUG-03</span><span class="sev s-BAIXA">BAIXA</span><span>Razão social sem limite de caracteres (aceita 300+ caracteres e tags HTML)</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Prestadora / Cliente (cadastro)</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 / portal-dev v0.0.287</td></tr>
+    <tr><th>Passos</th><td><ol><li>Colar 300 'X' + '&lt;b&gt;tag&lt;/b&gt;' em Razão social</li><li>Observar o campo</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Limite de tamanho (maxlength) e mensagem</td></tr><tr><th>Obtido</th><td>Campo aceita tudo sem aviso, nos dois cadastros</td></tr><tr><th>Frequência</th><td>Sempre (2 de 2 cadastros)</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/cadastro/prestadora1/03-invalidos.png</code><br><code>evidencias/cadastro/cliente1/03-invalidos.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">BUG-07</span><span class="sev s-BAIXA">BAIXA</span><span>Mensagem de erro antiga não atualiza ao corrigir a senha</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Cliente (ativação)</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287</td></tr>
+    <tr><th>Passos</th><td><ol><li>Na ativação, digitar senha '123' e confirmar (erro: mínimo 8 caracteres)</li><li>Digitar senha de 16 caracteres e uma confirmação diferente</li><li>Clicar Ativar empresa</li></ol></td></tr>
+    <tr><th>Esperado</th><td>'As senhas não coincidem.'</td></tr><tr><th>Obtido</th><td>Continua 'Use uma senha com pelo menos 8 caracteres.' (no Cliente 1 a mensagem certa apareceu)</td></tr><tr><th>Frequência</th><td>3 de 4 tentativas (Cliente 1 mostrou a mensagem certa; Cliente 2 não, nas 3)</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/ativacao/cliente2-tentativa1/04-senhas-diferentes.png</code><br><code>evidencias/ativacao/cliente1/04-senhas-diferentes.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">BUG-09</span><span class="sev s-BAIXA">BAIXA</span><span>Dashboard estoura a largura da tela em 1366px (conteúdo cortado à direita)</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Bug</td></tr><tr><th>Área</th><td>Navegação geral</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · 1366x800</td></tr>
+    <tr><th>Passos</th><td><ol><li>Abrir /dashboard numa tela de 1366px</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Layout cabe na tela</td></tr><tr><th>Obtido</th><td>Filtros 'Técnica', cartão 'Fluxo de documentos', botão 'Aplicar filtros' e o nome do usuário ficam cortados</td></tr><tr><th>Frequência</th><td>Sempre (1366px)</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/app-prestadora1/02-Dashboard.png</code></td></tr>
+  </table>
+  
+</div></section>
+<section><h2><span>05</span> · Inconsistências <small>37</small></h2>
+<div class="card curto">
+  <h3><span class="tag">INC-01</span><span>Tela de login do portal mostra números operacionais fixos para visitante não autenticado</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Cliente (não logado)</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287</td></tr>
+    <tr><th>Passos</th><td><ol><li>Abrir https://portal-dev.inspemax.com/login sem login</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Login sem dados de operação, ou texto ilustrativo claramente marcado</td></tr><tr><th>Obtido</th><td>Painel 'Status da operação: Online · 18 OS ativas · 06 Laudos pendentes · 03 Alertas críticos' visível para qualquer visitante (aparenta valores fixos)</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/portal/desktop.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-02</span><span>Seletor de idioma existe no app e no 'Solicitar acesso', mas não no login do portal nem no app de campo</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Todos</td></tr><tr><th>Ambiente</th><td>app-dev / portal-dev / field-dev</td></tr>
+    <tr><th>Passos</th><td><ol><li>Comparar /login do app, portal e field</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Mesmo seletor de idioma em todas as telas públicas</td></tr><tr><th>Obtido</th><td>app: bandeiras EN/ES/PT; portal /login e /signup: sem seletor (só 'Idioma do portal' no formulário); /solicitar-acesso: select PT-BR/EN/ES; field: sem opção</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/portal-telas/02-solicitar-acesso.png</code><br><code>evidencias/mapeamento/portal/desktop.png</code><br><code>evidencias/mapeamento/field/desktop.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-03</span><span>Mensagem de validação genérica no cadastro da prestadora</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Prestadora (cadastro)</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320</td></tr>
+    <tr><th>Passos</th><td><ol><li>app-dev /register-company</li><li>Clicar Enviar para análise com o formulário vazio</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Cada campo obrigatório vazio destacado com mensagem própria</td></tr><tr><th>Obtido</th><td>Só 'Preencha os campos obrigatórios e confira os e-mails informados.'; campos vazios não ficam vermelhos (apenas o de e-mail quando inválido)</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/cadastro/prestadora1/02-envio-vazio.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-04</span><span>E-mail 'cadastro sob análise' da prestadora é texto puro, sem saudação nem identificação, diferente do e-mail do cliente</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Prestadora (cadastro)</td></tr><tr><th>Ambiente</th><td>E-mail de contato@inspemax.com · Gmail web</td></tr>
+    <tr><th>Passos</th><td><ol><li>Cadastrar prestadora em app-dev /register-company</li><li>Abrir o e-mail 'Seu cadastro no Inspemax está sob análise'</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Mesmo padrão do e-mail 'Ative sua empresa' (cabeçalho Inspemax, 'Olá, &lt;nome&gt;', nome da empresa, rodapé de e-mail automático)</td></tr><tr><th>Obtido</th><td>Só um parágrafo de texto: sem logo, sem nome do administrador, sem nome da empresa cadastrada, sem rodapé/assinatura</td></tr><tr><th>Frequência</th><td>2 de 2 (P1 e P2)</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/onboarding-email/01-prestadoras-sob-analise-p1-p2.jpg</code><br><code>evidencias/onboarding-email/02-cliente1-ative-sua-empresa.jpg</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-05</span><span>Tela do portal diz que os dados serão validados, mas o convite chega ~1 min depois, sem análise</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Cliente (cadastro)</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287 + e-mail</td></tr>
+    <tr><th>Passos</th><td><ol><li>Cadastrar cliente em portal-dev /signup (11:06)</li><li>Ver a tela 'Pedido enviado… Se for possível validá-los…'</li><li>Conferir o e-mail</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Texto da tela coerente com o fluxo real (ou validação real antes do convite)</td></tr><tr><th>Obtido</th><td>Convite 'Ative sua empresa' chegou às 11:07 para C1 e C2, com CNPJ fictício — nenhuma validação aparente. Prestadoras, ao contrário, ficam em análise do Backoffice</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/cadastro/cliente1/05-resultado.png</code><br><code>evidencias/onboarding-email/02-cliente1-ative-sua-empresa.jpg</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-06</span><span>Senha errada no login mostra mensagem genérica</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Cliente</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287 · API /api/portal/auth/login</td></tr>
+    <tr><th>Passos</th><td><ol><li>portal-dev /login com e-mail válido e senha errada</li></ol></td></tr>
+    <tr><th>Esperado</th><td>'E-mail ou senha inválidos.' (a API já retorna 'Invalid email or password')</td></tr><tr><th>Obtido</th><td>'Não foi possível concluir a operação. Tente novamente.' — parece falha do sistema, não erro de digitação</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/login/cliente1/01-senha-errada.png</code><br><code>evidencias/login/cliente1/api.log</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-07</span><span>Convite da prestadora: botão desabilitado sem explicar o motivo e campo fica verde com senhas diferentes</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Prestadora (convite)</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320</td></tr>
+    <tr><th>Passos</th><td><ol><li>Abrir o convite</li><li>Digitar senhas diferentes nos dois campos</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Mensagem 'As senhas não coincidem' (como no portal)</td></tr><tr><th>Obtido</th><td>'Confirm password' fica verde e o botão 'Accept Invitation' só fica desabilitado, sem mensagem. Também não há aceite de termos, que o cliente precisa marcar</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/ativacao/prestadora1/04-senhas-diferentes.png</code><br><code>evidencias/ativacao/cliente1/04-senhas-diferentes.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-08</span><span>E-mail 'Seu acesso ao Inspemax está liberado' também é texto puro, sem identidade visual</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Prestadora / Cliente</td></tr><tr><th>Ambiente</th><td>E-mail de liberação da prestadora</td></tr>
+    <tr><th>Passos</th><td><ol><li>Backoffice libera a prestadora</li><li>Abrir o e-mail</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Mesmo layout dos e-mails do cliente (cabeçalho, botão, rodapé)</td></tr><tr><th>Obtido</th><td>Texto simples com link sublinhado 'Acessar Inspemax' (sem 'Olá', sem rodapé)</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/onboarding-email/05-prestadoras-acesso-liberado.jpg</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-09</span><span>Lista de Usuários vazia, mas a prestadora tem um administrador ativo</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Perfis e permissões</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · /users</td></tr>
+    <tr><th>Passos</th><td><ol><li>Abrir Usuários</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Testador Prestadora Um listado (Configurações diz '1 usuário(s) ativo')</td></tr><tr><th>Obtido</th><td>'Mostrando 0–0 de 0 itens' (às 14:2x a lista passou a mostrar o administrador: comportamento intermitente)</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/app-prestadora1/08-Usua_rios.png</code><br><code>evidencias/mapeamento/app-prestadora1/13-Configurac_o_es.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-10</span><span>Erro de 'campos obrigatórios' da unidade aparece atrás do modal e continua na tela após salvar</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Cadastros</td></tr><tr><th>Perfil</th><td>Cliente 1</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287</td></tr>
+    <tr><th>Passos</th><td><ol><li>New unit / plant</li><li>Clicar Save unit com tudo vazio</li><li>Preencher e salvar</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Campos vazios destacados dentro do modal; mensagem some após salvar</td></tr><tr><th>Obtido</th><td>Faixa vermelha 'Fill in the required unit fields.' fica na página atrás do overlay, nenhum campo destacado; depois do salvamento a faixa continua visível</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/cadastros/unidade-cliente1/04-salvar-vazio.png</code><br><code>evidencias/cadastros/unidade-cliente1/06-resultado.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-11</span><span>Código de verificação já substituído mostra 'Informe o código de seis dígitos', como se estivesse vazio</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Cliente 2</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287</td></tr>
+    <tr><th>Passos</th><td><ol><li>Pedir login (gera código A)</li><li>Pedir login de novo (gera código B)</li><li>Informar o código A</li></ol></td></tr>
+    <tr><th>Esperado</th><td>'Código inválido ou expirado. Use o último código enviado.'</td></tr><tr><th>Obtido</th><td>'Informe o código de seis dígitos enviado para o seu e-mail.' com o campo preenchido; API responde 200 com mfaRequired=true</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/cadastros/unidade-cliente2-codigo-errado/01-login-ok.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-12</span><span>Código por e-mail (MFA) é pedido em alguns logins e não em outros</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Cliente 1 / Cliente 2</td></tr><tr><th>Ambiente</th><td>portal-dev · API /api/portal/auth/login</td></tr>
+    <tr><th>Passos</th><td><ol><li>Login do Cliente 1 às 11:37, 11:40, 11:44 (pediu código)</li><li>Login do Cliente 1 às 11:55 e 11:57 em navegador novo (não pediu)</li><li>Login do Cliente 2 às 11:59, 12:04 e 12:05 (pediu)</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Regra de MFA previsível e explicada ao usuário (ex.: 'lembrar este dispositivo')</td></tr><tr><th>Obtido</th><td>API devolve mfaRequired=false sem motivo aparente, sem opção de confiar no dispositivo</td></tr><tr><th>Prioridade sugerida</th><td>MÉDIA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/portal-cliente1/api.log</code><br><code>evidencias/login/cliente1-mfa/api.log</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-13</span><span>Número de protocolo se repete para o mesmo cliente (SOL-2026-0001 em duas prestadoras)</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Cliente 1</td></tr><tr><th>OS</th><td>OS-02, OS-05</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287</td></tr>
+    <tr><th>Passos</th><td><ol><li>Cliente 1 envia solicitação à Prestadora 1 (SOL-2026-0001)</li><li>Troca para a Prestadora 2 e envia outra</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Protocolo único por cliente (ou com prefixo da prestadora)</td></tr><tr><th>Obtido</th><td>As duas recebem SOL-2026-0001 (e depois SOL-2026-0002) — o cliente não distingue as solicitações por protocolo</td></tr><tr><th>Prioridade sugerida</th><td>MÉDIA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/os/solicitacoes-c1-p1/api.log</code><br><code>evidencias/os/solicitacoes-c1-p2/api.log</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-14</span><span>Idioma sugerido do laudo muda conforme a prestadora selecionada</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Cliente 1</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287</td></tr>
+    <tr><th>Passos</th><td><ol><li>Cliente 1 (cadastro pt-BR) abre solicitação na Prestadora 1 e depois na Prestadora 2</li></ol></td></tr>
+    <tr><th>Esperado</th><td>'Suggested from your organization language' → sempre Português (Brasil)</td></tr><tr><th>Obtido</th><td>Prestadora 1: 'English'; Prestadora 2: 'Portuguese (Brazil)'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/os/solicitacoes-c1-p1/08-OS-02-etapa4-revisao.png</code><br><code>evidencias/os/solicitacoes-c1-p2/api.log</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-15</span><span>Versões de termos diferentes entre os sistemas (v1.0 no campo, 2026-08 no portal, '1.0' na solicitação)</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Prestadora 1 (campo)</td></tr><tr><th>Ambiente</th><td>field-dev · Pixel 7 emulado</td></tr>
+    <tr><th>Passos</th><td><ol><li>Entrar no app de campo com a conta da prestadora</li><li>Ver a tela 'Antes de começar'</li><li>Comparar com a ativação do portal e o detalhe da solicitação no app</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Mesma identificação de versão dos Termos/Privacidade em todos os sistemas</td></tr><tr><th>Obtido</th><td>Field: 'Aviso de Privacidade v1.0', 'Termos de Uso v1.0'; Portal: 'versões 2026-08 / 2026-08'; App (solicitação): 'Termos aceitos: Sim · 1.0'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/field/login-p1/02-apos-login.png</code><br><code>evidencias/ativacao/cliente1/01-abertura.png</code><br><code>evidencias/mapeamento/fila-p1/03-solicitacao-0001.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-16</span><span>Senha errada no app de campo culpa 'a conexão'</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Prestadora 1 (campo)</td></tr><tr><th>Ambiente</th><td>field-dev</td></tr>
+    <tr><th>Passos</th><td><ol><li>field-dev /login com senha errada</li></ol></td></tr>
+    <tr><th>Esperado</th><td>'E-mail ou senha inválidos.' (API devolve 401)</td></tr><tr><th>Obtido</th><td>'Não foi possível entrar. Confira seus dados e a conexão.'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/field/login-p1/01-senha-errada.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-17</span><span>Prioridade 'Normal' do cliente vira 'Média' na OS</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Prestadora 1 / 2</td></tr><tr><th>OS</th><td>OS-02 a OS-12</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320</td></tr>
+    <tr><th>Passos</th><td><ol><li>Cliente envia solicitação com prioridade Normal</li><li>Prestadora aceita com prioridade Normal</li><li>Ver a lista de Ordens de Serviço</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Mesmo termo em todo o fluxo</td></tr><tr><th>Obtido</th><td>Lista de OS mostra 'Média'; portal e diálogo de aceite usam 'Normal'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/os/aceite-p1-OS-02/03-OS-02-apos-aceite.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-18</span><span>Detalhe da solicitação no portal: 'Observações' repete o 'Motivo', data em formato ISO e jornada parada em 0%</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Cliente 2</td></tr><tr><th>OS</th><td>OS-09</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287</td></tr>
+    <tr><th>Passos</th><td><ol><li>Minhas solicitações → SOL-2026-0004</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Observações vazias (não preenchidas); data dd/mm/aaaa; jornada refletindo 'Informações solicitadas'</td></tr><tr><th>Obtido</th><td>OBSERVAÇÕES = texto do MOTIVO; 'DATA DESEJADA 2026-12-15'; 'Jornada do atendimento Solicitada 0%'. Solicitações aceitas aparecem na aba 'Encerradas'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/os/OS-09-resposta-c2/04-detalhe.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-19</span><span>Painel da OS continua 'Em planejamento 29% · Completar planejamento' depois de salvo</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320</td></tr>
+    <tr><th>Passos</th><td><ol><li>Completar o planejamento</li><li>Ver o painel lateral da OS</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Painel atualizado (Planejada)</td></tr><tr><th>Obtido</th><td>Lista mostra 'Planejada', painel ao lado ainda mostra 'Em planejamento 29%' e pendência EPI até recarregar</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/os/planejamento-p1/04-OS-02-salvo.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-20</span><span>Todas as inspeções aparecem com o mesmo título 'Área de testes QA' no app de campo</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>App de campo</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>Ambiente</th><td>field-dev</td></tr>
+    <tr><th>Passos</th><td><ol><li>Abrir a aba Inspeções do app de campo</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Título que diferencie (ativo/TAG/cliente)</td></tr><tr><th>Obtido</th><td>4 inspeções 'Área de testes QA' (o título vem do campo trocado no BUG-12); só o número INS diferencia</td></tr><tr><th>Prioridade sugerida</th><td>MÉDIA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/field/ids-p1/01-lista.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-21</span><span>Acesso a registro de outra empresa pela URL não mostra aviso (formulário/inspeção vazios)</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Perfis e permissões</td></tr><tr><th>Perfil</th><td>Cliente 1 / Prestadora 2</td></tr><tr><th>Ambiente</th><td>portal-dev · field-dev</td></tr>
+    <tr><th>Passos</th><td><ol><li>Cliente 1 abre /solicitar-os?edit=&lt;id da SOL-2026-0004 do Cliente 2&gt;</li><li>Prestadora 2 abre no app de campo /tabs/inspections/&lt;id da INS-2026-0001-1 da Prestadora 1&gt;</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Mensagem 'Registro não encontrado ou sem permissão'</td></tr><tr><th>Obtido</th><td>Nada vaza (correto), mas o portal mostra um formulário novo em branco (API 400 silencioso) e o app de campo abre uma inspeção vazia 'Status — · Planejamento 0%' com botão Continuar</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/isolamento/c1-abre-solicitacao-c2/03-resultado.png</code><br><code>evidencias/isolamento/p2-campo-abre-inspecao-p1/01-resultado.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-22</span><span>Portal mostra a mesma OS com outro número (WO-2026-0001 x OS-2026-0001) e a técnica errada</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Cliente 1</td></tr><tr><th>OS</th><td>OS-02, OS-03</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287 · My work orders</td></tr>
+    <tr><th>Passos</th><td><ol><li>Cliente 1 → My work orders</li><li>Comparar com notificações e com o app da prestadora</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Mesmo número da OS em todos os sistemas e técnica 'UT'</td></tr><tr><th>Obtido</th><td>Lista: 'WO-2026-0001 … Techniques Área de testes QA … Planned start 2026-11-18T00:00:00Z'; notificações e app: 'OS-2026-0001'</td></tr><tr><th>Prioridade sugerida</th><td>MÉDIA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/os/cliente1-acompanha-p1/03-os.png</code><br><code>evidencias/os/cliente1-acompanha-p1/04-notificacoes.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-23</span><span>Relatório de campo é preenchido e sincronizado com a OS ainda 'Planejada' (sem 'Iniciar')</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>App de campo</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>OS</th><td>OS-03</td></tr><tr><th>Ambiente</th><td>field-dev / portal-dev</td></tr>
+    <tr><th>Passos</th><td><ol><li>Não iniciar a OS-2026-0002 no app de campo</li><li>Preencher e sincronizar o relatório da inspeção</li><li>Ver o status no portal do cliente</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Bloquear o relatório até iniciar a OS, ou iniciar automaticamente</td></tr><tr><th>Obtido</th><td>Sync APPLIED, mas a OS continua 'Planned' para o cliente; OS-02 (iniciada) aparece 'In progress'</td></tr><tr><th>Prioridade sugerida</th><td>MÉDIA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/field/relatorio-OS-03-offline/15-sincronizado.png</code><br><code>evidencias/os/cliente1-acompanha-p1/03-os.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-24</span><span>Notificações por e-mail incompletas e desiguais ao longo da OS</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Prestadora / Cliente</td></tr><tr><th>Ambiente</th><td>E-mails de contato@inspemax.com</td></tr>
+    <tr><th>Passos</th><td><ol><li>Executar o ciclo: solicitação → pedir informações → aceite → OS → inspeção → relatório de campo</li><li>Conferir os e-mails de cada perfil</li></ol></td></tr>
+    <tr><th>Esperado</th><td>E-mails coerentes nos eventos-chave para quem precisa agir</td></tr><tr><th>Obtido</th><td>Prestadora: 10 'Nova OS atribuída' (1 por OS), mas 'Nova inspeção atribuída' só para as 2 inspeções criadas à mão (as 8 criadas no aceite não geram e-mail); nenhum e-mail de 'nova solicitação recebida'. Cliente: nenhum e-mail de aceite, de 'informação solicitada' (OS-09) ou de execução — só notificação dentro do portal. Também sem e-mail ao cliente quando a solicitação foi rejeitada (SOL-2026-0005, 18/11 09:40) — só notificação 'Crítica' no portal. Dentro do sistema a prestadora recebe 'Nova solicitação de OS' e 'Solicitação de OS reaberta', e o cliente recebe aceite, OS criada, pedido de informação e rejeição — a falta é só de e-mail nesses eventos (matriz na seção 12)</td></tr><tr><th>Prioridade sugerida</th><td>MÉDIA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/onboarding-email/06-nova-os-atribuida.jpg</code><br><code>evidencias/onboarding-email/07-nova-inspecao-atribuida.jpg</code><br><code>evidencias/os/cliente1-acompanha-p1/04-notificacoes.png</code><br><code>evidencias/onboarding-email/emails-inspemax-17-11-2026.txt</code><br><code>evidencias/os/rejeicao/3-cliente-confere/05-notificacoes.png</code><br><code>evidencias/onboarding-email/12-gmail-inspemax-ate-18-11.jpg</code><br><code>evidencias/notificacoes/app-p1/notificacoes.txt</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-25</span><span>Segunda etapa do relatório depende de perfis que o plano não comporta (Responsável Técnico / Auditor)</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Prestadora</td></tr><tr><th>Ambiente</th><td>app-dev · Configurações</td></tr>
+    <tr><th>Passos</th><td><ol><li>Ver Dashboard → 'Fluxo de documentos: Aguardando autor → Aguardando RT → Aguardando cliente'</li><li>Ver Configurações → Perfis e Plano</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Plano de teste com perfis suficientes para o fluxo completo (inspetor, RT, cliente)</td></tr><tr><th>Obtido</th><td>Plano Gratuito com limite de 1 usuário; Técnicas ativas só MT/PT/UT (RT não contratada); Procedimentos e Instruções de Trabalho vazios. A etapa 'Aguardando RT' não pôde ser alcançada (também bloqueada pelo BUG-15)</td></tr><tr><th>Prioridade sugerida</th><td>MÉDIA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/perfis-app-p1/02-configuracoes.png</code><br><code>evidencias/mapeamento/app-prestadora1/02-Dashboard.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-26</span><span>Campo 'Perfis de permissões' fora do padrão, sem asterisco e com botões em inglês</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Perfis e permissões</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · Novo usuário</td></tr>
+    <tr><th>Passos</th><td><ol><li>Usuários → Novo Usuário</li><li>Clicar Cadastrar sem escolher perfil</li><li>Abrir 'Perfis de permissões'</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Campo no mesmo estilo dos demais, marcado como obrigatório</td></tr><tr><th>Obtido</th><td>Só aparece ao rolar; sem '*'; erro 'Perfil é obrigatório' solto; seletor com 'CANCEL | OK'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/perfis/prestadora1-campo-perfil/02-rolado.png</code><br><code>evidencias/perfis/prestadora1/03-opcoes-perfil.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-27</span><span>Convite de usuário reaproveita o e-mail 'Seu acesso ao Inspemax está liberado' (texto puro, sem empresa/perfil/quem convidou)</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Prestadora 1 (novo usuário)</td></tr><tr><th>Ambiente</th><td>E-mail de convite de usuário da prestadora</td></tr>
+    <tr><th>Passos</th><td><ol><li>Administrador cria usuário com perfil Responsável Técnico</li><li>Abrir o e-mail recebido</li></ol></td></tr>
+    <tr><th>Esperado</th><td>'&lt;Admin&gt; convidou você para a QA Runbox Prestadora Um como Responsável Técnico'</td></tr><tr><th>Obtido</th><td>Mesmo texto da liberação da empresa: 'Testador RT Prestadora 1, Seu acesso foi liberado…'; tela do convite em inglês</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/onboarding-email/08-convite-usuario-rt.jpg</code><br><code>evidencias/ativacao/prestadora1rt/01-abertura.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-28</span><span>Recuperação de senha do portal funciona, mas exige copiar um token de 64 caracteres e usa outro mecanismo que o app</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Cliente 1 (Operator)</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287 · /forgot-password, /reset-password</td></tr>
+    <tr><th>Passos</th><td><ol><li>Portal → Esqueci minha senha → e-mail → Enviar instruções</li><li>Abrir o e-mail 'Inspemax - Password reset'</li><li>Voltar ao portal → 'Já tenho um código' → colar o token → nova senha</li><li>Reusar o mesmo token</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Link clicável no e-mail, no idioma do usuário, e mensagem clara quando o token já foi usado</td></tr><tr><th>Obtido</th><td>E-mail em inglês com token de 64 caracteres para copiar (sem link); o link 'Já tenho um código' só aparece depois de um novo envio; o primeiro envio ficou em 'Enviando...'. Redefinição OK e login com a nova senha OK. Reuso: API diz 'Token de redefinição inválido ou expirado', a tela diz 'Não foi possível concluir a operação'. App e portal usam mecanismos diferentes (senha temporária x token)</td></tr><tr><th>Prioridade sugerida</th><td>MÉDIA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/onboarding-email/11-recuperacao-portal-token.jpg</code><br><code>evidencias/recuperacao-senha/5-portal-token/03-uso1-resultado.png</code><br><code>evidencias/recuperacao-senha/5-portal-token/06-reuso-resultado.png</code><br><code>evidencias/recuperacao-senha/5-portal-token/07-login-senha-nova.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-29</span><span>No celular, botões e tabelas do app web ficam cortados na borda direita</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Navegação geral</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · Pixel 7 (412 px)</td></tr>
+    <tr><th>Passos</th><td><ol><li>Abrir o app web no celular</li><li>Equipamentos / Dashboard / Clientes</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Botão inteiro visível e tabela com rolagem horizontal ou em formato de cartão (como o portal faz)</td></tr><tr><th>Obtido</th><td>'+ Novo Equipamento' cortado; tabela mostra só Nome/Tipo/Modelo/Número de Série (Fabricante, Validade, Transdutor e Ações ficam fora, sem indicação de rolagem); abas de Clientes e tabela 'Últimas Ordens' do Dashboard passam da tela</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mobile/app-prestadora1/06-app-equipamentos.png</code><br><code>evidencias/mobile/app-prestadora1/02-app-dashboard.png</code><br><code>evidencias/mobile/app-prestadora1/05-app-clientes.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-30</span><span>Anexos chegam à prestadora, mas a revisão da solicitação não lista os arquivos; tipo de OS vem pré-selecionado sem aviso</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Cliente 2</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287</td></tr>
+    <tr><th>Passos</th><td><ol><li>Etapa 3: anexar PDF e PNG</li><li>Etapa 4 Revisão</li><li>Prestadora abre a solicitação</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Revisão mostra os anexos; tipo de OS começa vazio ou com padrão explícito</td></tr><tr><th>Obtido</th><td>Prestadora vê 'Anexos 2 · OS-02-foto2.png 33 KB · anexo-teste.pdf 37 KB' (correto), mas a Revisão do cliente não cita anexos; 'Tipo de OS' ficou 'Corretiva' sem o cliente escolher</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/gaps/solicitacao-anexo/1-cliente/06-etapa3-anexado.png</code><br><code>evidencias/gaps/solicitacao-anexo/1-cliente/07-etapa4-revisao.png</code><br><code>evidencias/gaps/solicitacao-anexo/2-prestadora/02-detalhe.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-31</span><span>RDO é criado vazio (sem data de atividades, horários ou descrição) e mostra jargão técnico</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>App de campo</td></tr><tr><th>Perfil</th><td>Prestadora 2 (campo)</td></tr><tr><th>Ambiente</th><td>field-dev · Novo RDO</td></tr>
+    <tr><th>Passos</th><td><ol><li>App de campo → OS-2026-0005 → Criar RDO</li><li>Clicar 'Criar RDO neste aparelho' sem preencher</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Exigir ao menos uma atividade com descrição e horário</td></tr><tr><th>Obtido</th><td>Cria o RDO em branco (operação CREATE_RDO na fila); depois aparece 'As ações foram temporariamente bloqueadas até receber a projeção atualizada do backend'. RDO sincroniza e aparece no app web (RDO (1))</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/gaps/rdo-p2/02-rdo-salvar-vazio.png</code><br><code>evidencias/gaps/rdo-p2/04-rdo-salvo.png</code><br><code>evidencias/gaps/rdo-p2-web/02-os.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-32</span><span>Auditoria da prestadora mostra ações e IP dos usuários do cliente; nomes das ações em inglês</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Perfis e permissões</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · /auditoria</td></tr>
+    <tr><th>Passos</th><td><ol><li>Prestadora 1 → Auditoria</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Log só da prestadora (ou eventos do cliente sem e-mail/IP), ações traduzidas</td></tr><tr><th>Obtido</th><td>Linhas 'Testador Cliente Um · marvmms+inspemax-c1@… · 200.228.88.115 · Portal Provider Selection · Sucesso' no log da prestadora; ações 'Service Request', 'Portal Provider Selection' em inglês</td></tr><tr><th>Prioridade sugerida</th><td>MÉDIA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/gaps/notificacoes-auditoria-p1/03-auditoria.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-33</span><span>Detalhe da OS no portal: técnica vazia, sem pendências, datas sem hora e prazo diferente do app da prestadora</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Cliente 1</td></tr><tr><th>OS</th><td>OS-02</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287 · My work orders → View details</td></tr>
+    <tr><th>Passos</th><td><ol><li>Portal → My work orders → View details da WO-2026-0001</li><li>Comparar com a OS-2026-0001 no app da prestadora</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Técnica UT, pendência atual, datas com hora no fuso da unidade, mesmo prazo nos dois sistemas</td></tr><tr><th>Obtido</th><td>'TECHNIQUES' vazio (a inspeção abaixo diz Ultrasound); 'MAIN PENDING ITEM: No pending items at this stage' enquanto o app mostra 'Inspeção ainda está ativa'; 'PLANNED START/END 2026-11-18T00:00:00Z' (o plano era 08:00–17:00); 'DUE DATE 2026-12-15T00:00:00Z' enquanto o app mostra 14/12/2026. Nenhum campo editável: o cliente não altera dados técnicos (correto)</td></tr><tr><th>Prioridade sugerida</th><td>MÉDIA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/gaps/portal-os-detalhe-e-cancelar-c1/03-os-detalhe.png</code><br><code>evidencias/os/OS-02-app-apos-campo/02-os.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-34</span><span>Notificações faltando: cancelamento não avisa a prestadora, Operator do cliente não recebe nada, execução não avisa ninguém</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Prestadora 1 / Cliente 1 (Operator)</td></tr><tr><th>Ambiente</th><td>app-dev · portal-dev · central de notificações</td></tr>
+    <tr><th>Passos</th><td><ol><li>Cliente cancela a SOL-2026-0006</li><li>Ver o sino da Prestadora 1</li><li>Entrar como Operator do Cliente 1 → Notifications</li><li>Ver notificações depois da OS iniciada, relatório sincronizado e RDO</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Prestadora avisada do cancelamento; todos os usuários do cliente com acesso veem os eventos da empresa; aviso de início/execução da OS</td></tr><tr><th>Obtido</th><td>Sino da P1 tem 'Nova solicitação de OS' da SOL-2026-0006, mas nada sobre o cancelamento (a solicitação some da fila). Operator: 'Total notifications 0'. Nenhuma notificação de OS iniciada, relatório sincronizado ou RDO, em nenhum dos lados. Ver a matriz de notificações (seção 12)</td></tr><tr><th>Prioridade sugerida</th><td>MÉDIA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/notificacoes/app-p1/02-lista-1.png</code><br><code>evidencias/notificacoes/portal-c1op/03-prestadora1-notificacoes.png</code><br><code>evidencias/notificacoes/portal-c1/03-prestadora1-notificacoes.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-35</span><span>Revisão da solicitação não mostra Área/Setor, Descrição, Extensão, Restrições nem anexos</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Cliente 1</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287 · Revisão</td></tr>
+    <tr><th>Passos</th><td><ol><li>Solicitar OS → etapas 1–3 → Revisão</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Revisão com tudo o que será enviado</td></tr><tr><th>Obtido</th><td>Mostra ativo, unidade, tipo, técnica, norma, prioridade, data, idioma e sistema; omite área, descrição, extensão, restrições/observações e anexos — o cliente envia sem conferir esses campos</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/os/solicitacoes-c1-p1/08-OS-02-etapa4-revisao.png</code><br><code>evidencias/gaps/solicitacao-anexo/1-cliente/07-etapa4-revisao.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-36</span><span>Limite de tamanho só existe no cadastro da prestadora; portal (cadastro, unidade, solicitação) e Nova Ordem aceitam texto sem limite</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>Cadastros</td></tr><tr><th>Perfil</th><td>Cliente / Prestadora</td></tr><tr><th>Ambiente</th><td>portal-dev · app-dev</td></tr>
+    <tr><th>Passos</th><td><ol><li>Digitar 4.999 caracteres em cada campo de texto dos formulários (sem salvar)</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Todo campo com maxlength igual ao limite da API e contador quando o texto é longo</td></tr><tr><th>Obtido</th><td>Cadastro da prestadora: maxlength 30–255 em todos os campos (correto). Portal: cadastro do cliente, nova unidade, solicitação (etapas 1–3) sem limite (só CNPJ 18 e UF 2). App · Nova Ordem: projeto, TAG, componente, desenho, WPS, descrição e restrições sem limite</td></tr><tr><th>Prioridade sugerida</th><td>MÉDIA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/limites/resultado.json</code><br><code>evidencias/limites/portal-c2/04-Portal-solicita-o-etapa-1.png</code><br><code>evidencias/limites/app-p2/02-App-Nova-Ordem.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">INC-37</span><span>App de campo levou 36 s para abrir a tela de login (informativo: performance está fora do escopo)</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Inconsistência</td></tr><tr><th>Área</th><td>App de campo</td></tr><tr><th>Perfil</th><td>Todos (campo)</td></tr><tr><th>Ambiente</th><td>field-dev · 18/11/2026 ~11:50</td></tr>
+    <tr><th>Passos</th><td><ol><li>Abrir https://field-dev.inspemax.com/login num celular emulado</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Abrir em poucos segundos (em 17/11 abria na hora)</td></tr><tr><th>Obtido</th><td>Página respondeu em 0,4 s, mas o DOM só ficou pronto após 35,8 s; vários testes expiraram com o tempo padrão de 30 s. O HTML responde em ~3 s (curl). Registrado só como observação de disponibilidade</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/numericos-campo/01-etapa4.png</code></td></tr>
+  </table>
+  
+</div></section>
+<section><h2><span>05b</span> · Erros de tradução <small>19</small></h2>
+<div class="card curto">
+  <h3><span class="tag">TRA-01</span><span>App da prestadora abre em inglês mesmo com navegador em pt-BR</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Tradução</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Prestadora (não logado)</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · Chromium · pt-BR</td></tr>
+    <tr><th>Passos</th><td><ol><li>Abrir https://app-dev.inspemax.com com navegador em pt-BR (sem idioma salvo)</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Tela de login em português (idioma do navegador), como o portal e o app de campo</td></tr><tr><th>Obtido</th><td>Login todo em inglês ('Log in', 'Email Address', 'Create account'); só o link 'Ir para o conteúdo principal' em português</td></tr><tr><th>Frequência</th><td>Sempre</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/app/desktop.png</code><br><code>evidencias/mapeamento/app/mobile.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">TRA-02</span><span>Link de acessibilidade 'Ir para o conteúdo principal' não é traduzido em EN/ES</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Tradução</td></tr><tr><th>Área</th><td>Navegação geral</td></tr><tr><th>Perfil</th><td>Prestadora (não logado)</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320</td></tr>
+    <tr><th>Passos</th><td><ol><li>Abrir app-dev /login</li><li>Selecionar bandeira EN ou ES</li><li>Ler o texto do skip-link (Tab no início da página)</li></ol></td></tr>
+    <tr><th>Esperado</th><td>'Skip to main content' / 'Ir al contenido principal'</td></tr><tr><th>Obtido</th><td>'Ir para o conteúdo principal' em todos os idiomas</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/app-idiomas/01-login-es.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">TRA-03</span><span>Espanhol mistura 'prestadora' (PT) com 'proveedor' na mesma tela</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Tradução</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Prestadora (cadastro)</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · ES</td></tr>
+    <tr><th>Passos</th><td><ol><li>app-dev /register-company com idioma ES</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Termo único em espanhol: 'REGISTRO DE PROVEEDOR' / 'Crear cuenta de proveedor'</td></tr><tr><th>Obtido</th><td>Sobretítulo 'REGISTRO DE PRESTADORA' e título 'Crear cuenta del proveedor'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/app-idiomas/02-criar-conta-es.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">TRA-04</span><span>Português usa anglicismo 'Realizar login' / botão 'Login'</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Tradução</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Prestadora (não logado)</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · PT</td></tr>
+    <tr><th>Passos</th><td><ol><li>app-dev /login, bandeira do Brasil</li></ol></td></tr>
+    <tr><th>Esperado</th><td>'Entrar' (termo usado no app de campo) ou 'Acessar' (portal)</td></tr><tr><th>Obtido</th><td>Título 'Realizar login' e botão 'Login'; os três sistemas usam três verbos diferentes para a mesma ação</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/app-idiomas/04-login-pt.png</code><br><code>evidencias/mapeamento/field/desktop.png</code><br><code>evidencias/mapeamento/portal/desktop.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">TRA-05</span><span>Tela do convite da prestadora abre em inglês, apesar do cadastro em português</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Tradução</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Prestadora (convite)</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320</td></tr>
+    <tr><th>Passos</th><td><ol><li>Cadastrar a prestadora em PT (API envia language=pt-br)</li><li>Abrir o link 'Acessar Inspemax' do e-mail de liberação</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Tela em português</td></tr><tr><th>Obtido</th><td>'Your Inspemax invitation', 'New password', 'Accept Invitation', 'Back to sign in'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/ativacao/prestadora1/01-abertura.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">TRA-06</span><span>Código de verificação e seleção de prestadora em inglês para cliente com idioma pt-BR</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Tradução</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Cliente</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287 + e-mail</td></tr>
+    <tr><th>Passos</th><td><ol><li>Login do Cliente 1 (idioma do portal: Português) às 11:40 e 11:44</li><li>Abrir o e-mail do código</li><li>Informar o código</li></ol></td></tr>
+    <tr><th>Esperado</th><td>E-mail e tela em português (o código das 11:37 veio em PT)</td></tr><tr><th>Obtido</th><td>E-mail 'Inspemax - verification code' em inglês; tela seguinte 'Select the provider', 'Request a new link', 'Sign out'. Idioma alterna entre envios</td></tr><tr><th>Frequência</th><td>2 de 3 e-mails</td></tr><tr><th>Prioridade sugerida</th><td>MÉDIA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/onboarding-email/04-codigo-mfa-em-ingles-c1.jpg</code><br><code>evidencias/login/cliente1-mfa/03-apos-codigo.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">TRA-07</span><span>Filtros de data do Dashboard mostram 'dd/mm/yyyy' e selects aparecem vazios</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Tradução</td></tr><tr><th>Área</th><td>Relatórios</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · PT</td></tr>
+    <tr><th>Passos</th><td><ol><li>Abrir /dashboard em português</li></ol></td></tr>
+    <tr><th>Esperado</th><td>'dd/mm/aaaa' e o valor 'Todos' visível nos selects</td></tr><tr><th>Obtido</th><td>Placeholder em inglês 'dd/mm/yyyy'; Cliente, Unidade, Equipe e Responsável aparecem em branco</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/app-prestadora1/02-Dashboard.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">TRA-08</span><span>Portal do Cliente 1 abre em inglês (seletor em English) apesar do cadastro em pt-BR; Cliente 2 vê em português</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Tradução</td></tr><tr><th>Área</th><td>Navegação geral</td></tr><tr><th>Perfil</th><td>Cliente 1</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287 · Chromium pt-BR</td></tr>
+    <tr><th>Passos</th><td><ol><li>Cliente com idioma pt-BR (cadastro e API: language=pt-BR) entra no portal</li><li>Escolher a prestadora</li><li>Navegar pelo menu</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Interface em português</td></tr><tr><th>Obtido</th><td>Menu e telas em inglês ('Request work order', 'My requests', 'Units / Plants', 'Sign out') com o seletor marcando 'us English'. Cadastro e API do Cliente 1 usam language=pt-BR. Cliente 2, com a mesma configuração, vê o portal em português ('Unidades / Plantas', 'Salvar Unidade') — idioma inconsistente entre contas</td></tr><tr><th>Frequência</th><td>Sempre (Cliente 1)</td></tr><tr><th>Prioridade sugerida</th><td>ALTA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/portal-cliente1/03-dashboard.png</code><br><code>evidencias/mapeamento/portal-cliente1/04-solicitar_os.png</code><br><code>evidencias/cadastros/unidade-cliente2/06-resultado.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">TRA-09</span><span>Exemplo em português dentro do formulário em inglês</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Tradução</td></tr><tr><th>Área</th><td>Cadastros</td></tr><tr><th>Perfil</th><td>Cliente 1</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287</td></tr>
+    <tr><th>Passos</th><td><ol><li>Units / Plants → New unit / plant</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Exemplo no idioma da interface</td></tr><tr><th>Obtido</th><td>Placeholder 'Ex.: Planta Sul - Petroquímica' com rótulos 'Unit / plant name', 'Postal code'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/cadastros/unidade-cliente1/04-salvar-vazio.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">TRA-10</span><span>Opções de 'Inspection extent' em português na tela em inglês</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Tradução</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Cliente 1</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287 · EN</td></tr>
+    <tr><th>Passos</th><td><ol><li>Request work order → etapa 2</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Opções no idioma da interface</td></tr><tr><th>Obtido</th><td>'100% das soldas', 'Região específica (ver descrição)', 'Amostragem 10%', 'Amostragem 25%'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/solicitacao-c1/05-etapa2.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">TRA-11</span><span>Tipo de OS traduzido de forma diferente entre portal e app</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Tradução</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>Ambiente</th><td>app-dev · aceite da solicitação</td></tr>
+    <tr><th>Passos</th><td><ol><li>Cliente escolhe 'Inspection / verification'</li><li>Prestadora abre a solicitação / diálogo Aceitar</li></ol></td></tr>
+    <tr><th>Esperado</th><td>'Inspeção / verificação'</td></tr><tr><th>Obtido</th><td>'Verificação de inspeção' (sentido diferente)</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/fila-p1/03-solicitacao-0001.png</code><br><code>evidencias/os/OS-02-aceite-p1/02-dialogo-aceite.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">TRA-12</span><span>Histórico da OS com data em formato americano</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Tradução</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · PT</td></tr>
+    <tr><th>Passos</th><td><ol><li>Abrir uma OS → Histórico do ciclo de vida</li></ol></td></tr>
+    <tr><th>Esperado</th><td>17/11/2026 12:29</td></tr><tr><th>Obtido</th><td>'11/17/26, 12:29 PM'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/ordens-p1/02-os-0001-detalhe.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">TRA-13</span><span>Notificações em português dentro do portal em inglês; data crua em ISO</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Tradução</td></tr><tr><th>Área</th><td>Navegação geral</td></tr><tr><th>Perfil</th><td>Cliente 1</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287</td></tr>
+    <tr><th>Passos</th><td><ol><li>Portal do Cliente 1 → Notifications / My work orders</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Um único idioma; data formatada</td></tr><tr><th>Obtido</th><td>'Solicitação aceita', 'Ordem de serviço criada' com a interface em inglês; 'Planned start 2026-11-18T00:00:00Z'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/os/cliente1-acompanha-p1/04-notificacoes.png</code><br><code>evidencias/os/cliente1-acompanha-p1/03-os.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">TRA-14</span><span>Convite de usuário do Cliente 1 em inglês e tela de aceite em português</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Tradução</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Cliente 1 (Operator)</td></tr><tr><th>Ambiente</th><td>E-mail de convite + portal</td></tr>
+    <tr><th>Passos</th><td><ol><li>Cliente 1 convida Operator</li><li>Abrir e-mail e o link</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Mesmo idioma (pt-BR, idioma da empresa)</td></tr><tr><th>Obtido</th><td>E-mail 'Invitation to the Inspemax Portal / Accept invitation'; página 'Aceite seu convite / Ativar acesso'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/onboarding-email/09-convite-operator-cliente1.jpg</code><br><code>evidencias/perfis/ativacao-C1op/02-token-novo-abertura.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">TRA-15</span><span>Diálogo de reabertura mistura idiomas: 'CANCELAR | REOPEN'</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Tradução</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Cliente 1</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287 · Reopen request</td></tr>
+    <tr><th>Passos</th><td><ol><li>My requests → solicitação rejeitada → Reopen request</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Botões no idioma da interface</td></tr><tr><th>Obtido</th><td>'Reopen request · Enter the reason for reopening · Reason (optional) · CANCELAR · REOPEN'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/gaps/reabrir/1-cliente/03-apos-reabrir.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">TRA-16</span><span>Diálogo de cancelamento mistura idiomas: 'CANCELAR | CANCEL REQUEST'</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Tradução</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Cliente 1</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287 · Cancel request</td></tr>
+    <tr><th>Passos</th><td><ol><li>My requests → Cancel numa solicitação enviada</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Um só idioma</td></tr><tr><th>Obtido</th><td>'Cancel request · Enter the cancellation reason · CANCELAR · CANCEL REQUEST'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/gaps/portal-os-detalhe-e-cancelar-c1/04-cancelar-dialogo.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">TRA-17</span><span>Notificações ficam sempre em português, mesmo com a interface em inglês ou espanhol</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Tradução</td></tr><tr><th>Área</th><td>Navegação geral</td></tr><tr><th>Perfil</th><td>Prestadora 2 / Cliente 2</td></tr><tr><th>Ambiente</th><td>app-dev e portal-dev em EN e ES</td></tr>
+    <tr><th>Passos</th><td><ol><li>Trocar o idioma para English ou Español</li><li>Abrir o sino (app) ou Notifications (portal)</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Título e texto da notificação no idioma do usuário</td></tr><tr><th>Obtido</th><td>App em EN/ES: 'Nova solicitação de OS', 'Nova inspeção atribuída', 'Nova OS atribuída'. Portal em EN/ES: 'Solicitação rejeitada', 'Ordem de serviço criada', 'Solicitação aceita', 'Informações adicionais solicitadas'. O texto parece gravado em PT no momento do evento</td></tr><tr><th>Prioridade sugerida</th><td>MÉDIA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/i18n/app-p2/27-en-Notifica_es.png</code><br><code>evidencias/i18n/app-p2/40-es-Notifica_es.png</code><br><code>evidencias/i18n/portal-c2/20-en-Notifica_es.png</code><br><code>evidencias/i18n/portal-c2/33-es-Notifica_es.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">TRA-18</span><span>App de campo em EN/ES mantém títulos em português: 'EXECUÇÃO TÉCNICA' e 'REGISTRO DIÁRIO'</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Tradução</td></tr><tr><th>Área</th><td>App de campo</td></tr><tr><th>Perfil</th><td>Prestadora 2 (campo)</td></tr><tr><th>Ambiente</th><td>field-dev com idioma do usuário em EN e ES</td></tr>
+    <tr><th>Passos</th><td><ol><li>App web → idioma English/Español (o app de campo segue o idioma do usuário)</li><li>App de campo → Inspeções e RDOs</li></ol></td></tr>
+    <tr><th>Esperado</th><td>'TECHNICAL EXECUTION' / 'DAILY RECORD' (EN) e 'EJECUCIÓN TÉCNICA' / 'REGISTRO DIARIO' (ES)</td></tr><tr><th>Obtido</th><td>Sobretítulos em português nas duas línguas; o resto da tela está traduzido</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/i18n/field-p2-en/03-atual-Inspe_es.png</code><br><code>evidencias/i18n/field-p2-en/04-atual-RDOs.png</code><br><code>evidencias/i18n/field-p2-es/03-atual-Inspe_es.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">TRA-19</span><span>Espanhol do app de campo mistura 'tú' e 'usted'</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Tradução</td></tr><tr><th>Área</th><td>App de campo</td></tr><tr><th>Perfil</th><td>Prestadora 2 (campo)</td></tr><tr><th>Ambiente</th><td>field-dev em ES</td></tr>
+    <tr><th>Passos</th><td><ol><li>App de campo em espanhol → OSs e Sincronizar</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Um só tratamento (usted, como no restante do sistema)</td></tr><tr><th>Obtido</th><td>'Trabajos asignados a ti y a tus Equipos' (tú) e 'Usted controla cuándo se envían los cambios' / 'CONTROL DE SUS DATOS' (usted)</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/i18n/field-p2-es/02-atual-OSs.png</code><br><code>evidencias/i18n/field-p2-es/05-atual-Sincronizar.png</code></td></tr>
+  </table>
+  
+</div></section>
+<section><h2><span>05c</span> · Erros de digitação e textos <small>9</small></h2>
+<div class="card curto">
+  <h3><span class="tag">DIG-01</span><span>Grafia de e-mail inconsistente e Title Case indevido nos rótulos</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Digitação</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Prestadora (não logado)</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320</td></tr>
+    <tr><th>Passos</th><td><ol><li>app-dev /login e /forgot-password em PT e ES</li></ol></td></tr>
+    <tr><th>Esperado</th><td>'E-mail' em todo o sistema; capitalização de frase ('Endereço de e-mail', 'Dirección de correo electrónico', 'Iniciar sesión')</td></tr><tr><th>Obtido</th><td>PT: 'Endereço de E-mail' e 'para o seu email' na mesma tela. ES: 'Dirección de Correo Electrónico', botão 'Iniciar Sesión' (título 'Iniciar sesión')</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/app-idiomas/06-esqueci-pt.png</code><br><code>evidencias/mapeamento/app-idiomas/01-login-es.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">DIG-02</span><span>Falta vírgula no vocativo: 'Olá Testador Cliente Um.'</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Digitação</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Cliente (convite)</td></tr><tr><th>Ambiente</th><td>E-mail 'Ative sua empresa no Inspemax'</td></tr>
+    <tr><th>Passos</th><td><ol><li>Cadastrar cliente em portal-dev /signup</li><li>Abrir o e-mail 'Ative sua empresa no Inspemax'</li></ol></td></tr>
+    <tr><th>Esperado</th><td>'Olá, Testador Cliente Um.'</td></tr><tr><th>Obtido</th><td>'Olá Testador Cliente Um.'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/onboarding-email/02-cliente1-ative-sua-empresa.jpg</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">DIG-03</span><span>Texto técnico exposto no aceite: 'nas versões 2026-08 / 2026-08'</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Digitação</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Cliente (ativação)</td></tr><tr><th>Ambiente</th><td>portal-dev v0.0.287</td></tr>
+    <tr><th>Passos</th><td><ol><li>Abrir a tela de ativação</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Texto legível, ex.: 'Li e aceito os Termos de Uso e a Política de Privacidade (versão de agosto/2026)', com links</td></tr><tr><th>Obtido</th><td>'Li e aceito os Termos de Uso e a Política de Privacidade nas versões 2026-08 / 2026-08.'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/ativacao/cliente1/01-abertura.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">DIG-04</span><span>Erros de texto nas telas da prestadora</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Digitação</td></tr><tr><th>Área</th><td>Navegação geral</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320</td></tr>
+    <tr><th>Passos</th><td><ol><li>Navegar pelo menu lateral</li></ol></td></tr>
+    <tr><th>Esperado</th><td>'Ordens de serviço (0)'; rota '/calendario'; menu e tela com o mesmo nome</td></tr><tr><th>Obtido</th><td>'Ordens de serviços (0)' em Ordens de Serviço; rota '/calendary' (inglês errado); menu 'Equipe' abre 'Gestão de Times' / 'Novo Time'; status 'Em Execução' (Dashboard) vs 'Em execução' (Tarefas)</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/app-prestadora1/04-Ordens_de_Servic_o.png</code><br><code>evidencias/mapeamento/app-prestadora1/06-Calenda_rio.png</code><br><code>evidencias/mapeamento/app-prestadora1/09-Equipe.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">DIG-05</span><span>Contador '0/3' no pedido de informações parece limite máximo de 3 caracteres</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Digitação</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>OS</th><td>OS-09</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320</td></tr>
+    <tr><th>Passos</th><td><ol><li>Fila de OS → ⋮ → Pedir informações</li></ol></td></tr>
+    <tr><th>Esperado</th><td>'Mínimo 3 caracteres' ou contador do máximo real</td></tr><tr><th>Obtido</th><td>'Justificativa / orientação 0/3'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/os/OS-09-pedir-info-p1/02-dialogo.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">DIG-06</span><span>Texto técnico para o usuário: 'O backend mantém o estado atual…'</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Digitação</td></tr><tr><th>Área</th><td>App de campo</td></tr><tr><th>Perfil</th><td>Prestadora 1 (campo)</td></tr><tr><th>Ambiente</th><td>field-dev</td></tr>
+    <tr><th>Passos</th><td><ol><li>App de campo → abrir OS em planejamento</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Linguagem do usuário: 'A OS só avança quando a prestadora concluir o planejamento.'</td></tr><tr><th>Obtido</th><td>'O backend mantém o estado atual até que as pendências abaixo sejam resolvidas.'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/field/explorar-OS-2026-0001/01-os.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">DIG-07</span><span>Texto de depuração no painel da OS e normas com caixa errada</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Digitação</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320</td></tr>
+    <tr><th>Passos</th><td><ol><li>Abrir a OS no app</li><li>Abrir 'Norma de Fabricação' no planejamento da inspeção</li></ol></td></tr>
+    <tr><th>Esperado</th><td>'Responsável: Testador Prestadora Um'; 'ASME Seção VIII, Div. 1'; 'AWS D1.1 (Structural Welding Code – Steel)'</td></tr><tr><th>Obtido</th><td>'Responsável (ID: Testador Prestadora Um) Cargo não disponível'; 'ASME Seção Viii, DIV 1'; 'AWS D1.1 (structural Welding Code - Steel)'; 'ASME B31.1 (power Piping)'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/os/OS-02-app-apos-campo/02-os.png</code><br><code>evidencias/mapeamento/inspecao-OS-2026-0001-p1/02-form.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">DIG-08</span><span>Mais jargão técnico ao usuário: 'projeção atualizada do backend'</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Digitação</td></tr><tr><th>Área</th><td>App de campo</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>Ambiente</th><td>field-dev</td></tr>
+    <tr><th>Passos</th><td><ol><li>App de campo → OS → ⋮ → Iniciar</li></ol></td></tr>
+    <tr><th>Esperado</th><td>'Aguardando confirmação do servidor…'</td></tr><tr><th>Obtido</th><td>'Ação aguardando confirmação. As ações foram temporariamente bloqueadas até receber a projeção atualizada do backend.'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/field/OS-02-iniciar/03-os-iniciada.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">DIG-09</span><span>Jargão de desenvolvimento no cadastro de cliente</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Digitação</td></tr><tr><th>Área</th><td>Cadastros</td></tr><tr><th>Perfil</th><td>Prestadora 1</td></tr><tr><th>Ambiente</th><td>app-dev v0.1.320 · Clientes → Novo cliente</td></tr>
+    <tr><th>Passos</th><td><ol><li>Clientes → Novo cliente (5 etapas)</li><li>Clientes → detalhe → Adicionar unidade</li></ol></td></tr>
+    <tr><th>Esperado</th><td>Linguagem do usuário</td></tr><tr><th>Obtido</th><td>'CADASTRO IDENTITY-FIRST', 'não fica na URL ou no draft', 'identidade global', 'Uma única operação idempotente cria ou reutiliza…', 'a mesma chave lógica retorna os mesmos IDs', 'o backend mantém uma única unidade principal'</td></tr><tr><th>Prioridade sugerida</th><td>BAIXA</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/cadastros/cliente-avulso-p1/02-etapa-1.png</code><br><code>evidencias/cadastros/cliente-avulso-p1/07-etapa-6.png</code><br><code>evidencias/cadastros/unidade-avulso-p1/03-preenchido.png</code></td></tr>
+  </table>
+  
+</div></section>
+<section><h2><span>06</span> · Melhorias de fluxo <small>8</small></h2>
+<div class="card curto">
+  <h3><span class="tag">MEL-01</span><span>App de campo não tem 'Esqueci minha senha'</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Melhoria</td></tr><tr><th>Área</th><td>App de campo</td></tr><tr><th>Perfil</th><td>Técnico</td></tr><tr><th>Ambiente</th><td>field-dev</td></tr>
+    
+    <tr><th>Hoje</th><td>Login do field só tem e-mail, senha e 'Entrar'; técnico sem senha precisa ir a outro sistema</td></tr><tr><th>Sugestão</th><td>Incluir link de recuperação de senha no login do app de campo</td></tr><tr><th>Ganho</th><td>Técnico recupera o acesso sozinho, sem depender do administrador</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/field/mobile.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">MEL-02</span><span>Cadastro depende de aprovação manual do Backoffice sem prazo informado</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Melhoria</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Prestadora / Cliente</td></tr>
+    
+    <tr><th>Hoje</th><td>Após o envio: 'sob análise', atualizações por e-mail; nenhuma estimativa de prazo nem forma de acompanhar</td></tr><tr><th>Sugestão</th><td>Informar prazo esperado e um contato; permitir consultar o status</td></tr><tr><th>Ganho</th><td>Menos contato por fora do sistema durante a liberação</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/cadastro/prestadora2/05-resultado.png</code><br><code>evidencias/cadastro/cliente1/05-resultado.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">MEL-03</span><span>Remetente genérico 'Contato' nos e-mails do sistema</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Melhoria</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Prestadora / Cliente</td></tr>
+    
+    <tr><th>Hoje</th><td>Os e-mails chegam de 'Contato &lt;contato@inspemax.com&gt;'; na caixa de entrada não fica claro que é do Inspemax</td></tr><tr><th>Sugestão</th><td>Usar nome de remetente 'Inspemax' (ex.: 'Inspemax &lt;nao-responda@inspemax.com&gt;'), já que o rodapé pede para não responder</td></tr><tr><th>Ganho</th><td>E-mails reconhecidos como do Inspemax (menos risco de irem para spam ou serem ignorados)</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/onboarding-email/01-prestadoras-sob-analise-p1-p2.jpg</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">MEL-04</span><span>Regra de senha escondida: 'Regras adicionais serão validadas com segurança'</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Melhoria</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Cliente (ativação)</td></tr>
+    
+    <tr><th>Hoje</th><td>A tela só informa o mínimo de 8 caracteres e avisa que há outras regras, sem dizer quais</td></tr><tr><th>Sugestão</th><td>Listar todas as regras de senha antes do envio</td></tr><tr><th>Ganho</th><td>Menos tentativas e erros ao criar senha</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/ativacao/cliente1/01-abertura.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">MEL-05</span><span>Botão 'Next' fica desabilitado sem dizer o que falta</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Melhoria</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Cliente</td></tr>
+    
+    <tr><th>Hoje</th><td>Na etapa 1 vazia o botão só fica cinza; nenhum campo é destacado</td></tr><tr><th>Sugestão</th><td>Habilitar o botão e destacar os campos obrigatórios ao clicar, ou listar o que falta</td></tr><tr><th>Ganho</th><td>Cliente conclui a solicitação sem adivinhar o campo que falta</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mapeamento/solicitacao-c1/03-etapa1-vazia.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">MEL-06</span><span>Cliente responde ao 'Pedir informações' editando a solicitação inteira; resposta chega como 'Restrições'</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Melhoria</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Cliente 2 / Prestadora 1</td></tr><tr><th>OS</th><td>OS-09</td></tr>
+    
+    <tr><th>Hoje</th><td>Portal só oferece 'Editar' (4 etapas). A resposta precisa ir num campo existente; a prestadora vê o texto em 'Restrições' e a revisão do cliente nem mostra esse campo</td></tr><tr><th>Sugestão</th><td>Campo 'Responder' no próprio pedido, com a resposta no histórico da solicitação</td></tr><tr><th>Ganho</th><td>Resposta do cliente fica registrada no lugar certo e no histórico</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/os/OS-09-resposta-c2/06-editar-revisao.png</code><br><code>evidencias/os/aceite-p1-OS-09/02-OS-09-dialogo.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">MEL-07</span><span>Cliente não vê o andamento do relatório de campo</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Melhoria</td></tr><tr><th>Área</th><td>Solicitações e OS</td></tr><tr><th>Perfil</th><td>Cliente</td></tr>
+    
+    <tr><th>Hoje</th><td>Depois da sincronização do relatório, o portal continua com 'No reports found' e nenhuma notificação de execução</td></tr><tr><th>Sugestão</th><td>Notificar 'Inspeção executada / relatório em revisão' quando o app de campo sincroniza</td></tr><tr><th>Ganho</th><td>Cliente acompanha a execução sem precisar perguntar à prestadora</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/os/cliente1-acompanha-p1/05-relatorios.png</code></td></tr>
+  </table>
+  
+</div>
+<div class="card curto">
+  <h3><span class="tag">MEL-08</span><span>No celular, o login do portal fica duas telas abaixo do texto de apresentação</span></h3>
+  <table>
+    <tr><th>Tipo</th><td>Melhoria</td></tr><tr><th>Área</th><td>Conta e acesso</td></tr><tr><th>Perfil</th><td>Cliente</td></tr>
+    
+    <tr><th>Hoje</th><td>Em 412 px o usuário rola por logo, slogan e o painel 'Status da operação' (números fixos) antes de ver os campos de e-mail e senha</td></tr><tr><th>Sugestão</th><td>Mostrar o formulário primeiro no celular (ou esconder o painel de apresentação)</td></tr><tr><th>Ganho</th><td>Login mais rápido no campo, sem rolagem</td></tr>
+    <tr><th>Evidência</th><td class="ev"><code>evidencias/mobile/portal-login-mobile.png</code></td></tr>
+  </table>
+  
+</div></section>
+
+<section><h2><span>07</span> · Matriz das 15 OS</h2>
+<table class="os"><thead><tr><th>OS</th><th>Origem → destino</th><th>Téc.</th><th>Status final</th><th>Percurso</th><th>Impedimento</th></tr></thead><tbody>
+<tr><td><b>OS-01</b></td><td>Cliente 1 → Prestadora 1</td><td>RT</td><td>Bloqueada</td><td>Acesso ✓ · Abertura ✗</td><td>RT não existe no sistema (formulário do cliente e assistente de inspeção só têm UT/MT/PT) — BUG-11</td></tr><tr><td><b>OS-02</b></td><td>Cliente 1 → Prestadora 1</td><td>UT</td><td>Em execução (campo) · OS-2026-0001 (P1) · SOL-2026-0001 (P1)</td><td>Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · Entrega ✗</td><td>Inspeção não avança: sem tipos de equipamento (BUG-15); OS para em &quot;Em execução 57%&quot;</td></tr><tr><td><b>OS-03</b></td><td>Cliente 1 → Prestadora 1</td><td>MT</td><td>Em execução (campo) · OS-2026-0002 (P1) · SOL-2026-0002 (P1)</td><td>Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado (teste sem sinal OK) · Entrega ✗</td><td>Inspeção não avança: sem tipos de equipamento (BUG-15); OS para em &quot;Em execução 57%&quot;</td></tr><tr><td><b>OS-04</b></td><td>Cliente 1 → Prestadora 2</td><td>RT</td><td>Bloqueada</td><td>Acesso ✓ · Abertura ✗</td><td>RT não existe no sistema (formulário do cliente e assistente de inspeção só têm UT/MT/PT) — BUG-11</td></tr><tr><td><b>OS-05</b></td><td>Cliente 1 → Prestadora 2</td><td>UT</td><td>Em execução (campo) · OS-2026-0001 (P2) · SOL-2026-0001 (P2)</td><td>Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · Entrega ✗</td><td>Inspeção não avança: sem tipos de equipamento (BUG-15); OS para em &quot;Em execução 57%&quot;</td></tr><tr><td><b>OS-06</b></td><td>Cliente 1 → Prestadora 2</td><td>MT</td><td>Em execução (campo) · OS-2026-0002 (P2) · SOL-2026-0002 (P2)</td><td>Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · Entrega ✗</td><td>Inspeção não avança: sem tipos de equipamento (BUG-15); OS para em &quot;Em execução 57%&quot;</td></tr><tr><td><b>OS-07</b></td><td>Cliente 2 → Prestadora 1</td><td>RT</td><td>Bloqueada</td><td>Acesso ✓ · Abertura ✗</td><td>RT não existe no sistema (formulário do cliente e assistente de inspeção só têm UT/MT/PT) — BUG-11</td></tr><tr><td><b>OS-08</b></td><td>Cliente 2 → Prestadora 1</td><td>UT</td><td>Em execução (campo) · OS-2026-0003 (P1) · SOL-2026-0003 (P1)</td><td>Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · Entrega ✗</td><td>Inspeção não avança: sem tipos de equipamento (BUG-15); OS para em &quot;Em execução 57%&quot;</td></tr><tr><td><b>OS-09</b></td><td>Cliente 2 → Prestadora 1</td><td>MT</td><td>Em execução (campo) · OS-2026-0004 (P1) · SOL-2026-0004 (P1)</td><td>Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · Entrega ✗</td><td>Inspeção não avança: sem tipos de equipamento (BUG-15); OS para em &quot;Em execução 57%&quot;</td></tr><tr><td><b>OS-10</b></td><td>Cliente 2 → Prestadora 2</td><td>RT</td><td>Bloqueada</td><td>Acesso ✓ · Abertura ✗</td><td>RT não existe no sistema (formulário do cliente e assistente de inspeção só têm UT/MT/PT) — BUG-11</td></tr><tr><td><b>OS-11</b></td><td>Cliente 2 → Prestadora 2</td><td>UT</td><td>Em execução (campo) · OS-2026-0003 (P2) · SOL-2026-0003 (P2)</td><td>Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · Entrega ✗</td><td>Inspeção não avança: sem tipos de equipamento (BUG-15); OS para em &quot;Em execução 57%&quot;</td></tr><tr><td><b>OS-12</b></td><td>Cliente 2 → Prestadora 2</td><td>MT</td><td>Em execução (campo) · OS-2026-0004 (P2) · SOL-2026-0004 (P2)</td><td>Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · Entrega ✗</td><td>Inspeção não avança: sem tipos de equipamento (BUG-15); OS para em &quot;Em execução 57%&quot;</td></tr><tr><td><b>OS-13</b></td><td>Prestadora 1 → não cadastrado</td><td>RT</td><td>Bloqueada</td><td>Acesso ✓ · Cliente avulso P1 criado + unidade ✓ · Abertura ✗</td><td>RT não existe no sistema (formulário do cliente e assistente de inspeção só têm UT/MT/PT) — BUG-11</td></tr><tr><td><b>OS-14</b></td><td>Prestadora 1 → não cadastrado</td><td>UT</td><td>Em execução (campo) · OS-2026-0005 (P1)</td><td>Cliente avulso + unidade ✓ · Nova Ordem ✓ · Inspeção UT ✓ · Relatório de campo sincronizado · Entrega ✗</td><td>Inspeção não avança: sem tipos de equipamento (BUG-15)</td></tr><tr><td><b>OS-15</b></td><td>Prestadora 2 → não cadastrado</td><td>MT</td><td>Em execução (campo) · OS-2026-0005 (P2)</td><td>Cliente avulso + unidade ✓ · Nova Ordem ✓ · Inspeção MT ✓ · Relatório de campo sincronizado · Entrega ✗</td><td>Inspeção não avança: sem tipos de equipamento (BUG-15)</td></tr>
+</tbody></table>
+<p>Evidências de cada OS estão no painel de QA (aba "Matriz 15 OS") e em <code>evidencias/os/</code> e <code>evidencias/field/</code>.</p>
+</section>
+
+<section><h2><span>08</span> · Cobertura</h2>
+<table class="cob"><thead><tr><th>ID</th><th>Área</th><th>Cenário</th><th>Perfil</th><th>Resultado</th><th>Achados</th></tr></thead><tbody>
+<tr><td>CT-01</td><td>Conta e acesso</td><td>Cadastro de prestadora com dados válidos</td><td>Prestadora</td><td>OK (202 UNDER_REVIEW)</td><td>MEL-02</td></tr><tr><td>CT-02</td><td>Conta e acesso</td><td>Cadastro de prestadora: vazio, e-mail/CNPJ inválidos, texto longo</td><td>Prestadora</td><td>Falhou</td><td>BUG-02, BUG-03, INC-03</td></tr><tr><td>CT-03</td><td>Conta e acesso</td><td>Cadastro duplicado de prestadora</td><td>Prestadora</td><td>Falhou</td><td>BUG-05</td></tr><tr><td>CT-04</td><td>Conta e acesso</td><td>Cadastro de cliente com dados válidos</td><td>Cliente</td><td>OK (202)</td><td></td></tr><tr><td>CT-05</td><td>Conta e acesso</td><td>Cadastro de cliente: vazio e inválidos</td><td>Cliente</td><td>Falhou</td><td>BUG-04, BUG-02, BUG-03</td></tr><tr><td>CT-06</td><td>Navegação geral</td><td>Tradução das telas públicas EN/ES/PT do app</td><td>Prestadora</td><td>Falhou</td><td>TRA-01, TRA-02, TRA-03, TRA-04, DIG-01, BUG-01, INC-02, MEL-01</td></tr><tr><td>CT-07</td><td>Conta e acesso</td><td>Login / recuperação de senha nos 3 sistemas</td><td>Todos</td><td>Concluído em CT-16, CT-22 e CT-39 (login, senha errada e recuperação de senha)</td><td>INC-06, INC-16, INC-12, INC-01, INC-11, BUG-23, INC-28</td></tr><tr><td>CT-08</td><td>Perfis e permissões</td><td>Cliente 1 não vê dados do Cliente 2 (URL direta e API)</td><td>Cliente</td><td>OK — executado em CT-28 (nada vazou)</td><td>INC-21</td></tr><tr><td>CT-09</td><td>Perfis e permissões</td><td>Prestadora 1 não vê OS da Prestadora 2</td><td>Prestadora</td><td>OK — executado em CT-29 e CT-30 (nada vazou)</td><td>INC-21</td></tr><tr><td>CT-10</td><td>App de campo</td><td>Relatório sem sinal e reconexão (sem perda/duplicação)</td><td>Técnico</td><td>OK — executado em CT-27 (sem perda nem duplicação)</td><td></td></tr><tr><td>CT-11</td><td>Solicitações e OS</td><td>Ação repetida / clique duplo em Salvar / edição após encerramento</td><td>Todos</td><td>Clique duplo OK (CT-38); convite repetido gera 2 e-mails (BUG-22); edição após encerramento não executada (nenhuma OS encerra)</td><td>BUG-22</td></tr><tr><td>CT-12</td><td>Relatórios</td><td>Período sem dados e data final &lt; inicial</td><td>Todos</td><td>Não executado: nenhum relatório publicado para filtrar/exportar (BUG-15)</td><td>BUG-15</td></tr><tr><td>CT-13</td><td>Conta e acesso</td><td>E-mails de onboarding (sob análise / convite de ativação)</td><td>Prestadora / Cliente</td><td>Recebidos; falhas de padrão e texto</td><td>INC-04, DIG-02, INC-05, MEL-03</td></tr><tr><td>CT-14</td><td>Conta e acesso</td><td>Ativação do cliente pelo convite (senha vazia, curta, diferente, válida)</td><td>Cliente</td><td>Ativado, com falhas</td><td>BUG-06, BUG-07, DIG-03, MEL-04</td></tr><tr><td>CT-15</td><td>Conta e acesso</td><td>Reuso do convite já utilizado</td><td>Cliente</td><td>OK (bloqueado: &quot;Este convite já foi utilizado&quot;)</td><td></td></tr><tr><td>CT-16</td><td>Conta e acesso</td><td>Login do cliente: senha errada e senha certa</td><td>Cliente</td><td>Senha certa pede código MFA por e-mail; erro genérico na senha errada</td><td>INC-06, TRA-06</td></tr><tr><td>CT-17</td><td>Conta e acesso</td><td>Ativação das prestadoras pelo convite</td><td>Prestadora</td><td>OK, com falhas de texto/idioma</td><td>TRA-05, INC-07, INC-08</td></tr><tr><td>CT-18</td><td>Navegação geral</td><td>Mapa das 12 telas do menu da prestadora</td><td>Prestadora 1</td><td>Todas abrem; achados de dados e texto</td><td>BUG-08, BUG-09, TRA-07, DIG-04, INC-09</td></tr><tr><td>CT-19</td><td>Cadastros</td><td>Unidade/planta do cliente (vazio, inválidos, válido)</td><td>Cliente 1 / 2</td><td>Criadas; validação fraca</td><td>BUG-10, INC-10, TRA-09</td></tr><tr><td>CT-20</td><td>Solicitações e OS</td><td>Abertura das 12 solicitações da matriz pelos clientes</td><td>Cliente 1 / 2</td><td>8 enviadas, 4 RT bloqueadas</td><td>BUG-11, BUG-12, INC-13, INC-14, TRA-10, MEL-05</td></tr><tr><td>CT-21</td><td>Solicitações e OS</td><td>Fila de OS da prestadora: dados recebidos x enviados</td><td>Prestadora 1</td><td>Recebidas; campos trocados</td><td>BUG-12, TRA-11, INC-15</td></tr><tr><td>CT-22</td><td>App de campo</td><td>Login no app de campo (senha errada / certa)</td><td>Prestadora 1</td><td>OK; pede termos e vincula dispositivo</td><td>INC-15, INC-16</td></tr><tr><td>CT-23</td><td>Solicitações e OS</td><td>Prestadora aceita solicitações (gera OS em planejamento)</td><td>Prestadora 1 / 2</td><td>8 de 8 aceitas</td><td>BUG-13, INC-17</td></tr><tr><td>CT-24</td><td>Solicitações e OS</td><td>Pedir informações → cliente responde → aceite (OS-09)</td><td>Prestadora 1 / Cliente 2</td><td>Fluxo concluído; resposta sem campo próprio</td><td>DIG-05, MEL-06, INC-18</td></tr><tr><td>CT-25</td><td>Solicitações e OS</td><td>Planejamento da OS e da inspeção (EPI, turno, material, norma, equipamento)</td><td>Prestadora 1 / 2</td><td>Salvo; equipamento impossível; datas mudam</td><td>BUG-14, BUG-15, BUG-16, BUG-17, INC-19, DIG-07</td></tr><tr><td>CT-26</td><td>App de campo</td><td>Relatório técnico em 8 etapas com fotos, fila e sincronização (8 OS)</td><td>Prestadora 1 / 2</td><td>8 de 8 sincronizados (APPLIED, imagens enviadas)</td><td>INC-20, DIG-06, DIG-08</td></tr><tr><td>CT-27</td><td>App de campo</td><td>Sem sinal no meio do relatório (etapa 4), recarregar offline, salvar na fila e reconectar</td><td>Prestadora 1</td><td>OK: app abre offline, valores da etapa 4 continuam após recarregar, fila enviada 1 vez sem duplicar</td><td></td></tr><tr><td>CT-28</td><td>Perfis e permissões</td><td>Cliente 1 abre solicitação do Cliente 2 pela URL</td><td>Cliente 1</td><td>OK: nada vazou (API 400)</td><td>INC-21</td></tr><tr><td>CT-29</td><td>Perfis e permissões</td><td>Prestadora 2 abre solicitação da Prestadora 1 pela URL</td><td>Prestadora 2</td><td>OK: nada vazou</td><td></td></tr><tr><td>CT-30</td><td>Perfis e permissões</td><td>Prestadora 2 abre inspeção da Prestadora 1 no app de campo</td><td>Prestadora 2</td><td>OK: nada vazou</td><td>INC-21</td></tr><tr><td>CT-31</td><td>Cadastros</td><td>Prestadora cadastra cliente não cadastrado (sem portal) e unidade</td><td>Prestadora 1 / 2</td><td>OK; jargão técnico</td><td>DIG-09</td></tr><tr><td>CT-32</td><td>Solicitações e OS</td><td>Nova Ordem direta para cliente não cadastrado (OS-14, OS-15) + inspeção + campo</td><td>Prestadora 1 / 2</td><td>Criadas e executadas no campo; entrega bloqueada</td><td>BUG-18, BUG-15</td></tr><tr><td>CT-33</td><td>Solicitações e OS</td><td>Cliente acompanha OS, notificações e relatórios no portal</td><td>Cliente 1</td><td>Vê OS e notificações; nenhum relatório; dados inconsistentes</td><td>INC-22, TRA-13, INC-23, MEL-07, BUG-14, TRA-08, TRA-12</td></tr><tr><td>CT-34</td><td>Navegação geral</td><td>E-mails gerados durante as OS (Nova OS / Nova inspeção / convites)</td><td>Prestadora / Cliente</td><td>12 e-mails de atribuição; link para produção; lacunas</td><td>BUG-19, INC-24, INC-27, TRA-14</td></tr><tr><td>CT-35</td><td>Perfis e permissões</td><td>Perfis da prestadora: lista, plano, criação de Responsável Técnico e visão dele</td><td>Prestadora 1</td><td>RT criado acima do limite; menu igual ao admin</td><td>BUG-20, BUG-21, INC-25, INC-26</td></tr><tr><td>CT-36</td><td>Perfis e permissões</td><td>Perfis do cliente: convite de Operator, token antigo, menu e acesso por URL</td><td>Cliente 1</td><td>OK: menu restrito, URLs redirecionam, token antigo inválido; envio lento duplica convite</td><td>BUG-22, TRA-14</td></tr><tr><td>CT-37</td><td>Solicitações e OS</td><td>Prestadora rejeita uma solicitação (justificativa vazia, curta e válida) e o cliente confere</td><td>Cliente 1 / Prestadora 1</td><td>OK: botão bloqueado até 3 caracteres; cliente vê Rejected, motivo, linha do tempo e &quot;Reopen request&quot;; notificação crítica no portal; sem e-mail</td><td>INC-24, DIG-05</td></tr><tr><td>CT-38</td><td>Navegação geral</td><td>Clique duplo em Salvar (unidade no portal e unidade de cliente avulso no app)</td><td>Cliente 2 / Prestadora 2</td><td>OK: 1 POST e 1 registro em cada sistema</td><td></td></tr><tr><td>CT-39</td><td>Conta e acesso</td><td>Recuperação de senha até o fim (portal e app), e-mail inexistente e reuso do link/token</td><td>Cliente 1 Operator / Prestadora 1 RT</td><td>Portal OK (com ressalvas); app bloqueia o usuário</td><td>BUG-23, BUG-24, INC-28</td></tr><tr><td>CT-40</td><td>Navegação geral</td><td>App web e portal no celular (Pixel 7): 7 telas do app e 7 do portal</td><td>Prestadora 1 / Cliente 2</td><td>Sem rolagem lateral na página; app corta botões e tabelas; portal usa cartões e funciona</td><td>INC-29, MEL-08</td></tr><tr><td>CT-41</td><td>Solicitações e OS</td><td>Solicitação com data passada, prioridade urgente, texto longo e 2 anexos (PDF/PNG) — anexos conferidos na prestadora</td><td>Cliente 2 / Prestadora 2</td><td>Anexos chegam; data passada aceita; texto &gt; 4.096 falha sem motivo</td><td>BUG-25, BUG-26, INC-30</td></tr><tr><td>CT-42</td><td>Solicitações e OS</td><td>Cliente reabre solicitação rejeitada; prestadora recebe de novo e o histórico registra</td><td>Cliente 1 / Prestadora 1</td><td>OK (status Submitted → Aguardando análise; histórico com o motivo)</td><td>TRA-15</td></tr><tr><td>CT-43</td><td>Solicitações e OS</td><td>Nova Ordem com datas inválidas e Nova Inspeção com etapa vazia</td><td>Prestadora 2</td><td>API bloqueia a OS (correto) sem mostrar o motivo; inspeção avança vazia sem mensagem</td><td>BUG-27</td></tr><tr><td>CT-44</td><td>App de campo</td><td>RDO no app de campo: criar, salvar, sincronizar e ver no app web</td><td>Prestadora 2</td><td>OK, mas aceita RDO vazio</td><td>INC-31</td></tr><tr><td>CT-45</td><td>Perfis e permissões</td><td>Auditoria da prestadora</td><td>Prestadora 1</td><td>Mostra eventos de usuários do cliente; sino de notificações não verificado</td><td>INC-32</td></tr><tr><td>CT-46</td><td>Navegação geral</td><td>Central de notificações do app (P1 e P2, todas as páginas) e do portal (C1, C2 e Operator, por prestadora) + e-mails até 18/11</td><td>Todos</td><td>Matriz de 21 eventos: 9 com e-mail, 7 com aviso no sistema, 6 sem aviso nenhum</td><td>INC-24, INC-34, BUG-19</td></tr><tr><td>CT-47</td><td>Solicitações e OS</td><td>Cliente cancela solicitação enviada (SOL-2026-0006) e prestadora confere</td><td>Cliente 1 / Prestadora 1</td><td>OK: Canceled no portal, 'Cancelada' em Processadas; sem notificação à prestadora</td><td>INC-34, TRA-16</td></tr><tr><td>CT-48</td><td>Solicitações e OS</td><td>Detalhe da OS no portal (cliente não edita dados técnicos)</td><td>Cliente 1</td><td>OK sem campos editáveis; dados divergentes</td><td>INC-33</td></tr><tr><td>CT-49</td><td>Cadastros</td><td>Filtros da fila (Processadas) e busca de OS (com e sem resultado)</td><td>Prestadora 1</td><td>OK</td><td></td></tr><tr><td>CT-50</td><td>Solicitações e OS</td><td>Rastreio chave → valor da OS-02 em 6 telas (portal, API, fila, OS, campo, portal)</td><td>Cliente 1 / Prestadora 1</td><td>21 campos rastreados: 9 ok, 5 parciais, 7 errados, perdidos ou não verificáveis</td><td>BUG-12, BUG-28, INC-35, BUG-17</td></tr><tr><td>CT-51</td><td>Cadastros</td><td>Corte na digitação: 35 campos de texto em 6 formulários (4.999 caracteres)</td><td>Cliente 2 / Prestadora 2 / visitante</td><td>9 campos cortam (cadastro da prestadora, CNPJ, UF); 26 não têm limite</td><td>INC-36, BUG-26</td></tr><tr><td>CT-52</td><td>Solicitações e OS</td><td>Envio acima e no limite da API e chegada na prestadora (SOL-2026-0007, rejeitada depois)</td><td>Cliente 2 / Prestadora 1</td><td>Acima: recusa genérica. No limite: chega inteiro</td><td>BUG-26</td></tr><tr><td>CT-53</td><td>Solicitações e OS</td><td>Caracteres especiais de ponta a ponta (acentos, emoji, aspas, &lt;b&gt;, &lt;img onerror&gt;, &lt;script&gt;, SQL, japonês, árabe)</td><td>Cliente 1 / Prestadora 2</td><td>OK: valores idênticos no campo, no payload, na fila e no portal; HTML exibido como texto; nenhum alert() executado (sem XSS)</td><td></td></tr><tr><td>CT-54</td><td>App de campo</td><td>Campos numéricos do relatório (negativo, letras, notação científica, vírgula, valor enorme)</td><td>Prestadora 1</td><td>Falhou: sem validação útil; salva com valores inválidos</td><td>BUG-29, INC-37</td></tr><tr><td>CT-55</td><td>Navegação geral</td><td>Idioma no app web (Prestadora 2): 13 telas × PT/EN/ES, troca salva no perfil</td><td>Prestadora (admin)</td><td>EN e ES traduzidos; notificações em PT; auditoria com ações em EN; troca salva (PUT /User/me/language)</td><td>TRA-17, INC-32</td></tr><tr><td>CT-56</td><td>Navegação geral</td><td>Idioma no portal: Cliente 2 (13 telas × PT/EN/ES) e Operator (6 telas)</td><td>Cliente admin / Operator</td><td>Traduzido navegando pelo menu; não salva ao recarregar; notificações em PT</td><td>BUG-30, TRA-17, TRA-08, INC-32</td></tr><tr><td>CT-57</td><td>App de campo</td><td>Idioma no app de campo (5 telas) seguindo o idioma do usuário em EN e ES</td><td>Prestadora (campo)</td><td>Segue o idioma do app web; 2 títulos em PT; ES mistura tú/usted</td><td>TRA-18, TRA-19</td></tr>
+</tbody></table>
+<p><b>Não executado ou bloqueado:</b></p>
+<ul>
+  <li>5 OS de radiografia (RT): técnica não habilitada no plano das prestadoras (BUG-11).</li>
+  <li>Envio do relatório para aprovação, etapa "Aguardando RT", aprovação/rejeição e encerramento pelo cliente: bloqueados pelo BUG-15; plano com limite de 1 usuário (BUG-21, INC-25).</li>
+  <li>Perfis Inspetor, Gerente, Auditor e Assistente Operacional (prestadora) e Auditor (cliente) não foram criados.</li>
+  <li>Exportação de relatórios (CSV/PDF) e filtros de período (data final antes da inicial) não foram exercitados: não há relatório publicado (BUG-15).</li>
+  <li>Conferir no portal se o relatório chega completo (campos, fotos e anexos) depois da sincronização (regra da seção 3): não foi possível, porque o relatório não sai da prestadora (BUG-15). O envio ao servidor foi confirmado pela API (sync APPLIED e upload das imagens 200).</li>
+  <li>Garantir que o cliente acompanhe a execução sem conseguir alterar dados técnicos: não verificado, porque não houve relatório visível ao cliente.</li>
+  <li>Cadastros: editar, buscar, excluir e excluir item em uso não foram exercitados (unidades não podem ser excluídas, só inativadas). Sessão expirada e link de recuperação vencido (o token do portal vale 1 hora) também não.</li>
+  <li>Recuperação de senha do app não foi repetida em outra conta, para não bloquear mais um usuário (BUG-23).</li>
+  <li>"Solicitar acesso" do portal não foi concluído: exige verificação anti-robô.</li>
+  <li>Fora do escopo da proposta: performance, carga e segurança (pentest).</li>
+</ul>
+<p><b>Navegadores e dispositivos:</b> Chromium 131 (Playwright 1.49) em desktop 1366×800 e emulação de Pixel 7 (app de campo inteiro; 7 telas do app web e 7 do portal); e-mails conferidos no Gmail web. Não houve celular físico, Firefox, Safari ou app instalável (o app de campo foi usado como PWA web).</p>
+<p><b>Equipe e esforço:</b> a proposta prevê 3 testadores e 20 horas. A execução foi feita por um testador com automação (Playwright), em papéis separados: Clientes 1 e 2, Prestadoras 1 e 2, Responsável Técnico e Operator. Cada achado tem prints e o log das chamadas de API, com senhas, tokens e códigos omitidos.</p>
+<p><b>Contas de teste:</b> Prestadora 1 · Prestadora 2 · Cliente 1 · Cliente 2 · Prestadora 1 · Responsável Técnico · Cliente 1 · Operator — dados fictícios; senhas guardadas fora do relatório.</p>
+</section>
+
+<section><h2><span>09</span> · Próximos passos</h2>
+<p><b>Antes do reteste (Backoffice Inspemax):</b></p>
+<ol>
+  <li>Cadastrar tipos de equipamento (UT e MT) — destrava BUG-15 e todas as OS.</li>
+  <li>Habilitar RT nas prestadoras de teste e cadastrar procedimentos e instruções de trabalho.</li>
+  <li>Ajustar o plano das prestadoras de teste para comportar Inspetor e Responsável Técnico.</li>
+</ol>
+<p><b>Retestar depois das correções:</b></p>
+<ul>
+  <li>Ciclo completo das 15 OS até a entrega e o encerramento pelo cliente, incluindo "Aguardando RT".</li>
+  <li>Mapeamento de campos solicitação → OS → inspeção → portal (BUG-12, INC-20, INC-22).</li>
+  <li>Datas e fusos horários entre app web, app de campo e portal (BUG-14, BUG-17).</li>
+  <li>Links e conteúdo de todos os e-mails (BUG-19, INC-24, INC-27) e idioma por conta (TRA-06, TRA-08, TRA-14).</li>
+  <li>Permissões por perfil na prestadora (BUG-20) e limite de usuários (BUG-21).</li>
+  <li>Validações de cadastro (BUG-02, BUG-03, BUG-04, BUG-10, BUG-16, BUG-18).</li>
+  <li>Recuperação de senha do app e do portal (BUG-23, BUG-24, INC-28) e uso no celular (INC-29, MEL-08).</li>
+</ul>
+</section>
+
+<section><h2><span>10</span> · Critérios de conclusão (seção 10 da proposta)</h2>
+<table class="cob"><thead><tr><th>Critério</th><th>Situação</th><th>Onde está</th></tr></thead><tbody>
+<tr><td>As 15 OS identificadas, cada uma com o percurso concluído ou o impedimento registrado</td><td><b>Atendido</b>: 10 com percurso até o relatório de campo; 5 com impedimento (RT)</td><td>Seção 07 · painel "Matriz 15 OS"</td></tr>
+<tr><td>Os 15 relatórios técnicos preenchidos pelo app de campo ou com o impedimento documentado com evidência</td><td><b>Atendido</b>: 10 preenchidos e sincronizados no app de campo; 5 impedidos (BUG-11). A entrega ao cliente está bloqueada (BUG-15)</td><td><code>evidencias/field/relatorio-OS-*</code></td></tr>
+<tr><td>Cobertura exploratória registrada, mesmo com o roteiro travado</td><td><b>Atendido</b>, com as lacunas listadas na seção 08</td><td>Seção 08 · 57 cenários</td></tr>
+</tbody></table>
+</section>
+
+<section><h2><span>11</span> · Fluxo da OS por tela (roteiro de reteste)</h2>
+<p>Cada tela do ciclo da OS, na ordem em que é usada, com o usuário de teste que já existe, o que preencher, o que validar e o que foi encontrado. Serve de roteiro para o reteste depois das correções.</p>
+<table class="cob"><thead><tr><th>Papel</th><th>Sistema</th><th>E-mail</th><th>Uso</th></tr></thead><tbody>
+<tr><td>Cliente 1 (administrador)</td><td>portal-dev</td><td>marvmms+inspemax-c1@gmail.com</td><td>Solicitar, acompanhar, responder, reabrir</td></tr><tr><td>Cliente 1 · Operator</td><td>portal-dev</td><td>marvmms+inspemax-c1op@gmail.com</td><td>Acompanhar com perfil restrito</td></tr><tr><td>Cliente 2 (administrador)</td><td>portal-dev</td><td>marvmms+inspemax-c2@gmail.com</td><td>Solicitar, acompanhar, responder</td></tr><tr><td>Prestadora 1 (administrador)</td><td>app-dev + field-dev</td><td>marvmms+inspemax-p1@gmail.com</td><td>Fila, aceite, planejamento, campo</td></tr><tr><td>Prestadora 1 · Responsável Técnico</td><td>app-dev</td><td>marvmms+inspemax-p1rt@gmail.com</td><td>Aprovar relatório (BLOQUEADA pelo BUG-23)</td></tr><tr><td>Prestadora 2 (administrador)</td><td>app-dev + field-dev</td><td>marvmms+inspemax-p2@gmail.com</td><td>Fila, aceite, planejamento, campo, RDO</td></tr>
+</tbody></table>
+<table class="cob" style="margin-top:8px"><thead><tr><th>#</th><th>Etapa</th><th>Sistema · tela</th><th>Usuário</th><th>O que fazer</th><th>O que validar</th><th>Status</th><th>Achados</th></tr></thead><tbody>
+<tr><td>1</td><td>Acesso</td><td>portal-dev · /login (+ código por e-mail)</td><td>Cliente 1 ou 2</td><td>E-mail, senha e, quando pedido, o código de 6 dígitos</td><td>Senha errada, código antigo, MFA pedido sempre do mesmo jeito, idioma</td><td><b>Testado</b></td><td>INC-06, INC-11, INC-12, TRA-06, MEL-08</td></tr><tr><td>2</td><td>Acesso</td><td>portal-dev · /selecionar-prestadora</td><td>Cliente 1 ou 2</td><td>Escolher a prestadora da sessão</td><td>Só prestadoras vinculadas; idioma</td><td><b>Testado</b></td><td>TRA-06</td></tr><tr><td>3</td><td>Pré-requisito</td><td>portal-dev · /unidades-plantas → New unit / plant</td><td>Cliente (administrador)</td><td>Código, nome, endereço, CEP, fuso</td><td>Vazio, CEP/número/fuso inválidos, clique duplo</td><td><b>Testado</b></td><td>BUG-10, INC-10, TRA-09</td></tr><tr><td>4</td><td>Abertura</td><td>portal-dev · /solicitar-os · etapa 1 Identificação</td><td>Cliente</td><td>Unidade, TAG, ativo, área, descrição, tipo, prioridade, data desejada</td><td>Obrigatórios, data no passado, texto &gt; 4.096, tipo pré-selecionado; caracteres especiais/HTML (CT-53: ok)</td><td><b>Testado</b></td><td>MEL-05, BUG-25, BUG-26, INC-30</td></tr><tr><td>5</td><td>Abertura</td><td>portal-dev · /solicitar-os · etapa 2 Serviço NDT</td><td>Cliente</td><td>Técnica (RT/UT/MT), norma, extensão, idioma do laudo</td><td>RT disponível, idioma sugerido, tradução das opções</td><td><b>Testado</b></td><td>BUG-11, INC-14, TRA-10</td></tr><tr><td>6</td><td>Abertura</td><td>portal-dev · /solicitar-os · etapa 3 Documentos</td><td>Cliente</td><td>Anexar PDF/DWG/JPG/PNG (até 10 × 50 MB)</td><td>Upload, chegada na prestadora</td><td><b>Testado</b></td><td>INC-30</td></tr><tr><td>7</td><td>Abertura</td><td>portal-dev · /solicitar-os · etapa 4 Revisão</td><td>Cliente</td><td>Confirmar e Enviar solicitação</td><td>Resumo completo, erro claro no envio, protocolo</td><td><b>Testado</b></td><td>INC-13, INC-30, BUG-26</td></tr><tr><td>8</td><td>Tratamento</td><td>app-dev · /solicitacoes-os (Fila de OS)</td><td>Prestadora</td><td>Abrir a solicitação e conferir o escopo</td><td>Campos iguais ao que o cliente digitou, anexos</td><td><b>Testado</b></td><td>BUG-12, TRA-11</td></tr><tr><td>9</td><td>Tratamento</td><td>app-dev · Fila → ⋮ → Pedir informações</td><td>Prestadora</td><td>Justificativa (mín. 3 caracteres)</td><td>Cliente vê o pedido e é avisado</td><td><b>Testado</b></td><td>DIG-05, INC-24</td></tr><tr><td>10</td><td>Tratamento</td><td>portal-dev · /minhas-os → Editar (responder)</td><td>Cliente</td><td>Editar a solicitação e reenviar</td><td>Resposta registrada, prestadora vê</td><td><b>Testado</b></td><td>MEL-06, INC-18</td></tr><tr><td>11</td><td>Tratamento</td><td>app-dev · Fila → ⋮ → Rejeitar</td><td>Prestadora</td><td>Justificativa</td><td>Cliente vê motivo, notificação, e-mail</td><td><b>Testado</b></td><td>INC-24</td></tr><tr><td>12</td><td>Tratamento</td><td>portal-dev · /minhas-os → Reopen request</td><td>Cliente</td><td>Motivo (opcional) e reabrir</td><td>Volta para a fila, histórico</td><td><b>Testado</b></td><td>TRA-15</td></tr><tr><td>13</td><td>Tratamento</td><td>app-dev · Fila → ⋮ → Aceitar</td><td>Prestadora</td><td>Responsável, equipe, tipo, prioridade, idioma, datas</td><td>Responsável pré-selecionado, prioridade, datas</td><td><b>Testado</b></td><td>BUG-13, INC-17</td></tr><tr><td>14</td><td>Abertura (sem cadastro)</td><td>app-dev · /clientes → Novo cliente (5 etapas) + Adicionar unidade</td><td>Prestadora</td><td>CNPJ, relação, operação, sem convite</td><td>Linguagem, unidade obrigatória</td><td><b>Testado</b></td><td>DIG-09</td></tr><tr><td>15</td><td>Abertura (sem cadastro)</td><td>app-dev · /ordens-servico → Nova Ordem</td><td>Prestadora</td><td>Cliente, endereço, projeto, EPI, datas, turno, hospedagem, mobilização, responsável, descrição</td><td>Obrigatórios com aviso, datas inválidas</td><td><b>Testado</b></td><td>BUG-18, BUG-27</td></tr><tr><td>16</td><td>Planejamento</td><td>app-dev · OS → Continuar Planejamento</td><td>Prestadora</td><td>EPI, turno, hospedagem, mobilização, desenho, WPS</td><td>Datas preservadas, painel atualizado</td><td><b>Testado</b></td><td>BUG-14, BUG-17, INC-19</td></tr><tr><td>17</td><td>Planejamento</td><td>app-dev · OS → Nova Inspeção / planejamento da inspeção (4 etapas)</td><td>Prestadora</td><td>Técnica, material, espessura, equipamento, escopo, procedimento, norma</td><td>Obrigatórios, equipamento, RT</td><td><b>Testado</b></td><td>BUG-15, BUG-16, DIG-07</td></tr><tr><td>18</td><td>Pré-requisito</td><td>app-dev · /equipamentos → Novo Equipamento</td><td>Prestadora</td><td>Identificação, tipo, modelo, série, fabricante</td><td>Lista de tipos</td><td><b>Bloqueado</b></td><td>BUG-15</td></tr><tr><td>19</td><td>Inspeção</td><td>field-dev · Login + vincular aparelho + termos</td><td>Prestadora (mesma conta)</td><td>E-mail, senha, aceite</td><td>Mensagens, versões dos termos</td><td><b>Testado</b></td><td>INC-15, INC-16</td></tr><tr><td>20</td><td>Inspeção</td><td>field-dev · OS → ⋮ → Iniciar</td><td>Prestadora</td><td>Iniciar a OS</td><td>Status, relatório sem iniciar</td><td><b>Testado</b></td><td>DIG-08, INC-23</td></tr><tr><td>21</td><td>Inspeção</td><td>field-dev · Inspeção · 8 etapas do relatório</td><td>Prestadora</td><td>Plano de varredura, preparação, recursos, dados técnicos, resultados, fotos, relatório, revisão</td><td>Obrigatórios, campos numéricos (faixa e letras), fotos, sem sinal, fila, sincronização</td><td><b>Testado</b></td><td>INC-20, DIG-06, BUG-29</td></tr><tr><td>22</td><td>Inspeção</td><td>field-dev · OS → Criar RDO</td><td>Prestadora</td><td>Data, turno, entrada/saída, atividades</td><td>Obrigatórios, sincronização, chegada no web</td><td><b>Testado</b></td><td>INC-31</td></tr><tr><td>23</td><td>Entrega</td><td>app-dev · Revisar e concluir relatório · 'Aguardando RT'</td><td>Prestadora / Responsável Técnico</td><td>Revisar, aprovar e publicar</td><td>Fluxo de documentos, assinatura</td><td><b>Bloqueado</b></td><td>BUG-15, BUG-23, INC-25</td></tr><tr><td>24</td><td>Entrega</td><td>portal-dev · /relatorios (Reports &amp; Daily reports)</td><td>Cliente</td><td>Conferir, comentar, aprovar ou rejeitar o laudo</td><td>Dados completos vindos do campo, sem editar dados técnicos</td><td><b>Bloqueado</b></td><td>BUG-15, MEL-07</td></tr><tr><td>25</td><td>Encerramento</td><td>portal-dev + app-dev · /os (My work orders) e lista de OS</td><td>Cliente e Prestadora</td><td>Conferir status final e histórico</td><td>Mesmo número, status e datas nos dois lados; cliente sem campos editáveis; nada de outra empresa</td><td><b>Testado</b></td><td>INC-22, INC-21, INC-33</td></tr><tr><td>26</td><td>Tratamento</td><td>portal-dev · /minhas-os → Cancel</td><td>Cliente</td><td>Motivo do cancelamento</td><td>Status Canceled, prestadora vê e é avisada</td><td><b>Testado</b></td><td>INC-34, TRA-16</td></tr><tr><td>27</td><td>Tratamento</td><td>app-dev · Fila → Processadas · OS → Filtros e busca</td><td>Prestadora</td><td>Trocar de aba, buscar por número</td><td>Situações certas, busca com e sem resultado</td><td><b>Testado</b></td><td></td></tr><tr><td>28</td><td>Notificações</td><td>app-dev · Sino → /notificacoes (todas as páginas)</td><td>Prestadora</td><td>Abrir, paginar, conferir cada evento</td><td>Evento × aviso (seção 12)</td><td><b>Testado</b></td><td>INC-24, INC-34</td></tr><tr><td>29</td><td>Notificações</td><td>portal-dev · /notificacoes (por prestadora selecionada)</td><td>Cliente admin e Operator</td><td>Abrir em cada prestadora</td><td>Evento × aviso; Operator também recebe</td><td><b>Testado</b></td><td>INC-34, TRA-13</td></tr><tr><td>30</td><td>Notificações</td><td>Gmail · E-mails de contato@inspemax.com</td><td>Todos (aliases)</td><td>Conferir remetente, idioma, link e evento</td><td>Link para o ambiente certo, e-mail nos eventos-chave</td><td><b>Testado</b></td><td>BUG-19, INC-24, INC-27</td></tr>
+</tbody></table>
+</section>
+
+<section><h2><span>12</span> · Notificações: evento × canal × destinatário</h2>
+<p>Conferido no sino do app (Prestadoras 1 e 2, todas as páginas), na central do portal (Clientes 1 e 2 em cada prestadora e o Operator do Cliente 1) e no Gmail (e-mails de contato@inspemax.com até 18/11). 9 eventos geram e-mail, 7 geram aviso no sistema e 6 não geram aviso nenhum.</p>
+<table class="cob"><thead><tr><th>#</th><th>Evento</th><th>Quem deveria saber</th><th>No sistema</th><th>E-mail</th><th>Observação</th></tr></thead><tbody>
+<tr><td>1</td><td>Prestadora se cadastra</td><td>Admin da prestadora</td><td><b>—</b></td><td><b>Sim</b></td><td>'Sob análise' em texto puro (INC-04)</td></tr><tr><td>2</td><td>Backoffice libera a prestadora</td><td>Admin da prestadora</td><td><b>—</b></td><td><b>Sim</b></td><td>Texto puro, com convite (INC-08)</td></tr><tr><td>3</td><td>Cliente se cadastra</td><td>Admin do cliente</td><td><b>—</b></td><td><b>Sim</b></td><td>Convite 'Ative sua empresa' em ~1 min, sem análise (INC-05)</td></tr><tr><td>4</td><td>Login do cliente com MFA</td><td>Usuário do cliente</td><td><b>—</b></td><td><b>Sim</b></td><td>Idioma alterna PT/EN (TRA-06)</td></tr><tr><td>5</td><td>Admin da prestadora convida usuário</td><td>Novo usuário</td><td><b>—</b></td><td><b>Sim</b></td><td>Reaproveita o texto 'acesso liberado' (INC-27)</td></tr><tr><td>6</td><td>Admin do cliente convida usuário</td><td>Novo usuário</td><td><b>—</b></td><td><b>Sim</b></td><td>Em inglês; envio lento gera 2 e-mails (BUG-22, TRA-14)</td></tr><tr><td>7</td><td>Cliente envia solicitação</td><td>Prestadora</td><td><b>Sim</b></td><td><b>Não</b></td><td>'Nova solicitação de OS'</td></tr><tr><td>8</td><td>Prestadora pede informações</td><td>Cliente</td><td><b>Sim</b></td><td><b>Não</b></td><td>Só o admin do cliente vê; Operator não</td></tr><tr><td>9</td><td>Cliente responde e reenvia</td><td>Prestadora</td><td><b>Sim</b></td><td><b>Não</b></td><td>Chega como outra 'Nova solicitação', não como resposta</td></tr><tr><td>10</td><td>Prestadora aceita</td><td>Cliente</td><td><b>Sim</b></td><td><b>Não</b></td><td>'Solicitação aceita' + 'Ordem de serviço criada'</td></tr><tr><td>11</td><td>OS criada / atribuída</td><td>Responsável na prestadora</td><td><b>Sim</b></td><td><b>Sim</b></td><td>Link do e-mail vai para produção (BUG-19)</td></tr><tr><td>12</td><td>Inspeção criada no aceite (8 inspeções)</td><td>Inspetor</td><td><b>Não</b></td><td><b>Não</b></td><td>Só as 2 criadas à mão ('Nova Inspeção') avisam (INC-24)</td></tr><tr><td>13</td><td>Prestadora rejeita</td><td>Cliente</td><td><b>Sim</b></td><td><b>Não</b></td><td>Marcada como crítica no portal</td></tr><tr><td>14</td><td>Cliente reabre</td><td>Prestadora</td><td><b>Sim</b></td><td><b>Não</b></td><td>'Solicitação de OS reaberta'</td></tr><tr><td>15</td><td>Cliente cancela</td><td>Prestadora</td><td><b>Não</b></td><td><b>Não</b></td><td>Some da fila sem aviso (INC-34)</td></tr><tr><td>16</td><td>OS iniciada no campo</td><td>Cliente</td><td><b>Não</b></td><td><b>Não</b></td><td>Cliente só vê o status mudar (MEL-07)</td></tr><tr><td>17</td><td>Relatório de campo sincronizado</td><td>Prestadora / cliente</td><td><b>Não</b></td><td><b>Não</b></td><td>Nenhum aviso de execução (MEL-07)</td></tr><tr><td>18</td><td>RDO criado e sincronizado</td><td>Prestadora / cliente</td><td><b>Não</b></td><td><b>Não</b></td><td></td></tr><tr><td>19</td><td>Recuperação de senha no app</td><td>Usuário</td><td><b>—</b></td><td><b>Sim</b></td><td>Senha temporária em texto (BUG-24)</td></tr><tr><td>20</td><td>Recuperação de senha no portal</td><td>Usuário</td><td><b>—</b></td><td><b>Sim</b></td><td>Token de 64 caracteres, em inglês (INC-28)</td></tr><tr><td>21</td><td>Qualquer evento da empresa</td><td>Operator do cliente</td><td><b>Não</b></td><td><b>Não</b></td><td>Central vazia (0) para o Operator (INC-34)</td></tr>
+</tbody></table>
+<p>Evidências: <code>evidencias/notificacoes/</code> (prints e texto de cada central) e <code>evidencias/onboarding-email/</code> (prints e lista dos e-mails com links).</p>
+</section>
+
+<section><h2><span>13</span> · Rastreio chave → valor e limites dos campos</h2>
+<p>Rastreio da OS-02 (SOL-2026-0001 → OS-2026-0001 → INS-2026-0001-1) e da SOL-2026-0007 (teste de limites). Backoffice Inspemax não foi acessado (sem credencial): a chegada ao servidor é comprovada pela resposta da API, que devolve os dados gravados.</p>
+<table class="cob"><thead><tr><th>Campo (quem preenche)</th><th>Valor</th><th>Chave na API</th><th>Limite tela / API</th><th>Fila (prestadora)</th><th>OS (app)</th><th>App de campo</th><th>Portal (OS)</th><th>Chegou certo?</th></tr></thead><tbody>
+<tr><td>Unidade / Planta <small>(Cliente)</small></td><td>Planta QA Cliente 1</td><td><code>targetCustomerAddressId</code></td><td>lista / —</td><td>Unidade</td><td>Unidade</td><td>Local / Endereço</td><td>Unit</td><td><b>Sim</b></td></tr><tr><td>Tag do ativo <small>(Cliente)</small></td><td>TAG-OS-02</td><td><code>tagId</code></td><td>sem limite / 100</td><td>Tag</td><td>TAG</td><td>TAG</td><td>Asset</td><td><b>Sim · limite só na API (BUG-26)</b></td></tr><tr><td>Ativo / Componente <small>(Cliente)</small></td><td>Vaso de pressão OS-02</td><td><code>project</code></td><td>sem limite / 512</td><td>Projeto</td><td>Projeto</td><td>Obra / Projeto</td><td>Asset</td><td><b>Não · vira 'Projeto' (BUG-12)</b></td></tr><tr><td>Área / Setor <small>(Cliente)</small></td><td>Área de testes QA</td><td><code>component</code></td><td>sem limite / 256</td><td>Componente</td><td>Componente</td><td>Componente e título da inspeção</td><td>Techniques (coluna errada)</td><td><b>Não · vira 'Componente' e título (BUG-12, INC-20, INC-22)</b></td></tr><tr><td>Descrição / motivo <small>(Cliente)</small></td><td>[QA Runbox] OS-02 · UT · …</td><td><code>reason (+ copiado em observations)</code></td><td>sem limite / 4096</td><td>Motivo e Observações</td><td>Observações / Descrição</td><td>— (não aparece)</td><td>— (não aparece no detalhe da OS)</td><td><b>Parcial · inspetor não vê o motivo (BUG-28)</b></td></tr><tr><td>Tipo de OS <small>(Cliente)</small></td><td>Inspection / verification</td><td><code>requestedOrderType</code></td><td>lista / —</td><td>Verificação de inspeção</td><td>Tipo</td><td>—</td><td>Type</td><td><b>Parcial · tradução diferente (TRA-11)</b></td></tr><tr><td>Prioridade <small>(Cliente)</small></td><td>Normal</td><td><code>requestedPriority</code></td><td>lista / —</td><td>Normal</td><td>Média</td><td>—</td><td>Priority Normal</td><td><b>Parcial · 'Média' na lista (INC-17)</b></td></tr><tr><td>Data desejada <small>(Cliente)</small></td><td>15/12/2026</td><td><code>desiredDate</code></td><td>sem validação / aceita passado</td><td>Data desejada 15/12/2026</td><td>—</td><td>—</td><td>2026-12-15 (ISO)</td><td><b>Parcial · aceita data passada (BUG-25)</b></td></tr><tr><td>Técnica <small>(Cliente)</small></td><td>UT</td><td><code>techniques</code></td><td>lista / —</td><td>Técnicas END UT</td><td>Técnicas END UT</td><td>UT</td><td>TECHNIQUES vazio; inspeção 'Ultrasound'</td><td><b>Parcial (INC-33)</b></td></tr><tr><td>Norma / código <small>(Cliente)</small></td><td>ASME V Art. 4</td><td><code>standard</code></td><td>sem limite / 256</td><td>Norma</td><td>—</td><td>Normas</td><td>—</td><td><b>Sim</b></td></tr><tr><td>Extensão da inspeção <small>(Cliente)</small></td><td>100% das soldas</td><td><code>inspectionExtent</code></td><td>lista / —</td><td>Extensão da inspeção</td><td>— (some)</td><td>— (some)</td><td>—</td><td><b>Não · perde-se depois da fila (BUG-28)</b></td></tr><tr><td>Idioma do relatório <small>(Cliente / Prestadora)</small></td><td>Inglês (cliente) → Português (aceite)</td><td><code>requestedReportLanguage / reportLanguage</code></td><td>lista / —</td><td>Idioma solicitado: Inglês</td><td>Português (Brasil)</td><td>Português (Brasil)</td><td>Portuguese (Brazil)</td><td><b>Sim (prestadora pode trocar; fica registrado)</b></td></tr><tr><td>Restrições / informações adicionais <small>(Cliente)</small></td><td>600 caracteres (SOL-2026-0007)</td><td><code>accessRestrictions</code></td><td>sem limite / ≥ 600</td><td>Restrições (inteiro)</td><td>Restrições e observações</td><td>—</td><td>—</td><td><b>Sim</b></td></tr><tr><td>Anexos (etapa 3) <small>(Cliente)</small></td><td>anexo-teste.pdf + OS-02-foto2.png</td><td><code>/attachments</code></td><td>10 × 50 MB / —</td><td>Anexos 2 (nome e tamanho)</td><td>não conferido (solicitação rejeitada)</td><td>—</td><td>Attachments (0) na solicitação sem anexo</td><td><b>Sim na fila · revisão não lista (INC-30)</b></td></tr><tr><td>Prazo (aceite) <small>(Prestadora)</small></td><td>15/12/2026 17:00</td><td><code>dueDate</code></td><td>data / não aceita passado</td><td>—</td><td>14/12/2026 21:00 após planejar</td><td>15/12/2026</td><td>2026-12-15T00:00:00Z</td><td><b>Não · muda e diverge (BUG-14, BUG-17)</b></td></tr><tr><td>Início / término previstos <small>(Prestadora)</small></td><td>18/11 08:00 → 18/11 17:00</td><td><code>plannedStartDate / plannedEndDate</code></td><td>data / término ≥ início</td><td>—</td><td>17/11 após planejar</td><td>18/11/2026</td><td>2026-11-18T00:00:00Z (sem hora)</td><td><b>Não (BUG-17, INC-33)</b></td></tr><tr><td>Desenho isométrico <small>(Prestadora)</small></td><td>ISO-OS-02</td><td><code>isometricDrawingNumber</code></td><td>sem limite / não testado</td><td>—</td><td>Número do Desenho Isométrico</td><td>Desenho</td><td>—</td><td><b>Sim</b></td></tr><tr><td>WPS/EPS <small>(Prestadora)</small></td><td>WPS-QA-OS-02</td><td><code>wpsEpsNumber</code></td><td>sem limite / não testado</td><td>—</td><td>Número WPS/EPS</td><td>— (inspetor não vê)</td><td>—</td><td><b>Não chega ao campo (BUG-28)</b></td></tr><tr><td>EPI / Turno / Hospedagem / Mobilização <small>(Prestadora)</small></td><td>Capacete / Diurno / Sim / Veículo próprio</td><td><code>planning (multipart)</code></td><td>lista / —</td><td>—</td><td>Turno Diurno · Hospedagem Sim · Mobilização Veículo próprio</td><td>pendências resolvidas</td><td>—</td><td><b>Sim</b></td></tr><tr><td>Relatório de campo (etapas 1–8, fotos) <small>(Inspetor)</small></td><td>textos 'QA OS-xx n', 2–3 fotos</td><td><code>sync/push INSPECTION + /images</code></td><td>fotos 20 × 10 MB / —</td><td>—</td><td>não visível no web (inspeção 'Em planejamento')</td><td>salvo e sincronizado (APPLIED)</td><td>— (nenhum relatório)</td><td><b>Não verificável · BUG-15</b></td></tr><tr><td>RDO <small>(Inspetor)</small></td><td>observações + 1 atividade</td><td><code>sync/push CREATE_RDO</code></td><td>observações 2048 / —</td><td>—</td><td>RDO (1)</td><td>Rascunho</td><td>—</td><td><b>Sim · aceita vazio (INC-31)</b></td></tr>
+</tbody></table>
+<p style="margin-top:8px"><b>Corte na digitação</b> — 4.999 caracteres digitados em cada campo de texto, sem salvar:</p>
+<table class="cob"><thead><tr><th>Formulário</th><th>Campo</th><th>maxlength</th><th>Ficou com</th></tr></thead><tbody>
+<tr><td>Portal · cadastro do cliente</td><td>Razão social da empresa *</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>Portal · cadastro do cliente</td><td>CNPJ *</td><td>18</td><td>18 (cortou)</td></tr><tr><td>Portal · cadastro do cliente</td><td>Nome do administrador *</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>Portal · cadastro do cliente</td><td>E-mail do administrador *</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>Portal · cadastro do cliente</td><td>Código da prestadora (opcional)</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>App · cadastro da prestadora</td><td>Razão social *</td><td>200</td><td>200 (cortou)</td></tr><tr><td>App · cadastro da prestadora</td><td>Documento empresarial *</td><td>50</td><td>50 (cortou)</td></tr><tr><td>App · cadastro da prestadora</td><td>Nome fantasia</td><td>200</td><td>200 (cortou)</td></tr><tr><td>App · cadastro da prestadora</td><td>E-mail institucional</td><td>255</td><td>255 (cortou)</td></tr><tr><td>App · cadastro da prestadora</td><td>Telefone com código do país</td><td>30</td><td>30 (cortou)</td></tr><tr><td>App · cadastro da prestadora</td><td>Nome completo do administrador *</td><td>100</td><td>100 (cortou)</td></tr><tr><td>App · cadastro da prestadora</td><td>E-mail pessoal do administrador *</td><td>255</td><td>255 (cortou)</td></tr><tr><td>Portal · nova unidade</td><td>Código *</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>Portal · nova unidade</td><td>Nome da unidade / planta *</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>Portal · nova unidade</td><td>Logradouro *</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>Portal · nova unidade</td><td>Número *</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>Portal · nova unidade</td><td>Bairro *</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>Portal · nova unidade</td><td>Cidade *</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>Portal · nova unidade</td><td>Estado *</td><td>2</td><td>2 (cortou)</td></tr><tr><td>Portal · nova unidade</td><td>CEP *</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>Portal · nova unidade</td><td>Fuso horário</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>Portal · solicitação etapa 1</td><td>Tag do ativo *</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>Portal · solicitação etapa 1</td><td>Ativo / Componente *</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>Portal · solicitação etapa 1</td><td>Área / Setor *</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>Portal · solicitação etapa 1</td><td>Descrição do problema / motivo da inspeção *</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>Portal · solicitação etapa 2</td><td>Norma / código de referência *</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>Portal · solicitação etapa 2</td><td>Restrições de acesso / informações adicionais</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>Portal · solicitação etapa 3</td><td>Observações para o inspetor</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>App · Nova Ordem</td><td>Nome do projeto</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>App · Nova Ordem</td><td>Informe o TAG do equipamento</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>App · Nova Ordem</td><td>Informe o componente</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>App · Nova Ordem</td><td>Informe o número do desenho isométrico</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>App · Nova Ordem</td><td>Informe o número WPS/EPS</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>App · Nova Ordem</td><td>Descreva os detalhes da ordem de serviço</td><td>—</td><td>4999 (sem limite)</td></tr><tr><td>App · Nova Ordem</td><td>Revise ou complemente as informações enviadas pelo</td><td>—</td><td>4999 (sem limite)</td></tr>
+</tbody></table>
+<p style="margin-top:8px"><b>Envio acima e no limite da API</b> (SOL-2026-0007, rejeitada depois):</p>
+<ul><li>tentativa-1: {&quot;tag&quot;:600,&quot;ativo&quot;:600,&quot;area&quot;:600,&quot;desc&quot;:4096,&quot;norma&quot;:600,&quot;restr&quot;:600,&quot;obs&quot;:600} → recusada: The field TagId must be a string with a maximum length of 100. · The field Project must be a string with a maximum length of 512. · The field Standard must be a string with a maximum length of 256. · The field Component must be a string with a maximum length of 256. — tela: "Não foi possível enviar a solicitação."</li><li>tentativa-2-no-limite: {&quot;tag&quot;:100,&quot;ativo&quot;:512,&quot;area&quot;:256,&quot;desc&quot;:4096,&quot;norma&quot;:256,&quot;restr&quot;:600,&quot;obs&quot;:600} → enviada SOL-2026-0007; na prestadora todos os campos chegaram inteiros (marcador -FIM preservado)</li></ul>
+</section>
+
+<section><h2><span>14</span> · Idiomas: sistema × papel × tópico</h2>
+<p>Varredura automática do texto de cada tela (pt, en, es) com revisão manual dos falsos positivos (palavras comuns aos idiomas, como 'Total', 'Técnica', 'Ver detalhes'). ✓ = sem texto em outro idioma; ⚠ = há problema (ver achado). 'Dashboard' em PT foi aceito como termo de uso corrente. Como cada idioma é trocado: app web pelo globo do cabeçalho (salvo no perfil); portal pelo seletor do cabeçalho (só vale na sessão, BUG-30); app de campo não tem seletor e segue o idioma do usuário definido no app web.</p>
+<table class="cob"><thead><tr><th>Sistema</th><th>Papel</th><th>Tópico do fluxo</th><th>Português</th><th>Inglês</th><th>Espanhol</th></tr></thead><tbody>
+<tr><td>App web</td><td>Prestadora (admin)</td><td>Acesso · login, cadastro, esqueci a senha</td><td>⚠ TRA-01, TRA-04, DIG-01, BUG-01</td><td>⚠ TRA-02</td><td>⚠ TRA-02, TRA-03, DIG-01</td></tr><tr><td>App web</td><td>Prestadora (admin)</td><td>Acompanhamento · Dashboard</td><td>⚠ TRA-07</td><td>✓</td><td>✓</td></tr><tr><td>App web</td><td>Prestadora (admin)</td><td>Tratamento · Fila de OS e diálogos</td><td>⚠ TRA-11, DIG-05</td><td>✓</td><td>✓</td></tr><tr><td>App web</td><td>Prestadora (admin)</td><td>Planejamento · OS, Tarefas, Calendário</td><td>⚠ TRA-12, DIG-04, DIG-07</td><td>✓</td><td>✓</td></tr><tr><td>App web</td><td>Prestadora (admin)</td><td>Cadastros · Clientes, Equipamentos</td><td>⚠ DIG-09</td><td>✓</td><td>✓</td></tr><tr><td>App web</td><td>Prestadora (admin)</td><td>Administração · Usuários, Equipe, Auditoria, Configurações</td><td>⚠ INC-32 (ações em EN), INC-26</td><td>✓</td><td>✓</td></tr><tr><td>App web</td><td>Prestadora (admin)</td><td>Notificações · sino</td><td>✓</td><td>⚠ TRA-17</td><td>⚠ TRA-17</td></tr><tr><td>App web</td><td>Prestadora (Responsável Técnico)</td><td>Todas</td><td>não testado (conta bloqueada, BUG-23)</td><td>não testado</td><td>não testado</td></tr><tr><td>Portal</td><td>Cliente (admin)</td><td>Acesso · login, cadastro, ativação, MFA</td><td>⚠ INC-02 (sem seletor no login)</td><td>⚠ TRA-06 (código), INC-28</td><td>não há tela pública em ES (sem seletor)</td></tr><tr><td>Portal</td><td>Cliente (admin)</td><td>Abertura · Solicitar OS (4 etapas)</td><td>✓</td><td>⚠ TRA-10, TRA-09</td><td>✓</td></tr><tr><td>Portal</td><td>Cliente (admin)</td><td>Tratamento · Minhas solicitações, reabrir, cancelar</td><td>✓</td><td>⚠ TRA-15, TRA-16 (diálogos mistos)</td><td>não testado (diálogos só em EN/PT)</td></tr><tr><td>Portal</td><td>Cliente (admin)</td><td>Acompanhamento · Dashboard, Minhas OS, detalhe</td><td>✓</td><td>⚠ TRA-13 (data ISO)</td><td>✓</td></tr><tr><td>Portal</td><td>Cliente (admin)</td><td>Notificações</td><td>✓</td><td>⚠ TRA-17</td><td>⚠ TRA-17</td></tr><tr><td>Portal</td><td>Cliente (admin)</td><td>Administração · Empresa, Usuários, Auditoria</td><td>⚠ INC-32</td><td>⚠ INC-32</td><td>⚠ INC-32</td></tr><tr><td>Portal</td><td>Cliente (admin)</td><td>Cadastros · Unidades, Prestadoras</td><td>✓</td><td>⚠ TRA-09</td><td>✓</td></tr><tr><td>Portal</td><td>Cliente (admin)</td><td>Entrega · Relatórios</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Portal</td><td>Cliente (admin)</td><td>Preferência de idioma</td><td>⚠ BUG-30 (não salva)</td><td>⚠ BUG-30, TRA-08</td><td>⚠ BUG-30</td></tr><tr><td>Portal</td><td>Cliente (Operator)</td><td>Dashboard, Solicitar, Minhas solicitações, Minhas OS, Notificações, Empresa</td><td>✓</td><td>✓ (idioma salvo da conta)</td><td>✓</td></tr><tr><td>App de campo</td><td>Prestadora (inspetor)</td><td>Acesso · login, vínculo, termos</td><td>⚠ INC-02, INC-16</td><td>sem seletor (segue o usuário só depois de entrar)</td><td>sem seletor</td></tr><tr><td>App de campo</td><td>Prestadora (inspetor)</td><td>Execução · Início, OSs, Inspeções, RDOs, Sincronizar</td><td>⚠ DIG-06, DIG-08</td><td>⚠ TRA-18</td><td>⚠ TRA-18, TRA-19</td></tr><tr><td>E-mails</td><td>Todos</td><td>Onboarding, códigos, convites, recuperação, atribuições</td><td>⚠ INC-04, INC-27, DIG-02</td><td>⚠ TRA-06, TRA-14, INC-28 (chegam em EN sem pedir)</td><td>não recebido em ES</td></tr>
+</tbody></table>
+<p>Evidências: <code>evidencias/i18n/</code> — um print e o texto de cada tela em cada idioma (app-p2, portal-c2, portal-c1op, field-p2-en, field-p2-es) e <code>marcas.json</code> com as linhas em outro idioma.</p>
+</section>
+</body></html>

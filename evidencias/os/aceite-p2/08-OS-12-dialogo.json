@@ -1,0 +1,106 @@
+{
+  "url": "https://app-dev.inspemax.com/solicitacoes-os?requestId=a0467080-2290-48ff-ab66-b33f3c7ce317",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n6\nTestador Prestadora Dois\nSolicitações de OS\n\nAnalise as solicitações dos clientes e converta o escopo aprovado em uma Ordem de Serviço.\n\nAtualizar\nFila atual\nProcessadas\nTodos os estados\nAguardando análise\nInformação solicitada\nTodos os clientes\nQA Runbox Cliente Dois Ltda\nQA Runbox Cliente Um Ltda\nAplicar\nSolicitações\n1 solicitações\nPROTOCOLO\tCLIENTE\tUNIDADE\tTÉCNICAS END\tENVIADA EM\tSITUAÇÃO\n\nSOL-2026-0004\nVaso de pressão OS-12\n\tQA Runbox Cliente Dois Ltda\tPlanta QA Cliente 2\t\nMT\n\t17/11/2026 12:14\tAguardando análise\nPróxima ação: decidir\nSOL-2026-0004\nQA Runbox Cliente Dois Ltda\n\nPlanta QA Cliente 2\n\nAguardando análise\nJornada do atendimento\nSolicitada\n0%\n⋮\nCliente e solicitante\nSolicitante\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nCNPJ\n57390222000185\nUnidade\nQA-C2-U1 · Planta QA Cliente 2\nRua de Teste, 100, Belém, PA\nEnviada em\n17/11/2026 12:14\nEscopo solicitado\nProjeto\nVaso de pressão OS-12\nComponente\nÁrea de testes QA\nTag\nTAG-OS-12\nTécnicas END\nMT\nTipo solicitado\nVerificação de inspeção\nPrioridade solicitada\nNormal\nIdioma de relatório solicitado\nPortuguês (Brasil)\nSistema de unidades solicitado\nSistema métrico\nData desejada\n15/12/2026\nNorma\nASME V Art. 7\nExtensão da inspeção\n100% das soldas\nMotivo\n[QA Runbox] OS-12 · MT · Cliente 2 → Prestadora 2. Inspeção de solda circunferencial.\nRestrições\n—\nObservações adicionais\n—\nTermos aceitos\nSim · 1.0\nAnexos 0\n\nNenhum anexo enviado nesta solicitação.\n\nHistórico da solicitação\nRascunho criado\n17/11/2026 12:14\nTestador Cliente Dois\nIdioma de relatório solicitado\n—\n→\nPortuguês (Brasil)\nSistema de unidades solicitado\n—\n→\nSistema métrico\nSolicitação enviada\n17/11/2026 12:14\nTestador Cliente Dois\nAceitar\n\nAo aceitar, uma OS e uma inspeção por técnica serão criadas em planejamento. Confirme os recursos e as datas iniciais.\n\nUnidade\n—\nQA-C2-U1 · Planta QA Cliente 2\nResponsável\n—\nTestador Prestadora Dois\nEquipe\nSem equipe\nTipo da OS\nPreventiva\nPeriódica\nCorretiva\nCorretiva planejada\nMelhoria\nVerificação de inspeção\nOutro\nPrioridade\nBaixa\nNormal\nAlta\nUrgente\nIdioma do relatório da OS\nSolicitado pelo cliente: Português (Brasil)\nPortuguês (Brasil)\nSistema de unidades da OS\nSolicitado pelo cliente: Sistema métrico\nSistema métrico\nInício planejado\nFim planejado\nPrazo\nComentário (opcional)\nCancelar\nAceitar",
+  "campos": [
+    {
+      "type": "search",
+      "name": "requestSearch",
+      "label": null,
+      "placeholder": "Buscar protocolo, cliente, projeto ou tag",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "requestStatus",
+      "label": "Filtrar por estado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "name": "requestCustomer",
+      "label": "Filtrar por cliente",
+      "required": false
+    },
+    {
+      "type": "date",
+      "name": "submittedFrom",
+      "label": "Enviada desde",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "submittedTo",
+      "label": "Enviada até",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "Unidade\n—\nQA-C2-U1 · Planta QA Cliente 2",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Responsável\n—\nTestador Prestadora Dois",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Equipe\nSem equipe",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Tipo da OS\nPreventiva\nPeriódica\nCorretiva\nCorretiva planejada\nMelhoria\nVerificação de inspeção\nOutro",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Prioridade\nBaixa\nNormal\nAlta\nUrgente",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Idioma do relatório da OS\nSolicitado pelo cliente: Português (Brasil)\nPortuguês (Brasil)",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Sistema de unidades da OS\nSolicitado pelo cliente: Sistema métrico\nSistema métrico",
+      "required": false
+    },
+    {
+      "type": "datetime-local",
+      "label": "Início planejado",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "datetime-local",
+      "label": "Fim planejado",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "datetime-local",
+      "label": "Prazo",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "label": "Comentário (opcional)",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 4096
+    }
+  ],
+  "erros": []
+}

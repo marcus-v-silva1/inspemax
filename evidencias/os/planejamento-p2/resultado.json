@@ -1,0 +1,22 @@
+[
+ {
+  "os": "OS-2026-0001",
+  "ref": "OS-05",
+  "trecho": "OS-2026-0001 14/12/2026 Planejada Média 1 Inspeções OS-2026-0001 JORNADA DA OS Em planejamento 29% RESPONSÁVEL ATUAL Testador Prestadora Dois PRAZO 15/12/2026 PRINCIPAL PENDÊNCIA EPI PRÓXIMA MELHOR AÇÃO Completar planeja"
+ },
+ {
+  "os": "OS-2026-0002",
+  "ref": "OS-06",
+  "trecho": "OS-2026-0002 14/12/2026 Planejada Média 1 Inspeções QA Runbox Cliente Um Ltda Vaso de pressão OS-05 OS-2026-0001 14/12/2026 Planejada Média 1 Inspeções OS-2026-0002 JORNADA DA OS Em planejamento 29% RESPONSÁVEL ATUAL Tes"
+ },
+ {
+  "os": "OS-2026-0003",
+  "ref": "OS-11",
+  "trecho": "OS-2026-0003 14/12/2026 Planejada Média 1 Inspeções QA Runbox Cliente Um Ltda Vaso de pressão OS-06 OS-2026-0002 14/12/2026 Planejada Média 1 Inspeções QA Runbox Cliente Um Ltda Vaso de pressão OS-05 OS-2026-0001 14/12/2"
+ },
+ {
+  "os": "OS-2026-0004",
+  "ref": "OS-12",
+  "trecho": "OS-2026-0004 14/12/2026 Planejada Média 1 Inspeções QA Runbox Cliente Dois Ltda Vaso de pressão OS-11 OS-2026-0003 14/12/2026 Planejada Média 1 Inspeções QA Runbox Cliente Um Ltda Vaso de pressão OS-06 OS-2026-0002 14/12"
+ }
+]

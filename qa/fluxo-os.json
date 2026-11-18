@@ -1,0 +1,402 @@
+{
+  "usuarios": [
+    {
+      "papel": "Cliente 1 (administrador)",
+      "sistema": "portal-dev",
+      "email": "marvmms+inspemax-c1@gmail.com",
+      "uso": "Solicitar, acompanhar, responder, reabrir"
+    },
+    {
+      "papel": "Cliente 1 · Operator",
+      "sistema": "portal-dev",
+      "email": "marvmms+inspemax-c1op@gmail.com",
+      "uso": "Acompanhar com perfil restrito"
+    },
+    {
+      "papel": "Cliente 2 (administrador)",
+      "sistema": "portal-dev",
+      "email": "marvmms+inspemax-c2@gmail.com",
+      "uso": "Solicitar, acompanhar, responder"
+    },
+    {
+      "papel": "Prestadora 1 (administrador)",
+      "sistema": "app-dev + field-dev",
+      "email": "marvmms+inspemax-p1@gmail.com",
+      "uso": "Fila, aceite, planejamento, campo"
+    },
+    {
+      "papel": "Prestadora 1 · Responsável Técnico",
+      "sistema": "app-dev",
+      "email": "marvmms+inspemax-p1rt@gmail.com",
+      "uso": "Aprovar relatório (BLOQUEADA pelo BUG-23)"
+    },
+    {
+      "papel": "Prestadora 2 (administrador)",
+      "sistema": "app-dev + field-dev",
+      "email": "marvmms+inspemax-p2@gmail.com",
+      "uso": "Fila, aceite, planejamento, campo, RDO"
+    }
+  ],
+  "passos": [
+    {
+      "n": 1,
+      "etapa": "Acesso",
+      "sistema": "portal-dev",
+      "tela": "/login (+ código por e-mail)",
+      "usuario": "Cliente 1 ou 2",
+      "acao": "E-mail, senha e, quando pedido, o código de 6 dígitos",
+      "validar": "Senha errada, código antigo, MFA pedido sempre do mesmo jeito, idioma",
+      "status": "Testado",
+      "achados": "INC-06, INC-11, INC-12, TRA-06, MEL-08",
+      "evidencia": "evidencias/login/cliente1-mfa/"
+    },
+    {
+      "n": 2,
+      "etapa": "Acesso",
+      "sistema": "portal-dev",
+      "tela": "/selecionar-prestadora",
+      "usuario": "Cliente 1 ou 2",
+      "acao": "Escolher a prestadora da sessão",
+      "validar": "Só prestadoras vinculadas; idioma",
+      "status": "Testado",
+      "achados": "TRA-06",
+      "evidencia": "evidencias/login/cliente1-mfa/03-apos-codigo.png"
+    },
+    {
+      "n": 3,
+      "etapa": "Pré-requisito",
+      "sistema": "portal-dev",
+      "tela": "/unidades-plantas → New unit / plant",
+      "usuario": "Cliente (administrador)",
+      "acao": "Código, nome, endereço, CEP, fuso",
+      "validar": "Vazio, CEP/número/fuso inválidos, clique duplo",
+      "status": "Testado",
+      "achados": "BUG-10, INC-10, TRA-09",
+      "evidencia": "evidencias/cadastros/unidade-cliente2/"
+    },
+    {
+      "n": 4,
+      "etapa": "Abertura",
+      "sistema": "portal-dev",
+      "tela": "/solicitar-os · etapa 1 Identificação",
+      "usuario": "Cliente",
+      "acao": "Unidade, TAG, ativo, área, descrição, tipo, prioridade, data desejada",
+      "validar": "Obrigatórios, data no passado, texto > 4.096, tipo pré-selecionado; caracteres especiais/HTML (CT-53: ok)",
+      "status": "Testado",
+      "achados": "MEL-05, BUG-25, BUG-26, INC-30",
+      "evidencia": "evidencias/gaps/solicitacao-anexo/1-cliente/"
+    },
+    {
+      "n": 5,
+      "etapa": "Abertura",
+      "sistema": "portal-dev",
+      "tela": "/solicitar-os · etapa 2 Serviço NDT",
+      "usuario": "Cliente",
+      "acao": "Técnica (RT/UT/MT), norma, extensão, idioma do laudo",
+      "validar": "RT disponível, idioma sugerido, tradução das opções",
+      "status": "Testado",
+      "achados": "BUG-11, INC-14, TRA-10",
+      "evidencia": "evidencias/os/solicitacoes-c1-p1/04-OS-01-sem-RT.png"
+    },
+    {
+      "n": 6,
+      "etapa": "Abertura",
+      "sistema": "portal-dev",
+      "tela": "/solicitar-os · etapa 3 Documentos",
+      "usuario": "Cliente",
+      "acao": "Anexar PDF/DWG/JPG/PNG (até 10 × 50 MB)",
+      "validar": "Upload, chegada na prestadora",
+      "status": "Testado",
+      "achados": "INC-30",
+      "evidencia": "evidencias/gaps/solicitacao-anexo/2-prestadora/02-detalhe.png"
+    },
+    {
+      "n": 7,
+      "etapa": "Abertura",
+      "sistema": "portal-dev",
+      "tela": "/solicitar-os · etapa 4 Revisão",
+      "usuario": "Cliente",
+      "acao": "Confirmar e Enviar solicitação",
+      "validar": "Resumo completo, erro claro no envio, protocolo",
+      "status": "Testado",
+      "achados": "INC-13, INC-30, BUG-26",
+      "evidencia": "evidencias/os/solicitacoes-c1-p1/08-OS-02-etapa4-revisao.png"
+    },
+    {
+      "n": 8,
+      "etapa": "Tratamento",
+      "sistema": "app-dev",
+      "tela": "/solicitacoes-os (Fila de OS)",
+      "usuario": "Prestadora",
+      "acao": "Abrir a solicitação e conferir o escopo",
+      "validar": "Campos iguais ao que o cliente digitou, anexos",
+      "status": "Testado",
+      "achados": "BUG-12, TRA-11",
+      "evidencia": "evidencias/mapeamento/fila-p1/03-solicitacao-0001.png"
+    },
+    {
+      "n": 9,
+      "etapa": "Tratamento",
+      "sistema": "app-dev",
+      "tela": "Fila → ⋮ → Pedir informações",
+      "usuario": "Prestadora",
+      "acao": "Justificativa (mín. 3 caracteres)",
+      "validar": "Cliente vê o pedido e é avisado",
+      "status": "Testado",
+      "achados": "DIG-05, INC-24",
+      "evidencia": "evidencias/os/OS-09-pedir-info-p1/"
+    },
+    {
+      "n": 10,
+      "etapa": "Tratamento",
+      "sistema": "portal-dev",
+      "tela": "/minhas-os → Editar (responder)",
+      "usuario": "Cliente",
+      "acao": "Editar a solicitação e reenviar",
+      "validar": "Resposta registrada, prestadora vê",
+      "status": "Testado",
+      "achados": "MEL-06, INC-18",
+      "evidencia": "evidencias/os/OS-09-resposta-c2/"
+    },
+    {
+      "n": 11,
+      "etapa": "Tratamento",
+      "sistema": "app-dev",
+      "tela": "Fila → ⋮ → Rejeitar",
+      "usuario": "Prestadora",
+      "acao": "Justificativa",
+      "validar": "Cliente vê motivo, notificação, e-mail",
+      "status": "Testado",
+      "achados": "INC-24",
+      "evidencia": "evidencias/os/rejeicao/"
+    },
+    {
+      "n": 12,
+      "etapa": "Tratamento",
+      "sistema": "portal-dev",
+      "tela": "/minhas-os → Reopen request",
+      "usuario": "Cliente",
+      "acao": "Motivo (opcional) e reabrir",
+      "validar": "Volta para a fila, histórico",
+      "status": "Testado",
+      "achados": "TRA-15",
+      "evidencia": "evidencias/gaps/reabrir/"
+    },
+    {
+      "n": 13,
+      "etapa": "Tratamento",
+      "sistema": "app-dev",
+      "tela": "Fila → ⋮ → Aceitar",
+      "usuario": "Prestadora",
+      "acao": "Responsável, equipe, tipo, prioridade, idioma, datas",
+      "validar": "Responsável pré-selecionado, prioridade, datas",
+      "status": "Testado",
+      "achados": "BUG-13, INC-17",
+      "evidencia": "evidencias/os/aceite-p1-OS-02/"
+    },
+    {
+      "n": 14,
+      "etapa": "Abertura (sem cadastro)",
+      "sistema": "app-dev",
+      "tela": "/clientes → Novo cliente (5 etapas) + Adicionar unidade",
+      "usuario": "Prestadora",
+      "acao": "CNPJ, relação, operação, sem convite",
+      "validar": "Linguagem, unidade obrigatória",
+      "status": "Testado",
+      "achados": "DIG-09",
+      "evidencia": "evidencias/cadastros/cliente-avulso-p1/"
+    },
+    {
+      "n": 15,
+      "etapa": "Abertura (sem cadastro)",
+      "sistema": "app-dev",
+      "tela": "/ordens-servico → Nova Ordem",
+      "usuario": "Prestadora",
+      "acao": "Cliente, endereço, projeto, EPI, datas, turno, hospedagem, mobilização, responsável, descrição",
+      "validar": "Obrigatórios com aviso, datas inválidas",
+      "status": "Testado",
+      "achados": "BUG-18, BUG-27",
+      "evidencia": "evidencias/gaps/nova-ordem-datas-p2/"
+    },
+    {
+      "n": 16,
+      "etapa": "Planejamento",
+      "sistema": "app-dev",
+      "tela": "OS → Continuar Planejamento",
+      "usuario": "Prestadora",
+      "acao": "EPI, turno, hospedagem, mobilização, desenho, WPS",
+      "validar": "Datas preservadas, painel atualizado",
+      "status": "Testado",
+      "achados": "BUG-14, BUG-17, INC-19",
+      "evidencia": "evidencias/os/planejamento-p1/"
+    },
+    {
+      "n": 17,
+      "etapa": "Planejamento",
+      "sistema": "app-dev",
+      "tela": "OS → Nova Inspeção / planejamento da inspeção (4 etapas)",
+      "usuario": "Prestadora",
+      "acao": "Técnica, material, espessura, equipamento, escopo, procedimento, norma",
+      "validar": "Obrigatórios, equipamento, RT",
+      "status": "Testado",
+      "achados": "BUG-15, BUG-16, DIG-07",
+      "evidencia": "evidencias/os/plan-inspecao-p1-lote1/"
+    },
+    {
+      "n": 18,
+      "etapa": "Pré-requisito",
+      "sistema": "app-dev",
+      "tela": "/equipamentos → Novo Equipamento",
+      "usuario": "Prestadora",
+      "acao": "Identificação, tipo, modelo, série, fabricante",
+      "validar": "Lista de tipos",
+      "status": "Bloqueado",
+      "achados": "BUG-15",
+      "evidencia": "evidencias/cadastros/equipamentos-p1/"
+    },
+    {
+      "n": 19,
+      "etapa": "Inspeção",
+      "sistema": "field-dev",
+      "tela": "Login + vincular aparelho + termos",
+      "usuario": "Prestadora (mesma conta)",
+      "acao": "E-mail, senha, aceite",
+      "validar": "Mensagens, versões dos termos",
+      "status": "Testado",
+      "achados": "INC-15, INC-16",
+      "evidencia": "evidencias/field/home-p1/"
+    },
+    {
+      "n": 20,
+      "etapa": "Inspeção",
+      "sistema": "field-dev",
+      "tela": "OS → ⋮ → Iniciar",
+      "usuario": "Prestadora",
+      "acao": "Iniciar a OS",
+      "validar": "Status, relatório sem iniciar",
+      "status": "Testado",
+      "achados": "DIG-08, INC-23",
+      "evidencia": "evidencias/field/OS-02-iniciar/"
+    },
+    {
+      "n": 21,
+      "etapa": "Inspeção",
+      "sistema": "field-dev",
+      "tela": "Inspeção · 8 etapas do relatório",
+      "usuario": "Prestadora",
+      "acao": "Plano de varredura, preparação, recursos, dados técnicos, resultados, fotos, relatório, revisão",
+      "validar": "Obrigatórios, campos numéricos (faixa e letras), fotos, sem sinal, fila, sincronização",
+      "status": "Testado",
+      "achados": "INC-20, DIG-06, BUG-29",
+      "evidencia": "evidencias/field/relatorio-OS-03-offline/"
+    },
+    {
+      "n": 22,
+      "etapa": "Inspeção",
+      "sistema": "field-dev",
+      "tela": "OS → Criar RDO",
+      "usuario": "Prestadora",
+      "acao": "Data, turno, entrada/saída, atividades",
+      "validar": "Obrigatórios, sincronização, chegada no web",
+      "status": "Testado",
+      "achados": "INC-31",
+      "evidencia": "evidencias/gaps/rdo-p2/"
+    },
+    {
+      "n": 23,
+      "etapa": "Entrega",
+      "sistema": "app-dev",
+      "tela": "Revisar e concluir relatório · 'Aguardando RT'",
+      "usuario": "Prestadora / Responsável Técnico",
+      "acao": "Revisar, aprovar e publicar",
+      "validar": "Fluxo de documentos, assinatura",
+      "status": "Bloqueado",
+      "achados": "BUG-15, BUG-23, INC-25",
+      "evidencia": "evidencias/os/OS-02-app-apos-campo/02-os.png"
+    },
+    {
+      "n": 24,
+      "etapa": "Entrega",
+      "sistema": "portal-dev",
+      "tela": "/relatorios (Reports & Daily reports)",
+      "usuario": "Cliente",
+      "acao": "Conferir, comentar, aprovar ou rejeitar o laudo",
+      "validar": "Dados completos vindos do campo, sem editar dados técnicos",
+      "status": "Bloqueado",
+      "achados": "BUG-15, MEL-07",
+      "evidencia": "evidencias/os/cliente1-acompanha-p1/05-relatorios.png"
+    },
+    {
+      "n": 25,
+      "etapa": "Encerramento",
+      "sistema": "portal-dev + app-dev",
+      "tela": "/os (My work orders) e lista de OS",
+      "usuario": "Cliente e Prestadora",
+      "acao": "Conferir status final e histórico",
+      "validar": "Mesmo número, status e datas nos dois lados; cliente sem campos editáveis; nada de outra empresa",
+      "status": "Testado",
+      "achados": "INC-22, INC-21, INC-33",
+      "evidencia": "evidencias/gaps/portal-os-detalhe-e-cancelar-c1/03-os-detalhe.png"
+    },
+    {
+      "n": 26,
+      "etapa": "Tratamento",
+      "sistema": "portal-dev",
+      "tela": "/minhas-os → Cancel",
+      "usuario": "Cliente",
+      "acao": "Motivo do cancelamento",
+      "validar": "Status Canceled, prestadora vê e é avisada",
+      "status": "Testado",
+      "achados": "INC-34, TRA-16",
+      "evidencia": "evidencias/gaps/portal-os-detalhe-e-cancelar-c1/05-cancelada.png"
+    },
+    {
+      "n": 27,
+      "etapa": "Tratamento",
+      "sistema": "app-dev",
+      "tela": "Fila → Processadas · OS → Filtros e busca",
+      "usuario": "Prestadora",
+      "acao": "Trocar de aba, buscar por número",
+      "validar": "Situações certas, busca com e sem resultado",
+      "status": "Testado",
+      "achados": "",
+      "evidencia": "evidencias/gaps/app-filtros-p1/03-busca-os.png"
+    },
+    {
+      "n": 28,
+      "etapa": "Notificações",
+      "sistema": "app-dev",
+      "tela": "Sino → /notificacoes (todas as páginas)",
+      "usuario": "Prestadora",
+      "acao": "Abrir, paginar, conferir cada evento",
+      "validar": "Evento × aviso (seção 12)",
+      "status": "Testado",
+      "achados": "INC-24, INC-34",
+      "evidencia": "evidencias/notificacoes/app-p1/02-lista-1.png"
+    },
+    {
+      "n": 29,
+      "etapa": "Notificações",
+      "sistema": "portal-dev",
+      "tela": "/notificacoes (por prestadora selecionada)",
+      "usuario": "Cliente admin e Operator",
+      "acao": "Abrir em cada prestadora",
+      "validar": "Evento × aviso; Operator também recebe",
+      "status": "Testado",
+      "achados": "INC-34, TRA-13",
+      "evidencia": "evidencias/notificacoes/portal-c1op/03-prestadora1-notificacoes.png"
+    },
+    {
+      "n": 30,
+      "etapa": "Notificações",
+      "sistema": "Gmail",
+      "tela": "E-mails de contato@inspemax.com",
+      "usuario": "Todos (aliases)",
+      "acao": "Conferir remetente, idioma, link e evento",
+      "validar": "Link para o ambiente certo, e-mail nos eventos-chave",
+      "status": "Testado",
+      "achados": "BUG-19, INC-24, INC-27",
+      "evidencia": "evidencias/onboarding-email/emails-inspemax-17-11-2026.txt"
+    }
+  ]
+}

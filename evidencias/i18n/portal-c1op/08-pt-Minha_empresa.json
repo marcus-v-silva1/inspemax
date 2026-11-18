@@ -1,0 +1,19 @@
+{
+  "url": "https://portal-dev.inspemax.com/empresa",
+  "texto": "Pular para o conteúdo\nPORTAL DO CLIENTE\n☰\nQR\nQA Runbox Cliente Um Ltda\nTO\nTestador Operator Cliente 1\nOperador\nPRINCIPAL\nDashboard\nSolicitar OS\n+\nMinhas Solicitações\nMinhas OS\n1\nNotificações\nADMINISTRAÇÃO\nMinha empresa\nPrestadoras\nDOCUMENTOS\nRelatórios & RDO\nSUPORTE\nAlterar senha\nTickets de Suporte\nv0.0.287 · build 286\nMinha empresa\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTO\nTestador Operator Cliente 1\nmarvmms+inspemax-c1op@gmail.com\nSair\nNova OS\nMINHA EMPRESA\nMinha empresa\n\nIdentidade, acesso ao portal, vínculos com prestadoras e usuários são eixos independentes.\n\n01\nIdentidade da empresa\nQR\nQA Runbox Cliente Um Ltda\nCNPJ\n••.390.214/••••-39\nORIGEM\nAutocadastro\nACESSO DA ORGANIZAÇÃO\nAtivo\nIDIOMA\nEnglish\nREVISÃO CADASTRAL\nPendente de confirmação\n02\nAcesso ao Portal\nAtivo\nADMINISTRADOR PRINCIPAL\nTestador Cliente Um · m***@gmail.com\n03\nVínculos com prestadoras\n1\n\nVínculos com prestadoras\n\n04\nUsuários da empresa\n2\n\nUsuários ativos\n\nVínculos com prestadoras\nQA Runbox Prestadora Um Ltda\nVínculo: Ativo · Operação: Ativo\nOperacional\nAtivações da empresa\n\nConvites de ativação da empresa são diferentes de convites para novos usuários.\n\nAdministrador: m***@gmail.com\nExpira em 24 de nov. de 2026, 11:07\nAceito",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "file",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

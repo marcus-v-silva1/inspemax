@@ -1,0 +1,62 @@
+[
+ {
+  "item": "Dashboard",
+  "ok": true,
+  "url": "https://app-dev.inspemax.com/dashboard"
+ },
+ {
+  "item": "Fila de OS",
+  "ok": true,
+  "url": "https://app-dev.inspemax.com/solicitacoes-os"
+ },
+ {
+  "item": "Ordens de Serviço",
+  "ok": true,
+  "url": "https://app-dev.inspemax.com/ordens-servico/consultar"
+ },
+ {
+  "item": "Tarefas",
+  "ok": true,
+  "url": "https://app-dev.inspemax.com/kanban"
+ },
+ {
+  "item": "Calendário",
+  "ok": true,
+  "url": "https://app-dev.inspemax.com/calendary"
+ },
+ {
+  "item": "Clientes",
+  "ok": true,
+  "url": "https://app-dev.inspemax.com/clientes"
+ },
+ {
+  "item": "Usuários",
+  "ok": true,
+  "url": "https://app-dev.inspemax.com/users"
+ },
+ {
+  "item": "Equipe",
+  "ok": true,
+  "url": "https://app-dev.inspemax.com/gestao-equipes/consultar"
+ },
+ {
+  "item": "Equipamentos",
+  "ok": true,
+  "url": "https://app-dev.inspemax.com/equipamentos"
+ },
+ {
+  "item": "Tickets de Suporte",
+  "ok": true,
+  "url": "https://app-dev.inspemax.com/tickets"
+ },
+ {
+  "item": "Auditoria",
+  "ok": true,
+  "url": "https://app-dev.inspemax.com/auditoria"
+ },
+ {
+  "item": "Configurações",
+  "ok": true,
+  "url": "https://app-dev.inspemax.com/settings"
+ }
+]

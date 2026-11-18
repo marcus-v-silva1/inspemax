@@ -1,0 +1,46 @@
+{
+  "url": "https://app-dev.inspemax.com/users",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipe\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n11\nTestador Prestadora Um\nUsuários\nNovo Usuário\nAlterar Perfis Em Massa\nNome\nE-mail\nPerfil\nEquipe\nAcesso\nTestador Prestadora Um\n\nmarvmms+inspemax-p1@gmail.com\n\nAdministrador da Prestadora\n—\n\nMostrando 1–1 de 1 itens\n\n1\nNovo usuário\nOpcional\nFoto do usuário\nArraste ou clique\nFoto do usuário\nSelecione uma imagem\n\nPNG, JPG ou WEBP, até 5 MB. Você poderá recortar a imagem.\n\nNome completo *\nEndereço de e-mail *\nTelefone\nEquipe\nCancelar\nCadastrar",
+  "campos": [
+    {
+      "type": "text",
+      "name": "ion-input-0",
+      "label": null,
+      "placeholder": "Buscar usuário por nome ou e-mail",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "file",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-1",
+      "label": null,
+      "placeholder": "Nome completo",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "email",
+      "name": "ion-input-2",
+      "label": null,
+      "placeholder": "Ex.: usuario@empresa.com",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-3",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

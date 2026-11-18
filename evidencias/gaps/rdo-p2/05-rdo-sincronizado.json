@@ -1,0 +1,14 @@
+{
+  "url": "https://field-dev.inspemax.com/tabs/sync",
+  "texto": "QA Runbox Prestadora Dois Ltda\nCONTROLE DOS SEUS DADOS\nSincronização\n\nVocê controla quando as alterações são enviadas\n\nSincronizado\n0 alterações pendentes\nÚltima atualização: 18/11/2026 10:38\nResultado da última tentativa\n2 enviados\n0\nDados e formulários\n0\nImagens\nSincronizar agora\n\nNão há alterações pendentes.\n\nInício\nOSs\nInspeções\nRDOs\nSincronizar",
+  "campos": [
+    {
+      "type": "file",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

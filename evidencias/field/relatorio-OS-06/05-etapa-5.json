@@ -1,0 +1,55 @@
+{
+  "url": "https://field-dev.inspemax.com/tabs/inspections/7f045bc8-4c8a-4bf2-8684-620fbdd4a4c3",
+  "texto": "QA Runbox Prestadora Dois Ltda\nMT · INS-2026-0002-1\nPlanejamento incompleto\nVocê pode preencher e salvar o relatório, mas as ações de avanço dependem das pendências abaixo.\n• Espessura · Planejamento da prestadora\n• Equipamento da prestadora · Planejamento da prestadora\nETAPA 5 DE 8\nResultados\nSalvo neste aparelho\nResultados\n\nRegistre as descontinuidades e a avaliação técnica.\n\nNúmero\nIdentificação\nLocalização\nTipo *\nDireção de Detecção *\nAvaliação *\nComprimento (mm)\nLargura (mm)\nAdicionar descontinuidade\nResultado operacional\nObservações\nPreencha este texto em Português (Brasil). O conteúdo não será traduzido automaticamente.\nInforme o tipo e a avaliação da descontinuidade.\nVoltar\nContinuar\nInício\nOSs\nInspeções\nRDOs\nSincronizar",
+  "campos": [
+    {
+      "type": "text",
+      "name": "ion-input-30",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-31",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-32",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "number",
+      "name": "ion-input-33",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "number",
+      "name": "ion-input-34",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "name": "ion-textarea-2",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

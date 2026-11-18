@@ -1,0 +1,105 @@
+Notificações
+Marcar Todas Como Lidas
+Solicitação de OS reaberta
+18/11/2026 10:34
+
+A solicitação SOL-2026-0005 foi reaberta pelo cliente.
+
+Solicitação de OS reaberta
+Testador Prestadora Um
+Nova solicitação de OS
+18/11/2026 09:39
+
+A solicitação SOL-2026-0005 foi enviada para análise.
+
+Nova solicitação de OS
+Testador Prestadora Um
+Nova inspeção atribuída
+17/11/2026 13:55
+
+Olá Testador Prestadora Um, a inspeção 'INS-2026-0005-1' foi criada e aguarda início.
+
+Inspeção Designada
+Testador Prestadora Um
+Nova OS atribuída
+17/11/2026 13:51
+
+Olá Testador Prestadora Um, a OS OS-2026-0005 foi criada e está aguardando sua inspeção.
+
+OS Designada
+Testador Prestadora Um
+Nova OS atribuída
+17/11/2026 12:35
+
+Olá Testador Prestadora Um, a OS OS-2026-0004 foi criada e está aguardando sua inspeção.
+
+OS Designada
+Testador Prestadora Um
+Nova solicitação de OS
+17/11/2026 12:34
+
+A solicitação SOL-2026-0004 foi enviada para análise.
+
+Nova solicitação de OS
+Testador Prestadora Um
+Nova OS atribuída
+17/11/2026 12:30
+
+Olá Testador Prestadora Um, a OS OS-2026-0003 foi criada e está aguardando sua inspeção.
+
+OS Designada
+Testador Prestadora Um
+Nova OS atribuída
+17/11/2026 12:30
+
+Olá Testador Prestadora Um, a OS OS-2026-0002 foi criada e está aguardando sua inspeção.
+
+OS Designada
+Testador Prestadora Um
+Nova OS atribuída
+17/11/2026 12:29
+
+Olá Testador Prestadora Um, a OS OS-2026-0001 foi criada e está aguardando sua inspeção.
+
+OS Designada
+Testador Prestadora Um
+Nova solicitação de OS
+17/11/2026 12:13
+
+A solicitação SOL-2026-0004 foi enviada para análise.
+
+Nova solicitação de OS
+Testador Prestadora Um
+
+Mostrando 1–10 de 13 itens
+
+1
+2
+Notificações
+Marcar Todas Como Lidas
+Nova solicitação de OS
+17/11/2026 12:12
+
+A solicitação SOL-2026-0003 foi enviada para análise.
+
+Nova solicitação de OS
+Testador Prestadora Um
+Nova solicitação de OS
+17/11/2026 12:11
+
+A solicitação SOL-2026-0002 foi enviada para análise.
+
+Nova solicitação de OS
+Testador Prestadora Um
+Nova solicitação de OS
+17/11/2026 12:10
+
+A solicitação SOL-2026-0001 foi enviada para análise.
+
+Nova solicitação de OS
+Testador Prestadora Um
+
+Mostrando 11–13 de 13 itens
+
+1
+2

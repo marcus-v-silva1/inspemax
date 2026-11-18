@@ -1,0 +1,54 @@
+{
+  "url": "https://app-dev.inspemax.com/clientes",
+  "texto": "Ir para o conteúdo principal\nDashboard\nService Orders Queue\nService Orders\nTasks\nCalendar\nClients\nUsers\nEquipment\nSupport Tickets\nAudit\nSettings\n🇺🇸\n12\nTestador Prestadora Dois\nHome\n/\nCustomers\n\nCUSTOMER RELATIONSHIPS\n\nCustomer hub\n\nTrack identity, link, local operations, and Portal access as independent states.\n\n＋\nNew customer\n3\nActive links\n2\nPortal active\n0\nPending invitations\n0\nLinks awaiting review\n0\nOperationally inactive\n0\nConflicts\nAll\nRequests\nPortal active\nInvitation pending\nInternal record\nInactive\nConflicts\nFilters\n⌄\n3 customers found\nCustomers linked to this provider\nCOMPANY AND IDENTITY\tRELATIONSHIP AND CONTRACT\tPORTAL\tNEXT ACTION\t\nACTIONS\n\n\nQR\nQA Runbox Cliente Avulso P2 Ltda\n69.120.443/0001-12\nCreated by provider\t\nActive link\n200\n\t\nNot enabled\tEnable Portal\t\n•••\nOpen actions\n\n\nQR\nQA Runbox Cliente Dois Ltda\n57.390.222/0001-85\nSelf-registered\t\nActive link\nNot provided\n\t\nActive\tNo pending action\t\n•••\nOpen actions\n\n\nQR\nQA Runbox Cliente Um Ltda\n57.390.214/0001-39\nSelf-registered\t\nActive link\nNot provided\n\t\nActive\tNo pending action\t\n•••\nOpen actions",
+  "campos": [
+    {
+      "type": "search",
+      "label": "Search customers",
+      "placeholder": "Name, tax ID, contact, or contract",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "Sort byNameTax IDContractPortal statusLink statusUpdated",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "PortalAllNot enabledInvitation pendingActiveSuspended",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "LinkAllPending requestActive linkRevoked linkRejected link",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "InvitationAllSentAcceptedExpiredRevoked",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OriginAllCreated by providerSelf-registeredInvited by platformImportedUnknown origin",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OperationsAllOperationally activeOperationally inactive",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "UnitsAll With active units  Without active units ",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Items per page2050100",
+      "required": false
+    }
+  ],
+  "erros": []
+}

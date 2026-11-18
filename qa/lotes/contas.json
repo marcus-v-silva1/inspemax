@@ -1,0 +1,6 @@
+[
+  {"id":"Prestadora 1","sistema":"app-dev + field-dev","empresa":"QA Runbox Prestadora Um Ltda · CNPJ 48.213.907/0001-65","email":"marvmms+inspemax-p1@gmail.com","status":"Sob análise do Backoffice (e-mail recebido 11:05)","obs":"Cadastro da 1ª tentativa confirmado; o reenvio deu 400 (BUG-05)"},
+  {"id":"Prestadora 2","sistema":"app-dev + field-dev","empresa":"QA Runbox Prestadora Dois Ltda · CNPJ 48.213.915/0001-01","email":"marvmms+inspemax-p2@gmail.com","status":"Sob análise do Backoffice (e-mail recebido 11:06)","obs":""},
+  {"id":"Cliente 1","sistema":"portal-dev","empresa":"QA Runbox Cliente Um Ltda · CNPJ 57.390.214/0001-39","email":"marvmms+inspemax-c1@gmail.com","status":"Convite 'Ative sua empresa' recebido 11:07 · ainda não ativado","obs":"Convite de uso único, expira em 7 dias"},
+  {"id":"Cliente 2","sistema":"portal-dev","empresa":"QA Runbox Cliente Dois Ltda · CNPJ 57.390.222/0001-85","email":"marvmms+inspemax-c2@gmail.com","status":"Convite 'Ative sua empresa' recebido 11:07 · ainda não ativado","obs":"Convite de uso único, expira em 7 dias"}
+]

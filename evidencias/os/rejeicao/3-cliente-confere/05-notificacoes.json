@@ -1,0 +1,12 @@
+{
+  "url": "https://portal-dev.inspemax.com/notificacoes",
+  "texto": "Skip to content\nCUSTOMER PORTAL\n☰\nQR\nQA Runbox Cliente Um Ltda\nTC\nTestador Cliente Um\nCustomer administrator\nMAIN\nDashboard\nRequest work order\n+\nMy requests\nMy work orders\n1\nNotifications\nADMINISTRATION\nMy company\nUsers\nAudit\nUnits / Plants\nProviders\nDOCUMENTS\nReports & Daily reports\nSUPPORT\nChange password\nSupport tickets\nv0.0.287 · build 286\nNotifications\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Um\nmarvmms+inspemax-c1@gmail.com\nSign out\nNew work order\nTotal notifications\n5\nUnread\n5\nCritical\n1\nNotification center\nOperational events and updates from your provider.\nAll\nUnread\nCritical\nMark all as read\nSolicitação rejeitada\nA prestadora atualizou a solicitação SOL-2026-0005: [QA Runbox] Rejeitada no teste: técnica fora da agenda da equipe nesta data.\n18/11/2026 09:40\nOrdem de serviço criada\nA OS OS-2026-0002 foi criada para acompanhamento.\n17/11/2026 12:30\nSolicitação aceita\nA solicitação SOL-2026-0002 foi aceita e convertida na OS OS-2026-0002.\n17/11/2026 12:29\nOrdem de serviço criada\nA OS OS-2026-0001 foi criada para acompanhamento.\n17/11/2026 12:29\nSolicitação aceita\nA solicitação SOL-2026-0001 foi aceita e convertida na OS OS-2026-0001.\n17/11/2026 12:29",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    }
+  ],
+  "erros": []
+}

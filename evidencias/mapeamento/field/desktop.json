@@ -1,0 +1,44 @@
+{
+  "url": "https://field-dev.inspemax.com/login",
+  "titulo": "Inspemax Field Service",
+  "texto": "OPERAÇÃO EM CAMPO\nSeu trabalho, onde ele acontece.\n\nAcesse suas OSs, execute inspeções e sincronize com segurança — mesmo sem internet.\n\nDispositivo principal protegido\nOperação offline\nSincronização controlada\nINSPEÇÕES EM CAMPO\nEntrar\nE-mail\nSenha\nEntrar",
+  "campos": [
+    {
+      "tag": "ION-INPUT",
+      "type": "email",
+      "name": "ion-input-0",
+      "placeholder": null
+    },
+    {
+      "tag": "INPUT",
+      "type": "email",
+      "name": "ion-input-0",
+      "label": "",
+      "placeholder": ""
+    },
+    {
+      "tag": "ION-INPUT",
+      "type": "password",
+      "name": "ion-input-1",
+      "placeholder": null
+    },
+    {
+      "tag": "INPUT",
+      "type": "password",
+      "name": "ion-input-1",
+      "label": "",
+      "placeholder": ""
+    }
+  ],
+  "links": [
+    {
+      "texto": "Entrar",
+      "href": null
+    },
+    {
+      "texto": "",
+      "href": null
+    }
+  ],
+  "erros": []
+}

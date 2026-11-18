@@ -1,0 +1,14 @@
+{
+  "url": "https://field-dev.inspemax.com/tabs/sync",
+  "texto": "QA Runbox Prestadora Dois Ltda\nCONTROL YOUR DATA\nSynchronization\n\nYou control when changes are sent\n\nSynced\n0 pending changes\nLast update: 11/18/2026 1:17 PM\n0\nData and forms\n0\nImages\nSync now\n\nNo pending changes.\n\nHome\nSOs\nInspections\nDWRs\nSync",
+  "campos": [
+    {
+      "type": "file",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

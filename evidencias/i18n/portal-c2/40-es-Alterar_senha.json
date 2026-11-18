@@ -1,0 +1,36 @@
+{
+  "url": "https://portal-dev.inspemax.com/alterar-senha",
+  "texto": "Saltar al contenido\nPORTAL DEL CLIENTE\n☰\nQR\nQA Runbox Cliente Dois Ltda\nTC\nTestador Cliente Dois\nAdministrador del cliente\nPRINCIPAL\nPanel\nSolicitar orden\n+\nMis solicitudes\nMis órdenes de trabajo\nNotificaciones\nADMINISTRACIÓN\nMi empresa\nUsuarios\nAuditoría\nUnidades / Plantas\nProveedores\nDOCUMENTOS\nInformes y RDO\nSOPORTE\nCambiar contraseña\nTickets de soporte\nv0.0.287 · build 286\nCambiar contraseña\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nSalir\nNueva orden\nSEGURIDAD DE LA CUENTA\nCambiar contraseña\n\nActualice sus credenciales de acceso de forma segura.\n\nProteja su cuenta\nUse al menos 8 caracteres.\nDespués del cambio, inicie sesión con su nueva contraseña.\nContraseña actual\nMostrar\nNueva contraseña\nMostrar\nUse al menos 8 caracteres.\nConfirmar nueva contraseña\nMostrar\nCambiar contraseña",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "password",
+      "name": "currentPassword",
+      "label": "Contraseña actual",
+      "placeholder": "",
+      "required": true,
+      "maxlength": -1
+    },
+    {
+      "type": "password",
+      "name": "newPassword",
+      "label": "Nueva contraseña",
+      "placeholder": "",
+      "required": true,
+      "maxlength": -1
+    },
+    {
+      "type": "password",
+      "name": "confirmPassword",
+      "label": "Confirmar nueva contraseña",
+      "placeholder": "",
+      "required": true,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

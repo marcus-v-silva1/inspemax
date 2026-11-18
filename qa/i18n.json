@@ -1,0 +1,26 @@
+{
+  "nota": "Varredura automática do texto de cada tela (pt, en, es) com revisão manual dos falsos positivos (palavras comuns aos idiomas, como 'Total', 'Técnica', 'Ver detalhes'). ✓ = sem texto em outro idioma; ⚠ = há problema (ver achado). 'Dashboard' em PT foi aceito como termo de uso corrente.",
+  "linhas": [
+    { "sistema": "App web", "papel": "Prestadora (admin)", "topico": "Acesso · login, cadastro, esqueci a senha", "pt": "⚠ TRA-01, TRA-04, DIG-01, BUG-01", "en": "⚠ TRA-02", "es": "⚠ TRA-02, TRA-03, DIG-01" },
+    { "sistema": "App web", "papel": "Prestadora (admin)", "topico": "Acompanhamento · Dashboard", "pt": "⚠ TRA-07", "en": "✓", "es": "✓" },
+    { "sistema": "App web", "papel": "Prestadora (admin)", "topico": "Tratamento · Fila de OS e diálogos", "pt": "⚠ TRA-11, DIG-05", "en": "✓", "es": "✓" },
+    { "sistema": "App web", "papel": "Prestadora (admin)", "topico": "Planejamento · OS, Tarefas, Calendário", "pt": "⚠ TRA-12, DIG-04, DIG-07", "en": "✓", "es": "✓" },
+    { "sistema": "App web", "papel": "Prestadora (admin)", "topico": "Cadastros · Clientes, Equipamentos", "pt": "⚠ DIG-09", "en": "✓", "es": "✓" },
+    { "sistema": "App web", "papel": "Prestadora (admin)", "topico": "Administração · Usuários, Equipe, Auditoria, Configurações", "pt": "⚠ INC-32 (ações em EN), INC-26", "en": "✓", "es": "✓" },
+    { "sistema": "App web", "papel": "Prestadora (admin)", "topico": "Notificações · sino", "pt": "✓", "en": "⚠ TRA-17", "es": "⚠ TRA-17" },
+    { "sistema": "App web", "papel": "Prestadora (Responsável Técnico)", "topico": "Todas", "pt": "não testado (conta bloqueada, BUG-23)", "en": "não testado", "es": "não testado" },
+    { "sistema": "Portal", "papel": "Cliente (admin)", "topico": "Acesso · login, cadastro, ativação, MFA", "pt": "⚠ INC-02 (sem seletor no login)", "en": "⚠ TRA-06 (código), INC-28", "es": "não há tela pública em ES (sem seletor)" },
+    { "sistema": "Portal", "papel": "Cliente (admin)", "topico": "Abertura · Solicitar OS (4 etapas)", "pt": "✓", "en": "⚠ TRA-10, TRA-09", "es": "✓" },
+    { "sistema": "Portal", "papel": "Cliente (admin)", "topico": "Tratamento · Minhas solicitações, reabrir, cancelar", "pt": "✓", "en": "⚠ TRA-15, TRA-16 (diálogos mistos)", "es": "não testado (diálogos só em EN/PT)" },
+    { "sistema": "Portal", "papel": "Cliente (admin)", "topico": "Acompanhamento · Dashboard, Minhas OS, detalhe", "pt": "✓", "en": "⚠ TRA-13 (data ISO)", "es": "✓" },
+    { "sistema": "Portal", "papel": "Cliente (admin)", "topico": "Notificações", "pt": "✓", "en": "⚠ TRA-17", "es": "⚠ TRA-17" },
+    { "sistema": "Portal", "papel": "Cliente (admin)", "topico": "Administração · Empresa, Usuários, Auditoria", "pt": "⚠ INC-32", "en": "⚠ INC-32", "es": "⚠ INC-32" },
+    { "sistema": "Portal", "papel": "Cliente (admin)", "topico": "Cadastros · Unidades, Prestadoras", "pt": "✓", "en": "⚠ TRA-09", "es": "✓" },
+    { "sistema": "Portal", "papel": "Cliente (admin)", "topico": "Entrega · Relatórios", "pt": "✓", "en": "✓", "es": "✓" },
+    { "sistema": "Portal", "papel": "Cliente (admin)", "topico": "Preferência de idioma", "pt": "⚠ BUG-30 (não salva)", "en": "⚠ BUG-30, TRA-08", "es": "⚠ BUG-30" },
+    { "sistema": "Portal", "papel": "Cliente (Operator)", "topico": "Dashboard, Solicitar, Minhas solicitações, Minhas OS, Notificações, Empresa", "pt": "✓", "en": "✓ (idioma salvo da conta)", "es": "✓" },
+    { "sistema": "App de campo", "papel": "Prestadora (inspetor)", "topico": "Acesso · login, vínculo, termos", "pt": "⚠ INC-02, INC-16", "en": "sem seletor (segue o usuário só depois de entrar)", "es": "sem seletor" },
+    { "sistema": "App de campo", "papel": "Prestadora (inspetor)", "topico": "Execução · Início, OSs, Inspeções, RDOs, Sincronizar", "pt": "⚠ DIG-06, DIG-08", "en": "⚠ TRA-18", "es": "⚠ TRA-18, TRA-19" },
+    { "sistema": "E-mails", "papel": "Todos", "topico": "Onboarding, códigos, convites, recuperação, atribuições", "pt": "⚠ INC-04, INC-27, DIG-02", "en": "⚠ TRA-06, TRA-14, INC-28 (chegam em EN sem pedir)", "es": "não recebido em ES" }
+  ]
+}

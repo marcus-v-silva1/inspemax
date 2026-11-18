@@ -1,0 +1,1 @@
+POST 200 https://api-dev.inspemax.com/api/provider-onboarding/invitations/*** req={"password":"***"} res=

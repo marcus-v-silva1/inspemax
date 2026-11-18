@@ -1,0 +1,34 @@
+{
+  "url": "https://portal-dev.inspemax.com/reset-password",
+  "texto": "NOVA SENHA\nRedefinir senha\n\nCole o código recebido e escolha uma nova senha.\n\nCÓDIGO DE REDEFINIÇÃO\nNOVA SENHA\nCONFIRMAR NOVA SENHA\nNão foi possível concluir a operação. Tente novamente.\nRedefinir senha",
+  "campos": [
+    {
+      "type": "text",
+      "name": "token",
+      "label": "CÓDIGO DE REDEFINIÇÃO",
+      "placeholder": "Cole o token recebido",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "password",
+      "name": "password",
+      "label": "NOVA SENHA",
+      "placeholder": "Mínimo 8 caracteres",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "password",
+      "name": "confirmPassword",
+      "label": "CONFIRMAR NOVA SENHA",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": [
+    "http 401 POST https://api-dev.inspemax.com/api/portal/auth/reset-password",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+}

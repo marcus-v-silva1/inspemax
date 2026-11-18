@@ -1,0 +1,12 @@
+{
+  "url": "https://portal-dev.inspemax.com/minhas-os",
+  "texto": "Pular para o conteúdo\nPORTAL DO CLIENTE\n☰\nQR\nQA Runbox Cliente Um Ltda\nTO\nTestador Operator Cliente 1\nOperador\nPRINCIPAL\nDashboard\nSolicitar OS\n+\nMinhas Solicitações\nMinhas OS\n1\nNotificações\nADMINISTRAÇÃO\nMinha empresa\nPrestadoras\nDOCUMENTOS\nRelatórios & RDO\nSUPORTE\nAlterar senha\nTickets de Suporte\nv0.0.287 · build 286\nMinhas Solicitações\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTO\nTestador Operator Cliente 1\nmarvmms+inspemax-c1op@gmail.com\nSair\nNova OS\nTodas (4)\nEm análise (0)\nAguardando informação (0)\nEncerradas (4)\nNova solicitação\nPROTOCOLO\tATIVO\tTÉCNICAS\tIDIOMA E UNIDADES SOLICITADOS\tSTATUS\tDATA DESEJADA\tAÇÃO\nSOL-2026-0006\tTAG-CANC-01\tMT\t\nInglês\nSistema métrico\n\tCancelada\t2026-12-28\t\n\nSOL-2026-0005\tTAG-REJ-01\tUT\t\nInglês\nSistema métrico\n\tRejeitada\t2026-12-20\t\nReabrir\n\nSOL-2026-0002\tTAG-OS-03\tMT\t\nInglês\nSistema métrico\n\tAceita\t2026-12-15\t\n\nSOL-2026-0001\tTAG-OS-02\tUT\t\nInglês\nSistema métrico\n\tAceita\t2026-12-15\t",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    }
+  ],
+  "erros": []
+}

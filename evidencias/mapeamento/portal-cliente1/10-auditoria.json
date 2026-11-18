@@ -1,0 +1,33 @@
+{
+  "url": "https://portal-dev.inspemax.com/auditoria",
+  "texto": "Skip to content\nCUSTOMER PORTAL\n☰\nQR\nQA Runbox Cliente Um Ltda\nTC\nTestador Cliente Um\nCustomer administrator\nMAIN\nDashboard\nRequest work order\n+\nMy requests\nMy work orders\nNotifications\nADMINISTRATION\nMy company\nUsers\nAudit\nUnits / Plants\nProviders\nDOCUMENTS\nReports & Daily reports\nSUPPORT\nChange password\nSupport tickets\nv0.0.287 · build 286\nAudit\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Um\nmarvmms+inspemax-c1@gmail.com\nSign out\nNew work order\nEvents on page\n0\nAudit log\nEvents recorded in the customer operational context.\nAll\nAccess\nChanges\nSystem\nStart date\nEnd date\nClear filters\nDATE / TIME\tUSER\tACTION\tMODULE\tSOURCE\nNo events found.\nShowing 0–0 of 0\n← Previous\nNext →",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "search",
+      "label": "Search event, user or module...",
+      "placeholder": "Search event, user or module...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "Start date",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "End date",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

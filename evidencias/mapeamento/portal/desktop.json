@@ -1,0 +1,42 @@
+{
+  "url": "https://portal-dev.inspemax.com/login",
+  "titulo": "Inspemax | Portal do Cliente",
+  "texto": "Portal do Cliente\nACESSO SEGURO AO PORTAL DO CLIENTE\nPLATAFORMA OPERACIONAL\nControle ordens, laudos e auditoria em um único fluxo.\n\nUma área centralizada para acompanhar solicitações de OS, documentos técnicos e notificações em tempo real.\n\nStatus da operação\nOnline\n18\nOS ativas\n06\nLaudos pendentes\n03\nAlertas críticos\nAMBIENTE DE DESENVOLVIMENTO\nEntrar no portal\n\nInforme as credenciais do seu usuário do Portal do Cliente.\n\nE-MAIL\nSENHA\nAcessar portal\nEsqueci minha senha\nSua empresa ainda não tem acesso? Solicite o cadastro\nA empresa já existe em uma prestadora? Solicitar acesso\nv0.0.287 · build 286 · 16/11/2026\nAPI v0.0.1211 · build 1211",
+  "campos": [
+    {
+      "tag": "INPUT",
+      "type": "email",
+      "name": null,
+      "label": "E-MAIL",
+      "placeholder": "exemplo@empresa.com"
+    },
+    {
+      "tag": "INPUT",
+      "type": "password",
+      "name": null,
+      "label": "SENHA",
+      "placeholder": "Digite sua senha"
+    }
+  ],
+  "links": [
+    {
+      "texto": "Acessar portal",
+      "href": null
+    },
+    {
+      "texto": "Esqueci minha senha",
+      "href": "/forgot-password"
+    },
+    {
+      "texto": "Sua empresa ainda não tem acesso? Solicite o cadastro",
+      "href": "/signup"
+    },
+    {
+      "texto": "A empresa já existe em uma prestadora? Solicitar acesso",
+      "href": "/solicitar-acesso"
+    }
+  ],
+  "erros": [
+    "console: The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element."
+  ]
+}

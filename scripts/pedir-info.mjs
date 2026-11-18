@@ -1,0 +1,24 @@
+// Prestadora usa "Pedir informações" numa solicitação. Uso: node scripts/pedir-info.mjs <prestadora> <SOL-…> <OS-xx>
+import { abrir, URLS } from './lib.mjs';
+import { loginApp } from './lib-app.mjs';
+const [n, prot, os] = process.argv.slice(2);
+const { page, snap, fim } = await abrir(`evidencias/os/${os}-pedir-info-p${n}`);
+await loginApp(page, snap, n);
+await page.goto(`${URLS.app}/solicitacoes-os`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000);
+await page.getByText(prot, { exact: true }).first().click(); await page.waitForTimeout(3500);
+await page.getByText('⋮').last().click(); await page.waitForTimeout(800);
+await page.getByText(/Pedir\s*informações/).last().click(); await page.waitForTimeout(2000);
+const dlg = page.locator('ion-modal, [role=dialog], .modal').last();
+console.log('DIALOGO:', (await dlg.innerText()).replace(/\s+/g, ' ').slice(0, 800));
+await snap('dialogo');
+const btn = dlg.getByRole('button').last();
+console.log('BOTAO VAZIO desabilitado?', await btn.isDisabled());
+await btn.click().catch(() => {}); await page.waitForTimeout(1000); await snap('envio-vazio');
+console.log('APOS VAZIO:', (await dlg.innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 300));
+await dlg.locator('textarea').first().fill(`[QA Runbox] ${os}: informe a espessura nominal da chapa e se há isolamento térmico no local.`);
+await snap('preenchido');
+await dlg.getByRole('button').last().click(); await page.waitForTimeout(4000);
+const d = await snap('resultado');
+const t = (await page.locator('ion-content').last().innerText()).replace(/\s+/g, ' ');
+console.log('RESULTADO:', t.slice(t.indexOf(prot), t.indexOf(prot) + 200));
+await fim();

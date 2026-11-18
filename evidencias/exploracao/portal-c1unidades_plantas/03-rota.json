@@ -1,0 +1,82 @@
+{
+  "url": "https://portal-dev.inspemax.com/unidades-plantas",
+  "texto": "Skip to content\nCUSTOMER PORTAL\n☰\nQR\nQA Runbox Cliente Um Ltda\nTC\nTestador Cliente Um\nCustomer administrator\nMAIN\nDashboard\nRequest work order\n+\nMy requests\nMy work orders\nNotifications\nADMINISTRATION\nMy company\nUsers\nAudit\nUnits / Plants\nProviders\nDOCUMENTS\nReports & Daily reports\nSUPPORT\nChange password\nSupport tickets\nv0.0.287 · build 286\nUnits / Plants\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Um\nmarvmms+inspemax-c1@gmail.com\nSign out\nNew work order\nUnits / Plants\n0\nActive\n0\nInactive\n0\nUnits / Plants\nAPI-integrated registry: units are never deleted, only deactivated.\nNew unit / plant\nCODE\tUNIT / PLANT\tCONTACT\tSTATUS\tCITY/STATE\tACTIONS\nNo units found.",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "text",
+      "label": null,
+      "placeholder": "Search unit, city or code...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "label": null,
+      "placeholder": "Ex.: UN-05",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "label": null,
+      "placeholder": "Ex.: Planta Sul - Petroquímica",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": 2
+    },
+    {
+      "type": "text",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

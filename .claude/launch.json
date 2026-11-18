@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "qa", "runtimeExecutable": "node", "runtimeArgs": ["qa/server.mjs"], "port": 4321 }
+  ]
+}

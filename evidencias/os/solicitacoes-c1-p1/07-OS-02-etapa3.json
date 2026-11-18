@@ -1,0 +1,26 @@
+{
+  "url": "https://portal-dev.inspemax.com/solicitar-os",
+  "texto": "Skip to content\nCUSTOMER PORTAL\n☰\nQR\nQA Runbox Cliente Um Ltda\nTC\nTestador Cliente Um\nCustomer administrator\nMAIN\nDashboard\nRequest work order\n+\nMy requests\nMy work orders\nNotifications\nADMINISTRATION\nMy company\nUsers\nAudit\nUnits / Plants\nProviders\nDOCUMENTS\nReports & Daily reports\nSUPPORT\nChange password\nSupport tickets\nv0.0.287 · build 286\nRequest work order\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Um\nmarvmms+inspemax-c1@gmail.com\nSign out\nNew work order\n1\nIdentification\n2\nNDT service\n3\nDocuments\n4\nReview\nDocuments and references\nStep 3 of 4 · optional\n\nAttach inspection support documents: drawings, data sheets, previous reports, photos, P&ID and more. Optional: up to 10 files of 50 MB each.\n\nDrag files or click to select\n\nPDF, DWG, JPG, PNG — max. 50 MB per file\nNo attachments selected.\nNotes for the inspector\n← Previous\nNext →",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "file",
+      "label": "Drag files or click to select\n\nPDF, DWG, JPG, PNG — max. 50 MB per file",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "label": null,
+      "placeholder": "Informações adicionais importantes...",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

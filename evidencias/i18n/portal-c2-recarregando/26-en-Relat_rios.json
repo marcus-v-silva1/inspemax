@@ -1,0 +1,43 @@
+{
+  "url": "https://portal-dev.inspemax.com/relatorios",
+  "texto": "Pular para o conteúdo\nPORTAL DO CLIENTE\n☰\nQR\nQA Runbox Cliente Dois Ltda\nTC\nTestador Cliente Dois\nAdministrador do Cliente\nPRINCIPAL\nDashboard\nSolicitar OS\n+\nMinhas Solicitações\nMinhas OS\nNotificações\nADMINISTRAÇÃO\nMinha empresa\nUsuários\nAuditoria\nUnidades / Plantas\nPrestadoras\nDOCUMENTOS\nRelatórios & RDO\nSUPORTE\nAlterar senha\nTickets de Suporte\nv0.0.287 · build 286\nRelatórios & RDO\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nSair\nNova OS\nAguardando aprovação\n0\nAprovados\n0\nAjustes solicitados\n0\nTotal de documentos\n0\nTodos\nPendentes\nAprovados\nRDO\nTipo\nTodos\nPartículas magnéticas\nUltrassom\nRadiografia\nLíquido penetrante\nRDO\nSituação\nTodos\nAguardando aprovação\nPublicado\nAprovado e assinado\nAjustes solicitados\nDe\nAté\n0 documento(s) encontrado(s)\nLimpar filtros\nNenhum relatório encontrado.",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "search",
+      "label": "Buscar relatório...",
+      "placeholder": "Buscar relatório...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "Tipo\nTodos\nPartículas magnéticas\nUltrassom\nRadiografia\nLíquido penetrante\nRDO",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Situação\nTodos\nAguardando aprovação\nPublicado\nAprovado e assinado\nAjustes solicitados",
+      "required": false
+    },
+    {
+      "type": "date",
+      "label": "De",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "Até",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

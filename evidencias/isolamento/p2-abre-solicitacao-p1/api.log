@@ -1,0 +1,1 @@
+POST 200 https://api-dev.inspemax.com/Auth/login req={"email":"marvmms+inspemax-p2@gmail.com","password":"***"} res={"tokens":{"token":"***

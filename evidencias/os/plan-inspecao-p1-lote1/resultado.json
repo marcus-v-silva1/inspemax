@@ -1,0 +1,30 @@
+[
+ {
+  "os": "OS-2026-0001",
+  "ref": "OS-02",
+  "tec": "UT",
+  "equipamento": "nenhum disponível",
+  "status": "Salvo"
+ },
+ {
+  "os": "OS-2026-0002",
+  "ref": "OS-03",
+  "tec": "MT",
+  "equipamento": "nenhum disponível",
+  "status": "Salvo"
+ },
+ {
+  "os": "OS-2026-0003",
+  "ref": "OS-08",
+  "tec": "UT",
+  "equipamento": "nenhum disponível",
+  "status": "Salvo"
+ },
+ {
+  "os": "OS-2026-0004",
+  "ref": "OS-09",
+  "tec": "MT",
+  "equipamento": "nenhum disponível",
+  "status": "Salvo"
+ }
+]

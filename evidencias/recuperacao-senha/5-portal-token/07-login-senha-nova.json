@@ -1,0 +1,21 @@
+{
+  "url": "https://portal-dev.inspemax.com/selecionar-prestadora",
+  "texto": "QA RUNBOX CLIENTE UM LTDA\nSelect the provider\n\nChoose the provider you want to work with in this session.\n\nQA Runbox Prestadora Dois Ltda\nCode QAR002\nSelect\nQA Runbox Prestadora Um Ltda\nCode QAR001\nSelect\nSelect later and manage customer\nView revoked-link history\nSign out",
+  "campos": [
+    {
+      "type": "email",
+      "label": "E-mail",
+      "placeholder": "exemplo@empresa.com",
+      "required": true,
+      "maxlength": -1
+    },
+    {
+      "type": "password",
+      "label": "Senha",
+      "placeholder": "Digite sua senha",
+      "required": true,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

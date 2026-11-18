@@ -1,0 +1,23 @@
+{
+  "url": "https://app-dev.inspemax.com/provider-invitation/***",
+  "texto": "Ir para o conteúdo principal\nYour Inspemax invitation\n\nQA Runbox Prestadora Dois Ltda\n\nm***@gmail.com\n\nNew password\nConfirm password\n\nUse at least 8 characters. The security policy will be checked on submission.\n\nAccept Invitation\n\nBack to sign in",
+  "campos": [
+    {
+      "type": "password",
+      "name": "ion-input-0",
+      "label": "New password",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "password",
+      "name": "ion-input-1",
+      "label": "Confirm password",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

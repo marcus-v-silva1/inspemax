@@ -1,0 +1,95 @@
+{
+  "url": "https://field-dev.inspemax.com/tabs/rdos/new?serviceOrderId=9133b2d9-7138-4ff0-a8ed-4754a0294e68",
+  "texto": "QA Runbox Prestadora Dois Ltda\nNovo RDO\nNOVO REGISTRO DIÁRIO\nCriar RDO\n\nOS-2026-0005 · QA Runbox Cliente Avulso P2 Ltda\n\nDados do RDO\nAs alterações são salvas localmente até a sincronização.\nOrdem de Serviço\nIdioma do relatório\nSistema de unidades\nData\nTurno\nEntrada\nSaída\nObservações finais\n0 / 2048\nPreencha este texto em Português (Brasil). O conteúdo não será traduzido automaticamente.\nAtividades executadas\nRegistre cada atividade e seus horários de execução.\nAtividade 1Remover\nDescrição\nPreencha este texto em Português (Brasil). O conteúdo não será traduzido automaticamente.\nObservação\nPreencha este texto em Português (Brasil). O conteúdo não será traduzido automaticamente.\nHora de início\nHora de término\nAdicionar atividade\nCriar RDO neste aparelho\nAlterações salvas neste aparelho.\nInício\nOSs\nInspeções\nRDOs\nSincronizar",
+  "campos": [
+    {
+      "type": "search",
+      "name": "ion-searchbar-0",
+      "label": "search text",
+      "placeholder": "Buscar finder, cliente ou Unidade",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-3",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-4",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "ion-input-0",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "time",
+      "name": "ion-input-1",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "time",
+      "name": "ion-input-2",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "name": "ion-textarea-0",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": 2048
+    },
+    {
+      "type": "textarea",
+      "name": "ion-textarea-1",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "name": "ion-textarea-2",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "time",
+      "name": "ion-input-5",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "time",
+      "name": "ion-input-6",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

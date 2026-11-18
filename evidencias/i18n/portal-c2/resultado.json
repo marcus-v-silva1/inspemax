@@ -1,0 +1,525 @@
+[
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "pt",
+  "topico": "Acompanhamento",
+  "tela": "Dashboard",
+  "url": "https://portal-dev.inspemax.com/dashboard",
+  "linhasAvaliadas": 31,
+  "fora": 1,
+  "misto": 3,
+  "exemplos": [
+   "[en] Dashboard"
+  ]
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "pt",
+  "topico": "Abertura",
+  "tela": "Solicitar OS",
+  "url": "https://portal-dev.inspemax.com/solicitar-os",
+  "linhasAvaliadas": 21,
+  "fora": 1,
+  "misto": 1,
+  "exemplos": [
+   "[en] Dashboard"
+  ]
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "pt",
+  "topico": "Tratamento",
+  "tela": "Minhas solicitações",
+  "url": "https://portal-dev.inspemax.com/minhas-os",
+  "linhasAvaliadas": 20,
+  "fora": 1,
+  "misto": 2,
+  "exemplos": [
+   "[en] Dashboard"
+  ]
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "pt",
+  "topico": "Acompanhamento",
+  "tela": "Minhas OS",
+  "url": "https://portal-dev.inspemax.com/os",
+  "linhasAvaliadas": 25,
+  "fora": 3,
+  "misto": 1,
+  "exemplos": [
+   "[en] Dashboard",
+   "[en] Total de OS",
+   "[es] Ver detalhes"
+  ]
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "pt",
+  "topico": "Notificações",
+  "tela": "Notificações",
+  "url": "https://portal-dev.inspemax.com/notificacoes",
+  "linhasAvaliadas": 24,
+  "fora": 3,
+  "misto": 2,
+  "exemplos": [
+   "[en] Dashboard",
+   "[es] Críticas",
+   "[es] Marcar todas como lidas"
+  ]
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "pt",
+  "topico": "Administração",
+  "tela": "Minha empresa",
+  "url": "https://portal-dev.inspemax.com/empresa",
+  "linhasAvaliadas": 26,
+  "fora": 2,
+  "misto": 1,
+  "exemplos": [
+   "[en] Dashboard",
+   "[es] IDIOMA"
+  ]
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "pt",
+  "topico": "Administração",
+  "tela": "Usuários",
+  "url": "https://portal-dev.inspemax.com/usuarios",
+  "linhasAvaliadas": 25,
+  "fora": 1,
+  "misto": 3,
+  "exemplos": [
+   "[en] Dashboard"
+  ]
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "pt",
+  "topico": "Administração",
+  "tela": "Auditoria",
+  "url": "https://portal-dev.inspemax.com/auditoria",
+  "linhasAvaliadas": 27,
+  "fora": 3,
+  "misto": 1,
+  "exemplos": [
+   "[en] Dashboard",
+   "[en] 18/11/2026 12:26\tSistema\tAtualizado\tService Request\t200.228.88.115",
+   "[en] 17/11/2026 12:35\tSistema\tAtualizado\tService Request\t200.228.88.115"
+  ]
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "pt",
+  "topico": "Cadastros",
+  "tela": "Unidades",
+  "url": "https://portal-dev.inspemax.com/unidades-plantas",
+  "linhasAvaliadas": 17,
+  "fora": 1,
+  "misto": 1,
+  "exemplos": [
+   "[en] Dashboard"
+  ]
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "pt",
+  "topico": "Cadastros",
+  "tela": "Prestadoras",
+  "url": "https://portal-dev.inspemax.com/prestadoras",
+  "linhasAvaliadas": 17,
+  "fora": 1,
+  "misto": 1,
+  "exemplos": [
+   "[en] Dashboard"
+  ]
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "pt",
+  "topico": "Entrega",
+  "tela": "Relatórios",
+  "url": "https://portal-dev.inspemax.com/relatorios",
+  "linhasAvaliadas": 20,
+  "fora": 3,
+  "misto": 1,
+  "exemplos": [
+   "[en] Dashboard",
+   "[en] Total de documentos",
+   "[es] 0 documento(s) encontrado(s)"
+  ]
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "pt",
+  "topico": "Acesso",
+  "tela": "Alterar senha",
+  "url": "https://portal-dev.inspemax.com/alterar-senha",
+  "linhasAvaliadas": 22,
+  "fora": 1,
+  "misto": 1,
+  "exemplos": [
+   "[en] Dashboard"
+  ]
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "pt",
+  "topico": "Suporte",
+  "tela": "Contato",
+  "url": "https://portal-dev.inspemax.com/contato",
+  "linhasAvaliadas": 20,
+  "fora": 2,
+  "misto": 2,
+  "exemplos": [
+   "[en] Dashboard",
+   "[en] Status"
+  ]
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "en",
+  "topico": "Acompanhamento",
+  "tela": "Dashboard",
+  "url": "https://portal-dev.inspemax.com/dashboard",
+  "linhasAvaliadas": 39,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "en",
+  "topico": "Abertura",
+  "tela": "Solicitar OS",
+  "url": "https://portal-dev.inspemax.com/solicitar-os",
+  "linhasAvaliadas": 30,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "en",
+  "topico": "Tratamento",
+  "tela": "Minhas solicitações",
+  "url": "https://portal-dev.inspemax.com/minhas-os",
+  "linhasAvaliadas": 26,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "en",
+  "topico": "Acompanhamento",
+  "tela": "Minhas OS",
+  "url": "https://portal-dev.inspemax.com/os",
+  "linhasAvaliadas": 32,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "en",
+  "topico": "Notificações",
+  "tela": "Notificações",
+  "url": "https://portal-dev.inspemax.com/notificacoes",
+  "linhasAvaliadas": 28,
+  "fora": 4,
+  "misto": 0,
+  "exemplos": [
+   "[pt] Solicitação rejeitada",
+   "[pt] Ordem de serviço criada",
+   "[pt] Solicitação aceita",
+   "[pt] Informações adicionais solicitadas"
+  ]
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "en",
+  "topico": "Administração",
+  "tela": "Minha empresa",
+  "url": "https://portal-dev.inspemax.com/empresa",
+  "linhasAvaliadas": 35,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "en",
+  "topico": "Administração",
+  "tela": "Usuários",
+  "url": "https://portal-dev.inspemax.com/usuarios",
+  "linhasAvaliadas": 34,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "en",
+  "topico": "Administração",
+  "tela": "Auditoria",
+  "url": "https://portal-dev.inspemax.com/auditoria",
+  "linhasAvaliadas": 33,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "en",
+  "topico": "Cadastros",
+  "tela": "Unidades",
+  "url": "https://portal-dev.inspemax.com/unidades-plantas",
+  "linhasAvaliadas": 25,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "en",
+  "topico": "Cadastros",
+  "tela": "Prestadoras",
+  "url": "https://portal-dev.inspemax.com/prestadoras",
+  "linhasAvaliadas": 23,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "en",
+  "topico": "Entrega",
+  "tela": "Relatórios",
+  "url": "https://portal-dev.inspemax.com/relatorios",
+  "linhasAvaliadas": 28,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "en",
+  "topico": "Acesso",
+  "tela": "Alterar senha",
+  "url": "https://portal-dev.inspemax.com/alterar-senha",
+  "linhasAvaliadas": 25,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "en",
+  "topico": "Suporte",
+  "tela": "Contato",
+  "url": "https://portal-dev.inspemax.com/contato",
+  "linhasAvaliadas": 28,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "es",
+  "topico": "Acompanhamento",
+  "tela": "Dashboard",
+  "url": "https://portal-dev.inspemax.com/dashboard",
+  "linhasAvaliadas": 34,
+  "fora": 0,
+  "misto": 2,
+  "exemplos": []
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "es",
+  "topico": "Abertura",
+  "tela": "Solicitar OS",
+  "url": "https://portal-dev.inspemax.com/solicitar-os",
+  "linhasAvaliadas": 23,
+  "fora": 0,
+  "misto": 1,
+  "exemplos": []
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "es",
+  "topico": "Tratamento",
+  "tela": "Minhas solicitações",
+  "url": "https://portal-dev.inspemax.com/minhas-os",
+  "linhasAvaliadas": 19,
+  "fora": 0,
+  "misto": 1,
+  "exemplos": []
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "es",
+  "topico": "Acompanhamento",
+  "tela": "Minhas OS",
+  "url": "https://portal-dev.inspemax.com/os",
+  "linhasAvaliadas": 26,
+  "fora": 0,
+  "misto": 2,
+  "exemplos": []
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "es",
+  "topico": "Notificações",
+  "tela": "Notificações",
+  "url": "https://portal-dev.inspemax.com/notificacoes",
+  "linhasAvaliadas": 25,
+  "fora": 4,
+  "misto": 2,
+  "exemplos": [
+   "[pt] Solicitação rejeitada",
+   "[pt] Ordem de serviço criada",
+   "[pt] Solicitação aceita",
+   "[pt] Informações adicionais solicitadas"
+  ]
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "es",
+  "topico": "Administração",
+  "tela": "Minha empresa",
+  "url": "https://portal-dev.inspemax.com/empresa",
+  "linhasAvaliadas": 26,
+  "fora": 0,
+  "misto": 1,
+  "exemplos": []
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "es",
+  "topico": "Administração",
+  "tela": "Usuários",
+  "url": "https://portal-dev.inspemax.com/usuarios",
+  "linhasAvaliadas": 25,
+  "fora": 1,
+  "misto": 1,
+  "exemplos": [
+   "[en] Total de usuarios"
+  ]
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "es",
+  "topico": "Administração",
+  "tela": "Auditoria",
+  "url": "https://portal-dev.inspemax.com/auditoria",
+  "linhasAvaliadas": 30,
+  "fora": 2,
+  "misto": 1,
+  "exemplos": [
+   "[en] 18/11/2026 12:26\tSistema\tActualizado\tService Request\t200.228.88.115",
+   "[en] 17/11/2026 12:35\tSistema\tActualizado\tService Request\t200.228.88.115"
+  ]
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "es",
+  "topico": "Cadastros",
+  "tela": "Unidades",
+  "url": "https://portal-dev.inspemax.com/unidades-plantas",
+  "linhasAvaliadas": 18,
+  "fora": 0,
+  "misto": 1,
+  "exemplos": []
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "es",
+  "topico": "Cadastros",
+  "tela": "Prestadoras",
+  "url": "https://portal-dev.inspemax.com/prestadoras",
+  "linhasAvaliadas": 18,
+  "fora": 0,
+  "misto": 1,
+  "exemplos": []
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "es",
+  "topico": "Entrega",
+  "tela": "Relatórios",
+  "url": "https://portal-dev.inspemax.com/relatorios",
+  "linhasAvaliadas": 22,
+  "fora": 1,
+  "misto": 1,
+  "exemplos": [
+   "[en] Total de documentos"
+  ]
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "es",
+  "topico": "Acesso",
+  "tela": "Alterar senha",
+  "url": "https://portal-dev.inspemax.com/alterar-senha",
+  "linhasAvaliadas": 22,
+  "fora": 0,
+  "misto": 1,
+  "exemplos": []
+ },
+ {
+  "sistema": "portal",
+  "papel": "c2",
+  "idioma": "es",
+  "topico": "Suporte",
+  "tela": "Contato",
+  "url": "https://portal-dev.inspemax.com/contato",
+  "linhasAvaliadas": 20,
+  "fora": 1,
+  "misto": 2,
+  "exemplos": [
+   "[en] No se encontraron tickets."
+  ]
+ }
+]

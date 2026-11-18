@@ -1,0 +1,32 @@
+// Cliente responde ao pedido de informação editando a solicitação e reenviando.
+// Uso: node scripts/editar-solicitacao.mjs <cliente> <prestadora> <SOL-…> <OS-xx>
+import { abrir, URLS } from './lib.mjs';
+import { loginPortal, escolherPrestadora } from './lib-portal.mjs';
+const [c, p, prot, os] = process.argv.slice(2);
+const PREST = { 1: 'QA Runbox Prestadora Um Ltda', 2: 'QA Runbox Prestadora Dois Ltda' };
+const { page, snap, fim } = await abrir(`evidencias/os/${os}-resposta-c${c}`);
+await loginPortal(page, snap, c);
+await escolherPrestadora(page, snap, PREST[p]);
+await page.goto(`${URLS.portal}/minhas-os`, { waitUntil: 'networkidle' }); await page.waitForTimeout(2000);
+const main = page.locator('main');
+const linha = main.locator('tr', { hasText: prot }).first();
+await linha.getByRole('button', { name: /editar|edit/i }).click(); await page.waitForTimeout(3000);
+await snap('editar-etapa1');
+console.log('ETAPA1:', page.url(), (await main.innerText()).replace(/\s+/g, ' ').slice(0, 400));
+const proximo = async () => { const b = main.getByRole('button', { name: /next|próximo|siguiente/i }).first(); if (await b.isDisabled()) return false; await b.click(); await page.waitForTimeout(1500); return true; };
+if (!(await proximo())) console.log('NEXT 1 DESABILITADO');
+await snap('editar-etapa2');
+const extra = main.locator('textarea').last();
+await extra.fill('Resposta ao pedido de informação: espessura nominal 12,7 mm; sem isolamento térmico no local.');
+if (!(await proximo())) console.log('NEXT 2 DESABILITADO');
+await snap('editar-etapa3');
+if (!(await proximo())) console.log('NEXT 3 DESABILITADO');
+for (const cb of await main.locator('input[type=checkbox]').all()) await cb.check();
+await snap('editar-revisao');
+console.log('REVISAO:', (await main.innerText()).replace(/\s+/g, ' ').slice(0, 900));
+const enviar = main.getByRole('button', { name: /enviar|send|reenviar|resubmit|salvar/i }).last();
+console.log('BOTAO:', await enviar.innerText());
+await enviar.click(); await page.waitForTimeout(4000);
+await snap('reenviada');
+console.log('FIM:', page.url(), (await main.innerText()).replace(/\s+/g, ' ').slice(0, 500));
+await fim();

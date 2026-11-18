@@ -1,0 +1,15 @@
+{
+  "url": "https://app-dev.inspemax.com/users",
+  "texto": "Ir para o conteúdo principal\n🇧🇷\n11\nUsuários\nNovo Usuário\nAlterar Perfis Em Massa\nNome\nE-mail\nPerfil\nEquipe\nAcesso\nTestador Prestadora Um\n\nmarvmms+inspemax-p1@gmail.com\n\nAdministrador da Prestadora\n—\nTestador RT Prestadora 1\n\nmarvmms+inspemax-p1rt@gmail.com\n\nResponsável Técnico\n—\n\nMostrando 1–2 de 2 itens\n\n1",
+  "campos": [
+    {
+      "type": "text",
+      "name": "ion-input-0",
+      "label": null,
+      "placeholder": "Buscar usuário por nome ou e-mail",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

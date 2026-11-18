@@ -1,0 +1,19 @@
+{
+  "url": "https://portal-dev.inspemax.com/prestadoras",
+  "texto": "Skip to content\nCUSTOMER PORTAL\n☰\nQR\nQA Runbox Cliente Dois Ltda\nTC\nTestador Cliente Dois\nCustomer administrator\nMAIN\nDashboard\nRequest work order\n+\nMy requests\nMy work orders\nNotifications\nADMINISTRATION\nMy company\nUsers\nAudit\nUnits / Plants\nProviders\nDOCUMENTS\nReports & Daily reports\nSUPPORT\nChange password\nSupport tickets\nv0.0.287 · build 286\nProviders\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nSign out\nNew work order\nLinked providers\nGlobal customer links, independent from the provider selected in this session.\nLink by code\nPROVIDER\tCODE\tSTATUS\tREQUESTED ON\nQA Runbox Prestadora Um Ltda\tQAR001\tActive\t17/11/2026",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "text",
+      "label": null,
+      "placeholder": "Ex.: VERTEX-777",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

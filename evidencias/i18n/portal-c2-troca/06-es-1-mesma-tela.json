@@ -1,0 +1,31 @@
+{
+  "url": "https://portal-dev.inspemax.com/dashboard",
+  "texto": "Saltar al contenido\nPORTAL DEL CLIENTE\n☰\nQR\nQA Runbox Cliente Dois Ltda\nTC\nTestador Cliente Dois\nAdministrador del cliente\nPRINCIPAL\nPanel\nSolicitar orden\n+\nMis solicitudes\nMis órdenes de trabajo\nNotificaciones\nADMINISTRACIÓN\nMi empresa\nUsuarios\nAuditoría\nUnidades / Plantas\nProveedores\nDOCUMENTOS\nInformes y RDO\nSOPORTE\nCambiar contraseña\nTickets de soporte\nv0.0.287 · build 286\nPanel\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nSalir\nNueva orden\nFiltros del panel\n\nElija el período y la unidad para actualizar todos los indicadores.\n\nZona horaria de la unidad: America/Belem\nDesde\nHasta\nUnidad\nTodas\nPlanta Duplo Clique\nPlanta QA Cliente 2\nLimpiar\nActualizar\nÓRDENES ABIERTAS\n2\nPendientes, planificadas o en curso\nÓRDENES EN CURSO\n0\nEjecución activa\nINFORMES PENDIENTES DE DECISIÓN\n0\nSe requiere acción del cliente\nÓRDENES COMPLETADAS\n0\nEn el período seleccionado\nACTIVOS MONITORIZADOS\n2\nEtiquetas con inspección\nPLAZOS PRÓXIMOS\n0\nPróximos 7 días\nATRASADAS\n0\nÓrdenes sin finalizar\nÓrdenes recientes\nOS\tPROYECTO/ETIQUETA\tESTADO\tPLAZO\nOS-2026-0004\tVaso de pressão OS-09\tPlanificadas\t14/12/2026\nOS-2026-0003\tVaso de pressão OS-08\tPlanificadas\t14/12/2026\nInspecciones por técnica\nMagneticParticle\n1\nUltrasound\n1",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "date",
+      "label": "Desde",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "Hasta",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "Unidad\nTodas\nPlanta Duplo Clique\nPlanta QA Cliente 2",
+      "required": false
+    }
+  ],
+  "erros": []
+}

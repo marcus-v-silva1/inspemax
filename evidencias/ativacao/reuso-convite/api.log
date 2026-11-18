@@ -1,0 +1,1 @@
+POST 409 https://api-dev.inspemax.com/api/portal/activations/preview req={"token":"***"} res={"type":"https://httpstatuses.com/409","title":"State conflict","status":409,"detail":"O convite j\u00E1 foi utilizado.","instance":"/api/portal/activations/preview","code":"ACTIVATION_CONSUMED","traceId":"aab7bebf9a154d5abacb1debc5d2c2f3"}

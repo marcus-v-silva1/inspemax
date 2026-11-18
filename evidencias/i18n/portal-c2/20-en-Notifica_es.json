@@ -1,0 +1,12 @@
+{
+  "url": "https://portal-dev.inspemax.com/notificacoes",
+  "texto": "Skip to content\nCUSTOMER PORTAL\n☰\nQR\nQA Runbox Cliente Dois Ltda\nTC\nTestador Cliente Dois\nCustomer administrator\nMAIN\nDashboard\nRequest work order\n+\nMy requests\nMy work orders\nNotifications\nADMINISTRATION\nMy company\nUsers\nAudit\nUnits / Plants\nProviders\nDOCUMENTS\nReports & Daily reports\nSUPPORT\nChange password\nSupport tickets\nv0.0.287 · build 286\nNotifications\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nSign out\nNew work order\nTotal notifications\n6\nUnread\n6\nCritical\n1\nNotification center\nOperational events and updates from your provider.\nAll\nUnread\nCritical\nMark all as read\nSolicitação rejeitada\nA prestadora atualizou a solicitação SOL-2026-0007: [QA Runbox] Solicitação extra do teste de limites de campos; não faz parte das 15 OS.\n18/11/2026 12:26\nOrdem de serviço criada\nA OS OS-2026-0004 foi criada para acompanhamento.\n17/11/2026 12:35\nSolicitação aceita\nA solicitação SOL-2026-0004 foi aceita e convertida na OS OS-2026-0004.\n17/11/2026 12:35\nInformações adicionais solicitadas\nA prestadora atualizou a solicitação SOL-2026-0004: [QA Runbox] OS-09: informe a espessura nominal da chapa e se há isolamento térmico no local.\n17/11/2026 12:32\nOrdem de serviço criada\nA OS OS-2026-0003 foi criada para acompanhamento.\n17/11/2026 12:30\nSolicitação aceita\nA solicitação SOL-2026-0003 foi aceita e convertida na OS OS-2026-0003.\n17/11/2026 12:30",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    }
+  ],
+  "erros": []
+}

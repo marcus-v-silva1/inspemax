@@ -1,0 +1,49 @@
+{
+  "url": "https://app-dev.inspemax.com/dashboard",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipe\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n11\nTestador Prestadora Um\nVisão operacional\n\nIndicadores consolidados para priorizar a operação e os prazos.\n\nLimpar\nAplicar filtros\nData inicial\nData final\nCliente\nTodos\nQA Runbox Cliente Avulso P1 Ltda\nQA Runbox Cliente Dois Ltda\nQA Runbox Cliente Um Ltda\nUnidade\nTodos\nPlanta Avulso P1\nPlanta QA Cliente 1\nPlanta QA Cliente 2\nEquipe\nTodos\nResponsável\nTodos\nTestador Prestadora Um\nTécnica\nTodos\nPartículas magnéticas\nUltrassom\nRadiografia\nLíquido penetrante\nSolicitações de OS\nAguardando análise\n0\nInformação solicitada\n0\nAtrasados\n0\nOrdens e prazos\nAbertos\n5\nVencem em até 7 dias\n0\nAtrasados\n0\nInspeções\nPendentes\n5\nEm andamento\n0\nEm revisão\n0\nConcluídos\n0\nFluxo de documentos\nAguardando autor\n0\nAguardando RT\n0\nAguardando cliente\n0\nConcluídos\n0\nCarga operacional\nPOR EQUIPE\n\nSem dados no período\n\nPOR RESPONSÁVEL\n\nTestador Prestadora Um\n10\n\nClientes e ativos\nClientes monitorados\n3\nAtivos monitorados\n0\nChamados e SLA\nAbertos\n0\nAlta prioridade\n0\nSLA em risco\n0\nSLA vencido\n0\nConcluídos no período\nOS concluídas\n0\nDocumentos publicados\n0\n5\nOrdens de Serviço\n5\nInspeções\n3\nClientes\n0\nEquipamentos\n0%\nTaxa de Conclusão\n0\nOS Atrasadas\nOS por Status\nDistribuição das ordens de serviço\nOS por Prioridade\nClassificação por nível de urgência\nInspeções por Mês\nEvolução mensal de inspeções concluídas e pendentes\n5\n4\n3\n2\n1\n0\nNov\nConcluídas\nPendentes\nTarefas\nDistribuição por status\nTarefas\n0\nPendentes\nEm Execução\nValidação\nConcluídas\nEquipamentos por Tipo\nDistribuição do parque de equipamentos\n60.0%\n40.0%\nUltrassom\nPartículas Magnéticas\nNovos Clientes por Mês\nCrescimento da base de clientes\n3\n2.5\n2\n1.5\n1\n0.5\n0\nNov\nÚltimas Ordens de Serviço\nOrdens recentes do sistema\nOS\tCLIENTE\tSTATUS\tPRIORIDADE\tVENCIMENTO\nOS-2026-0005\tQA Runbox Cliente Avulso P1 Ltda\t\n\t\n\t14/12/2026\nOS-2026-0004\tQA Runbox Cliente Dois Ltda\t\n\t\n\t14/12/2026\nOS-2026-0003\tQA Runbox Cliente Dois Ltda\t\n\t\n\t14/12/2026\nOS-2026-0002\tQA Runbox Cliente Um Ltda\t\n\t\n\t14/12/2026\nOS-2026-0001\tQA Runbox Cliente Um Ltda\t\n\t\n\t14/12/2026",
+  "campos": [
+    {
+      "type": "date",
+      "label": "Data inicial",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "Data final",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "Cliente\nTodos\nQA Runbox Cliente Avulso P1 Ltda\nQA Runbox Cliente Dois Ltda\nQA Runbox Cliente Um Ltda",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Unidade\nTodos\nPlanta Avulso P1\nPlanta QA Cliente 1\nPlanta QA Cliente 2",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Equipe\nTodos",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Responsável\nTodos\nTestador Prestadora Um",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Técnica\nTodos\nPartículas magnéticas\nUltrassom\nRadiografia\nLíquido penetrante",
+      "required": false
+    }
+  ],
+  "erros": [
+    "console: TypeError: Cannot read properties of undefined (reading 'hidden')\n    at https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:975\n    at Array.forEach (<anonymous>)\n    at o.value (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:951)\n    at o.create (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:4:1654)\n    at https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:201\n    at new D (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:2:2232)\n    at o.value (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:159:184351)\n    at https://app-dev.inspemax.com/chunk-P5TOZ6ZV.js:1:3514\n    at u.invoke (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:1:7128)\n    at _.run (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:1:1976)",
+    "console: TypeError: Cannot read properties of undefined (reading 'hidden')\n    at https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:975\n    at Array.forEach (<anonymous>)\n    at o.value (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:951)\n    at o.create (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:4:1654)\n    at https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:201\n    at new D (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:2:2232)\n    at o.value (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:159:184351)\n    at https://app-dev.inspemax.com/chunk-P5TOZ6ZV.js:1:3514\n    at u.invoke (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:1:7128)\n    at _.run (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:1:1976)"
+  ]
+}

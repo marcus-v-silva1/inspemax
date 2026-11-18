@@ -1,0 +1,31 @@
+{
+  "url": "https://app-dev.inspemax.com/forgot-password",
+  "texto": "Ir para o conteúdo principal\nRecover password\n\nWe will send a message to your email\n\nEmail Address\nSend",
+  "campos": [
+    {
+      "type": "email",
+      "name": "ion-input-2",
+      "label": null,
+      "placeholder": "name@company.com",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "password",
+      "name": "ion-input-3",
+      "label": null,
+      "placeholder": "Enter your password",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "email",
+      "name": "ion-input-4",
+      "label": null,
+      "placeholder": "Email Address",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

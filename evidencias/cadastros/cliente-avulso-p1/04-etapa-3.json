@@ -1,0 +1,98 @@
+{
+  "url": "https://app-dev.inspemax.com/clientes/novo",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipe\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n9\nTestador Prestadora Um\nClientes\n/\nNovo cliente\n\nCADASTRO IDENTITY-FIRST\n\nNovo cliente\n\nIdentifique a empresa antes de criar ou relacionar dados, evitando duplicidade.\n\n1\nIdentificar\n2\nRelacionar\n3\nOperar\n4\nConvidar\n5\nRevisar\nDefina a relação\n\nSepare os dados globais dos dados exclusivos desta prestadora.\n\nDados globais\n\nEstes dados criam a identidade somente quando o CNPJ é novo.\n\nRazão social\nIdioma\nPortuguês (Brasil)\nInglês\nEspanhol\nDados da prestadora\nNúmero do contrato\nNome interno\nObservações\nOperação local\nAtivo na operação\nInativo na operação\nCancelar\nContinuar",
+  "campos": [
+    {
+      "type": "search",
+      "label": "Buscar clientes",
+      "placeholder": "Nome, CNPJ, contato ou contrato",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "Ordenar porNomeCNPJContratoStatus do PortalStatus do vínculoAtualização",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "PortalTodosNão habilitadoConvite pendenteAtivoSuspenso",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "VínculoTodosSolicitação pendenteVínculo ativoVínculo revogadoVínculo rejeitado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "ConviteTodosEnviadoAceitoExpiradoRevogado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OrigemTodosCadastrado pela prestadoraAutocadastradoConvidado pela plataformaImportadoOrigem não informada",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OperaçãoTodosAtivo na operaçãoInativo na operação",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "UnidadesTodos Com unidades ativas  Sem unidades ativas ",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Itens por página2050100",
+      "required": false
+    },
+    {
+      "type": "text",
+      "name": "customerName",
+      "label": "Razão social",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "customerLanguage",
+      "label": "Idioma\nPortuguês (Brasil)\nInglês\nEspanhol",
+      "required": false
+    },
+    {
+      "type": "text",
+      "name": "contractNumber",
+      "label": "Número do contrato",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "alias",
+      "label": "Nome interno",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "name": "notes",
+      "label": "Observações",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "operationalStatus",
+      "label": "Operação local\nAtivo na operação\nInativo na operação",
+      "required": false
+    }
+  ],
+  "erros": []
+}

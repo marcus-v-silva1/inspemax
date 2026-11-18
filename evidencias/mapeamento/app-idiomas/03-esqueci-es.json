@@ -1,0 +1,15 @@
+{
+  "url": "https://app-dev.inspemax.com/forgot-password",
+  "texto": "Ir para o conteúdo principal\nRecuperar contraseña\n\nEnviaremos un mensaje a su correo electrónico\n\nDirección de Correo Electrónico\nEnviar",
+  "campos": [
+    {
+      "type": "email",
+      "name": "ion-input-0",
+      "label": null,
+      "placeholder": "Dirección de Correo Electrónico",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

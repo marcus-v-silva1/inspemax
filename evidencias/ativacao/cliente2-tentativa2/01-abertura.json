@@ -1,0 +1,36 @@
+{
+  "url": "https://portal-dev.inspemax.com/ativar-empresa",
+  "texto": "Pular para o conteúdo\nIdioma da interface\nPT-BR\nEN\nES\nATIVAÇÃO SEGURA\nAtive o acesso da sua empresa\n\nConfira os dados protegidos e conclua a ativação do Portal do Cliente.\n\nEMPRESA CLIENTE\nQA Runbox Cliente Dois Ltda\nCNPJ\n**.***.222/0001-**\nADMINISTRADOR\nTestador Cliente Dois · m***@gmail.com\nVÁLIDO ATÉ\n24 de nov. de 2026, 11:07\nCrie uma senha\nUse pelo menos 8 caracteres. Regras adicionais serão validadas com segurança.\nConfirme a senha\nLi e aceito os Termos de Uso e a Política de Privacidade nas versões 2026-08 / 2026-08.\nAtivar empresa\n← Voltar ao login",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "Idioma da interface\nPT-BR\nEN\nES",
+      "required": false
+    },
+    {
+      "type": "password",
+      "name": "password",
+      "label": "Crie uma senha\nUse pelo menos 8 caracteres. Regras adicionais serão validadas com segurança.",
+      "placeholder": "",
+      "required": true,
+      "maxlength": -1
+    },
+    {
+      "type": "password",
+      "name": "passwordConfirmation",
+      "label": "Confirme a senha",
+      "placeholder": "",
+      "required": true,
+      "maxlength": -1
+    },
+    {
+      "type": "checkbox",
+      "name": "consent",
+      "label": "Li e aceito os Termos de Uso e a Política de Privacidade nas versões 2026-08 / 2026-08.",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

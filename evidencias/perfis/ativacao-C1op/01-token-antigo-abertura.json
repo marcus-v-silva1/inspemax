@@ -1,0 +1,9 @@
+{
+  "url": "https://portal-dev.inspemax.com/accept-invite?token=***",
+  "texto": "INSPEMAX\nAceite seu convite\n\nDefina uma senha para ativar seu acesso ao portal do cliente.\n\nConvite inválido ou expirado.\nAtivar acesso\nJá tem acesso? Faça login\nv0.0.287 · build 286 · 16/11/2026",
+  "campos": [],
+  "erros": [
+    "http 400 GET https://api-dev.inspemax.com/api/portal/invites/***",
+    "console: Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  ]
+}

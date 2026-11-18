@@ -1,0 +1,10 @@
+POST https://api-dev.inspemax.com/Auth/login (senha temporária recebida por e-mail) -> 200
+Resposta (tokens omitidos):
+{"tokens":"***","user":{"companyId":"56a26379-e8c5-4eb5-98cb-d489c899f16e","contractId":"03b51a85-77d1-46d7-8c2c-c480e132d91f","isAdmin":false,"active":true,
+ "mustChangePassword":true,"forceTotp":false,"uiLanguage":null,"providerLanguage":"pt-br","effectiveUiLanguage":"pt-br",
+ "contract":{"organizationName":"QA Runbox Prestadora Um Ltda","plan":null,"status":3},
+ "roleCodes":["TECHNICAL_RESPONSIBLE"],
+ "effectivePermissions":["auditoria:read","clientes:read","company_settings:read","customer_assets:read","customer_portal_access:read","equipes:read","inspecao:approve","inspecao:delete","inspecao:export","inspecao:read","inspecao:update","inspecao:write","instrucoes_de_trabalho:approve", ...]}}
+
+A tela continua em /login por 20 s (prints apos-3s, apos-10s, apos-20s): não há tela de troca obrigatória de senha.
+Antes disso, a senha antiga desta conta já tinha deixado de funcionar (POST /Auth/login 401 "Usuário ou Senha incorreta!").

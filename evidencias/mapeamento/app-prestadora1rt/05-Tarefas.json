@@ -1,0 +1,94 @@
+{
+  "url": "https://app-dev.inspemax.com/kanban",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipe\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\nTestador RT Prestadora 1\nTarefas\nNova Tarefa\nPendente\n0\n\nNenhuma tarefa\n\nEm execução\n0\n\nNenhuma tarefa\n\nEm validação\n0\n\nNenhuma tarefa\n\nFinalizado\n0\n\nNenhuma tarefa",
+  "campos": [
+    {
+      "type": "date",
+      "label": "Data inicial",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "Data final",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "ClienteTodosQA Runbox Cliente Avulso P1 LtdaQA Runbox Cliente Dois LtdaQA Runbox Cliente Um Ltda",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "UnidadeTodosPlanta Avulso P1Planta QA Cliente 1Planta QA Cliente 2",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "EquipeTodos",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "ResponsávelTodosTestador Prestadora UmTestador RT Prestadora 1",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "TécnicaTodosPartículas magnéticasUltrassomRadiografiaLíquido penetrante",
+      "required": false
+    },
+    {
+      "type": "search",
+      "name": "requestSearch",
+      "label": null,
+      "placeholder": "Buscar protocolo, cliente, projeto ou tag",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "requestStatus",
+      "label": "Filtrar por estado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "name": "requestCustomer",
+      "label": "Filtrar por cliente",
+      "required": false
+    },
+    {
+      "type": "date",
+      "name": "submittedFrom",
+      "label": "Enviada desde",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "submittedTo",
+      "label": "Enviada até",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "search",
+      "name": "ion-searchbar-0",
+      "label": "search text",
+      "placeholder": "Pesquisar tarefas...",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": [
+    "http 500 GET https://api-dev.inspemax.com/Task?includeClosed=true&includeDeleted=false",
+    "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "console: Error loading tasks: {title: Unexpected server error, status: 500, code: undefined, detail: Ocorreu um erro inesperado., errors: undefined}"
+  ]
+}

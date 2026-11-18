@@ -1,0 +1,12 @@
+{
+  "url": "https://portal-dev.inspemax.com/notificacoes",
+  "texto": "Pular para o conteúdo\nPORTAL DO CLIENTE\n✕\nQR\nQA Runbox Cliente Dois Ltda\nTC\nTestador Cliente Dois\nAdministrador do Cliente\nPRINCIPAL\nDashboard\nSolicitar OS\n+\nMinhas Solicitações\nMinhas OS\nNotificações\nADMINISTRAÇÃO\nMinha empresa\nUsuários\nAuditoria\nUnidades / Plantas\nPrestadoras\nDOCUMENTOS\nRelatórios & RDO\nSUPORTE\nAlterar senha\nTickets de Suporte\nv0.0.287 · build 286\nNotificações\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nSair\nTotal de notificações\n5\nNão lidas\n5\nCríticas\n0\nCentral de Notificações\nEventos operacionais e atualizações da sua prestadora.\nTodas\nNão lidas\nCríticas\nMarcar todas como lidas\nOrdem de serviço criada\nA OS OS-2026-0004 foi criada para acompanhamento.\n17/11/2026 12:35\nSolicitação aceita\nA solicitação SOL-2026-0004 foi aceita e convertida na OS OS-2026-0004.\n17/11/2026 12:35\nInformações adicionais solicitadas\nA prestadora atualizou a solicitação SOL-2026-0004: [QA Runbox] OS-09: informe a espessura nominal da chapa e se há isolamento térmico no local.\n17/11/2026 12:32\nOrdem de serviço criada\nA OS OS-2026-0003 foi criada para acompanhamento.\n17/11/2026 12:30\nSolicitação aceita\nA solicitação SOL-2026-0003 foi aceita e convertida na OS OS-2026-0003.\n17/11/2026 12:30",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    }
+  ],
+  "erros": []
+}

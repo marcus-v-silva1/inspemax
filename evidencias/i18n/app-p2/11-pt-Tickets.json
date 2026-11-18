@@ -1,0 +1,27 @@
+{
+  "url": "https://app-dev.inspemax.com/tickets",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n12\nTestador Prestadora Dois\nINSPEMAX\nTickets de Suporte\n\nEnvie uma solicitação de suporte para a equipe Inspemax.\n\n＋ Solicitar Suporte\nStatus\nTodos\nAberto\nEm atendimento\nAguardando solicitante\nResolvido\nFechado\nCancelado\nCategoria\nTodos\nProblema técnico\nDúvida\nAcesso\nFinanceiro\nSugestão\nOutro\nPrioridade\nTodos\nBaixa\nNormal\nAlta\nUrgente\nLeitura\nTodos\nNão lidos\nLidos\nNenhum ticket encontrado.\nSelecione um ticket para visualizar os detalhes.",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "Status\nTodos\nAberto\nEm atendimento\nAguardando solicitante\nResolvido\nFechado\nCancelado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Categoria\nTodos\nProblema técnico\nDúvida\nAcesso\nFinanceiro\nSugestão\nOutro",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Prioridade\nTodos\nBaixa\nNormal\nAlta\nUrgente",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Leitura\nTodos\nNão lidos\nLidos",
+      "required": false
+    }
+  ],
+  "erros": []
+}

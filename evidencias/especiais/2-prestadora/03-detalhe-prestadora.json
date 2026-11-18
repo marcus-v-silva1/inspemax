@@ -1,0 +1,43 @@
+{
+  "url": "https://app-dev.inspemax.com/solicitacoes-os?requestId=ff7586dc-c0c0-4346-8f14-d4cebfa2d861",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n12\nTestador Prestadora Dois\nSolicitações de OS\n\nAnalise as solicitações dos clientes e converta o escopo aprovado em uma Ordem de Serviço.\n\nAtualizar\nFila atual\nProcessadas\nTodos os estados\nAguardando análise\nInformação solicitada\nTodos os clientes\nQA Runbox Cliente Avulso P2 Ltda\nQA Runbox Cliente Dois Ltda\nQA Runbox Cliente Um Ltda\nAplicar\nSolicitações\n1 solicitações\nPROTOCOLO\tCLIENTE\tUNIDADE\tTÉCNICAS END\tENVIADA EM\tSITUAÇÃO\n\nSOL-2026-0006\nAtivo <b>negrito</b> & <i>itálico</i> 😀\n\tQA Runbox Cliente Um Ltda\tPlanta QA Cliente 1\t\nUT\n\t18/11/2026 12:36\tAguardando análise\nPróxima ação: decidir\nSOL-2026-0006\nQA Runbox Cliente Um Ltda\n\nPlanta QA Cliente 1\n\nAguardando análise\nJornada do atendimento\nSolicitada\n0%\n⋮\nCliente e solicitante\nSolicitante\nTestador Cliente Um\nmarvmms+inspemax-c1@gmail.com\nCNPJ\n57390214000139\nUnidade\nQA-C1-U1 · Planta QA Cliente 1\nPlanta QA Cliente 1, Planta QA Cliente 1, Belém, PA\nEnviada em\n18/11/2026 12:36\nEscopo solicitado\nProjeto\nAtivo <b>negrito</b> & <i>itálico</i> 😀\nComponente\nÁrea <img src=x onerror=alert(2)> ✅\nTag\nTAG-Ç ã é ü ñ 🔧 \"aspas\" 'simples'\nTécnicas END\nUT\nTipo solicitado\nCorretiva\nPrioridade solicitada\nNormal\nIdioma de relatório solicitado\nPortuguês (Brasil)\nSistema de unidades solicitado\nSistema métrico\nData desejada\n29/12/2026\nNorma\nASME «V» – Art. 4 ° ±\nExtensão da inspeção\n100% das soldas\nMotivo\n[QA Runbox] Especiais: <script>alert(1)</script> '; DROP TABLE os;-- ação ÇÃÕ ü 日本語 مرحبا \\n quebra linha\nRestrições\n—\nObservações adicionais\n—\nTermos aceitos\nSim · 1.0\nAnexos 0\n\nNenhum anexo enviado nesta solicitação.\n\nHistórico da solicitação\nRascunho criado\n18/11/2026 12:36\nTestador Cliente Um\nIdioma de relatório solicitado\n—\n→\nPortuguês (Brasil)\nSistema de unidades solicitado\n—\n→\nSistema métrico\nSolicitação enviada\n18/11/2026 12:36\nTestador Cliente Um",
+  "campos": [
+    {
+      "type": "search",
+      "name": "requestSearch",
+      "label": null,
+      "placeholder": "Buscar protocolo, cliente, projeto ou tag",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "requestStatus",
+      "label": "Filtrar por estado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "name": "requestCustomer",
+      "label": "Filtrar por cliente",
+      "required": false
+    },
+    {
+      "type": "date",
+      "name": "submittedFrom",
+      "label": "Enviada desde",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "submittedTo",
+      "label": "Enviada até",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

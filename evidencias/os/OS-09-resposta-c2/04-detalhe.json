@@ -1,0 +1,12 @@
+{
+  "url": "https://portal-dev.inspemax.com/minhas-os",
+  "texto": "Pular para o conteúdo\nPORTAL DO CLIENTE\n☰\nQR\nQA Runbox Cliente Dois Ltda\nTC\nTestador Cliente Dois\nAdministrador do Cliente\nPRINCIPAL\nDashboard\nSolicitar OS\n+\nMinhas Solicitações\nMinhas OS\nNotificações\nADMINISTRAÇÃO\nMinha empresa\nUsuários\nAuditoria\nUnidades / Plantas\nPrestadoras\nDOCUMENTOS\nRelatórios & RDO\nSUPORTE\nAlterar senha\nTickets de Suporte\nv0.0.287 · build 286\nMinhas Solicitações\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nSair\nNova OS\nTodas (2)\nEm análise (0)\nAguardando informação (1)\nEncerradas (1)\nNova solicitação\nPROTOCOLO\tATIVO\tTÉCNICAS\tIDIOMA E UNIDADES SOLICITADOS\tSTATUS\tDATA DESEJADA\tAÇÃO\nSOL-2026-0004\tTAG-OS-09\tMT\t\nPortuguês (Brasil)\nSistema métrico\n\tInformações solicitadas\t2026-12-15\t\nEditar\nCancelar\n\nSOL-2026-0003\tTAG-OS-08\tUT\t\nPortuguês (Brasil)\nSistema métrico\n\tAceita\t2026-12-15\t\nSOLICITAÇÃO\nSOL-2026-0004\n✕\nATIVO\nTAG-OS-09\nVaso de pressão OS-09\nSTATUS\nInformações solicitadas\nTIPO\nInspeção / verificação\nPRIORIDADE\nNormal\nDATA DESEJADA\n2026-12-15\nTÉCNICAS\nMT\nIDIOMA E UNIDADES SOLICITADOS\nIdioma do relatório\nPortuguês (Brasil)\nSistema de unidades\nSistema métrico\nJornada do atendimento\nSolicitada\n0%\nMOTIVO\n[QA Runbox] OS-09 · MT · Cliente 2 → Prestadora 1. Inspeção de solda circunferencial.\nOBSERVAÇÕES\n[QA Runbox] OS-09 · MT · Cliente 2 → Prestadora 1. Inspeção de solda circunferencial.\nANEXOS (0)\nNenhum anexo.\nLINHA DO TEMPO\nRascunho criado\nRascunho\nSistema · Cliente · 17/11/2026 12:13\nIdioma solicitado originalmente:— → Português (Brasil)\nSistema solicitado originalmente:— → Sistema métrico\nSolicitação enviada\nEnviada\nSistema · Cliente · 17/11/2026 12:13\nInformações solicitadas\nInformações solicitadas\nSistema · Prestadora · 17/11/2026 12:32\n[QA Runbox] OS-09: informe a espessura nominal da chapa e se há isolamento térmico no local.\nFechar\nEditar",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    }
+  ],
+  "erros": []
+}

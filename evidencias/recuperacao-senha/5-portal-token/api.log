@@ -1,0 +1,5 @@
+POST 204 https://api-dev.inspemax.com/api/portal/auth/forgot-password req={"email":"naoexiste-qa-runbox@example.com"} res=
+POST 204 https://api-dev.inspemax.com/api/portal/auth/reset-password req={"token":"***","newPassword":"***"} res=
+POST 204 https://api-dev.inspemax.com/api/portal/auth/forgot-password req={"email":"naoexiste-qa-runbox@example.com"} res=
+POST 401 https://api-dev.inspemax.com/api/portal/auth/reset-password req={"token":"***","newPassword":"***"} res={"type":"https://httpstatuses.com/401","title":"Authentication required","status":401,"detail":"Token de redefini\u00E7\u00E3o inv\u00E1lido ou expirado.","instance":"/api/portal/auth/reset-password","traceId":"b44f8a4662524ac6b6a00c62aa77d3c4"}
+POST 200 https://api-dev.inspemax.com/api/portal/auth/login req={"email":"marvmms+inspemax-c1op@gmail.com","password":"***"} res={"mfaRequired":false,"emailCodeSent":false,"initialToken":"***

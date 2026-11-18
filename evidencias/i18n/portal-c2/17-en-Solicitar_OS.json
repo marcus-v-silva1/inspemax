@@ -1,0 +1,65 @@
+{
+  "url": "https://portal-dev.inspemax.com/solicitar-os",
+  "texto": "Skip to content\nCUSTOMER PORTAL\n☰\nQR\nQA Runbox Cliente Dois Ltda\nTC\nTestador Cliente Dois\nCustomer administrator\nMAIN\nDashboard\nRequest work order\n+\nMy requests\nMy work orders\nNotifications\nADMINISTRATION\nMy company\nUsers\nAudit\nUnits / Plants\nProviders\nDOCUMENTS\nReports & Daily reports\nSUPPORT\nChange password\nSupport tickets\nv0.0.287 · build 286\nRequest work order\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nSign out\nNew work order\n1\nIdentification\n2\nNDT service\n3\nDocuments\n4\nReview\nAsset and location identification\nStep 1 of 4\nUnit / Plant *\nSelect a unit\nPlanta Duplo Clique\nPlanta QA Cliente 2\nAsset tag *\nAsset / Component *\nArea / Sector *\nProblem description / inspection reason *\nWork order type *\nPreventive\nPeriodic\nCorrective\nPlanned corrective\nImprovement\nInspection / verification\nOther\nPriority\nLow\nNormal\nHigh\nUrgent (operational shutdown)\nDesired date *\nCancel\nNext →",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "name": "unitId",
+      "label": "Unit / Plant *",
+      "required": false
+    },
+    {
+      "type": "text",
+      "name": "assetTag",
+      "label": "Asset tag *",
+      "placeholder": "Ex.: V-101, P-202, TQ-04",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "label": null,
+      "placeholder": "Ex.: Vaso de pressão vertical",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "label": null,
+      "placeholder": "Ex.: Área de compressão",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "label": null,
+      "placeholder": "Descreva o que motivou a solicitação de inspeção...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "orderType",
+      "label": "Work order type *",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": null,
+      "required": false
+    },
+    {
+      "type": "date",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

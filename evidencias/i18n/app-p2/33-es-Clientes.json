@@ -1,0 +1,54 @@
+{
+  "url": "https://app-dev.inspemax.com/clientes",
+  "texto": "Ir para o conteúdo principal\nPanel de Control\nCola de Órdenes\nÓrdenes de Servicio\nTareas\nCalendario\nClientes\nUsuarios\nEquipos\nTickets de Soporte\nAuditoría\nConfiguración\n🇪🇸\n12\nTestador Prestadora Dois\nInicio\n/\nClientes\n\nRELACIÓN CON CLIENTES\n\nCentral de clientes\n\nAcompañe identidad, vínculo, operación local y acceso al Portal como estados independientes.\n\n＋\nNuevo cliente\n3\nVínculos activos\n2\nPortal activo\n0\nInvitaciones pendientes\n0\nVínculos en espera\n0\nInactivos en operación\n0\nConflictos\nTodos\nSolicitudes\nPortal activo\nInvitación pendiente\nRegistro interno\nInactivos\nConflictos\nFiltros\n⌄\n3 clientes encontrados\nClientes vinculados a la prestadora\nEMPRESA E IDENTIDAD\tRELACIÓN Y CONTRATO\tPORTAL\tPRÓXIMA ACCIÓN\t\nACCIONES\n\n\nQR\nQA Runbox Cliente Avulso P2 Ltda\n69.120.443/0001-12\nRegistrado por la prestadora\t\nVínculo activo\n200\n\t\nNo habilitado\tActivar Portal\t\n•••\nAbrir acciones\n\n\nQR\nQA Runbox Cliente Dois Ltda\n57.390.222/0001-85\nAutorregistrado\t\nVínculo activo\nNo informado\n\t\nActivo\tSin acción pendiente\t\n•••\nAbrir acciones\n\n\nQR\nQA Runbox Cliente Um Ltda\n57.390.214/0001-39\nAutorregistrado\t\nVínculo activo\nNo informado\n\t\nActivo\tSin acción pendiente\t\n•••\nAbrir acciones",
+  "campos": [
+    {
+      "type": "search",
+      "label": "Buscar clientes",
+      "placeholder": "Nombre, CNPJ, contacto o contrato",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "Ordenar porNombreCNPJContratoEstado del PortalEstado del vínculoActualización",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "PortalTodosNo habilitadoInvitación pendienteActivoSuspendido",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "VínculoTodosSolicitud pendienteVínculo activoVínculo revocadoVínculo rechazado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "InvitaciónTodosEnviadoAceptadoExpiradoRevocado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OrigenTodosRegistrado por la prestadoraAutorregistradoInvitado por la plataformaImportadoOrigen desconocido",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OperaciónTodosActivo en la operaciónInactivo en la operación",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "UnidadesTodos Con unidades activas  Sin unidades activas ",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Elementos por página2050100",
+      "required": false
+    }
+  ],
+  "erros": []
+}

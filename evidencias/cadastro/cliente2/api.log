@@ -1,0 +1,1 @@
+POST 202 https://api-dev.inspemax.com/api/portal/onboarding/self-registration req={"customerName":"QA Runbox Cliente Dois Ltda","cnpj":"57390222000185","administratorName":"Testador Cliente Dois","administratorEmail":"marvmms+inspemax-c2@gmail.com","language":"pt-br"} res={"accepted":true,"messageKey":"portal.signup.received"}

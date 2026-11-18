@@ -1,0 +1,19 @@
+{
+  "url": "https://portal-dev.inspemax.com/empresa",
+  "texto": "Skip to content\nCUSTOMER PORTAL\n☰\nQR\nQA Runbox Cliente Um Ltda\nTO\nTestador Operator Cliente 1\nOperator\nMAIN\nDashboard\nRequest work order\n+\nMy requests\nMy work orders\n1\nNotifications\nADMINISTRATION\nMy company\nProviders\nDOCUMENTS\nReports & Daily reports\nSUPPORT\nChange password\nSupport tickets\nv0.0.287 · build 286\nMy company\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTO\nTestador Operator Cliente 1\nmarvmms+inspemax-c1op@gmail.com\nSign out\nNew work order\nMY COMPANY\nMy company\n\nCompany identity, portal access, provider links and users are independent dimensions.\n\n01\nCompany identity\nQR\nQA Runbox Cliente Um Ltda\nBRAZILIAN TAX ID (CNPJ)\n••.390.214/••••-39\nORIGIN\nSelf-registration\nORGANIZATION ACCESS\nActive\nLANGUAGE\nEnglish\nRECORD REVIEW\nPending confirmation\n02\nPortal access\nActive\nPRIMARY ADMINISTRATOR\nTestador Cliente Um · m***@gmail.com\n03\nProvider links\n1\n\nProvider links\n\n04\nCompany users\n2\n\nActive users\n\nProvider links\nQA Runbox Prestadora Um Ltda\nLink: Active · Operation: Active\nOperational\nCompany activations\n\nCompany activation invitations are different from invitations for new users.\n\nAdministrator: m***@gmail.com\nExpires at Nov 24, 2026, 11:07 AM\nAccepted",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "file",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

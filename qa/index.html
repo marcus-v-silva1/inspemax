@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Inspemax</title>
+<style>
+  :root { --bg:#f2f2f0; --card:#fff; --ink:#1f1f1d; --mut:#6b6b66; --line:#d9d9d4; --red:#e8321e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171716; --card:#22221f; --ink:#eeeeea; --mut:#9a9a94; --line:#3a3a36; } }
+  * { box-sizing:border-box } body { margin:0; font:14px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--ink) }
+  header { padding:20px 16px 0; max-width:1100px; margin:auto } h1 { margin:0 0 4px; font-size:22px }
+  nav { display:flex; gap:4px; margin-top:14px; border-bottom:2px solid var(--ink); flex-wrap:wrap }
+  nav button { border:0; background:none; padding:8px 12px; cursor:pointer; color:var(--mut); font-weight:600 }
+  nav button.on { background:var(--ink); color:var(--bg) }
+  main { max-width:1100px; margin:auto; padding:16px }
+  .stats { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px } .stat { background:var(--card); border:1px solid var(--line); padding:8px 12px }
+  .stat b { display:block; font-size:20px }
+  .filtros { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px } select, input, textarea { font:inherit; padding:6px; background:var(--card); color:var(--ink); border:1px solid var(--line) }
+  .card { background:var(--card); border:1px solid var(--line); margin-bottom:10px }
+  .card h3 { margin:0; padding:10px 12px; border-bottom:1px solid var(--line); font-size:15px; display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+  .tag { font-size:11px; letter-spacing:.08em; padding:2px 6px; border:1px solid var(--red); color:var(--red); font-weight:700 }
+  .sev-CRÍTICA { background:var(--red); color:#fff } .sev-ALTA { border-color:var(--red) } .sev-MÉDIA { border-color:var(--ink); color:var(--ink) } .sev-BAIXA { border-color:var(--line); color:var(--mut) }
+  dl { display:grid; grid-template-columns:140px 1fr; margin:0; padding:8px 12px; gap:4px 12px } dt { color:var(--mut); font-size:11px; letter-spacing:.08em; text-transform:uppercase; padding-top:2px } dd { margin:0 }
+  @media (max-width:600px) { dl { grid-template-columns:1fr } }
+  .ev { display:flex; gap:6px; flex-wrap:wrap } .ev img { width:150px; height:95px; object-fit:cover; object-position:top; border:1px solid var(--line) }
+  .del { margin-left:auto; border:1px solid var(--line); background:none; color:var(--mut); cursor:pointer; padding:3px 8px } .del:hover { color:var(--red); border-color:var(--red) }
+  table { width:100%; border-collapse:collapse; background:var(--card) } th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top }
+  th { background:var(--ink); color:var(--bg); font-size:11px; letter-spacing:.08em; text-transform:uppercase }
+  .scroll { overflow-x:auto } form.novo { background:var(--card); border:1px solid var(--line); padding:12px; display:grid; gap:8px; margin-bottom:16px }
+  form.novo .row { display:flex; gap:8px; flex-wrap:wrap } form.novo .row > * { flex:1; min-width:140px }
+  .btn { background:var(--ink); color:var(--bg); border:0; padding:8px 14px; cursor:pointer; font-weight:600 }
+  .vazio { color:var(--mut); padding:20px 0 }
+</style>
+</head>
+<body>
+<header>
+  <h1>QA Inspemax</h1>
+  <div style="color:var(--mut)">Teste exploratório e operacional · ambiente dev · dados locais (qa/data.json)</div>
+  <nav id="tabs"></nav>
+</header>
+<main id="main"></main>
+<script>
+const TABS = { achados: 'Achados', os: 'Matriz 15 OS', cenarios: 'Cenários', contas: 'Contas de teste' };
+let aba = 'achados', dados = {}, filtro = { tipo: '', sev: '', area: '', q: '' };
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const api = (col, opts) => fetch(`/api/${col}${opts?.id ? '/' + encodeURIComponent(opts.id) : ''}`, opts).then(r => r.json());
+
+async function carregar() { for (const c of Object.keys(TABS)) dados[c] = await api(c); render(); }
+async function apagar(col, id) {
+  if (!confirm(`Apagar ${id}? Isso não pode ser desfeito.`)) return;
+  await api(col, { method: 'DELETE', id }); dados[col] = await api(col); render();
+}
+const evid = arr => `<div class="ev">${(arr || []).map(p => /\.(png|jpg)$/i.test(p)
+  ? `<a href="/${esc(p)}" target="_blank"><img src="/${esc(p)}" loading="lazy" alt="${esc(p)}"></a>` : `<a href="/${esc(p)}" target="_blank">${esc(p.split('/').pop())}</a>`).join('')}</div>`;
+
+function achados() {
+  const l = dados.achados.filter(a => (!filtro.tipo || a.tipo === filtro.tipo) && (!filtro.sev || a.severidade === filtro.sev) && (!filtro.area || a.area === filtro.area)
+    && (!filtro.q || JSON.stringify(a).toLowerCase().includes(filtro.q.toLowerCase())));
+  const cont = k => dados.achados.reduce((m, a) => (m[a[k]] = (m[a[k]] || 0) + 1, m), {});
+  const opts = (k, atual) => `<option value="">${k === 'tipo' ? 'Todos os tipos' : k === 'severidade' ? 'Todas as severidades' : 'Todas as áreas'}</option>` +
+    Object.keys(cont(k)).filter(v => v && v !== 'undefined').sort().map(v => `<option ${v === atual ? 'selected' : ''}>${esc(v)}</option>`).join('');
+  return `<div class="stats"><div class="stat"><b>${dados.achados.length}</b>achados</div>${Object.entries(cont('tipo')).map(([k, v]) => `<div class="stat"><b>${v}</b>${esc(k)}</div>`).join('')}
+    ${Object.entries(cont('severidade')).filter(([k]) => k !== 'undefined').map(([k, v]) => `<div class="stat"><b>${v}</b>${esc(k)}</div>`).join('')}</div>
+  <details><summary style="cursor:pointer;margin-bottom:8px">+ Novo achado</summary>
+  <form class="novo" onsubmit="novo(event)">
+    <div class="row"><select name="tipo"><option>Bug</option><option>Tradução</option><option>Digitação</option><option>Inconsistência</option><option>Melhoria</option></select>
+    <select name="severidade"><option>BAIXA</option><option>MÉDIA</option><option>ALTA</option><option>CRÍTICA</option></select>
+    <input name="area" placeholder="Área"><input name="perfil" placeholder="Perfil"><input name="os" placeholder="OS"></div>
+    <input name="titulo" placeholder="Título" required>
+    <textarea name="passos" rows="3" placeholder="Passos (um por linha)"></textarea>
+    <div class="row"><input name="esperado" placeholder="Esperado"><input name="obtido" placeholder="Obtido"></div>
+    <input name="evidencias" placeholder="Evidências (caminhos separados por vírgula)">
+    <button class="btn">Salvar</button></form></details>
+  <div class="filtros"><select onchange="filtro.tipo=this.value;render()">${opts('tipo', filtro.tipo)}</select>
+    <select onchange="filtro.sev=this.value;render()">${opts('severidade', filtro.sev)}</select>
+    <select onchange="filtro.area=this.value;render()">${opts('area', filtro.area)}</select>
+    <input placeholder="Buscar" value="${esc(filtro.q)}" oninput="filtro.q=this.value;clearTimeout(window.t);window.t=setTimeout(render,300)"></div>
+  ${l.length ? l.map(a => `<div class="card"><h3><span class="tag">${esc(a.id)}</span>${a.severidade ? `<span class="tag sev-${esc(a.severidade)}">${esc(a.severidade)}</span>` : ''}
+    <span>${esc(a.titulo)}</span><button class="del" onclick="apagar('achados','${esc(a.id)}')">Apagar</button></h3><dl>
+    ${[['Tipo', a.tipo], ['Área', a.area], ['Perfil', a.perfil], ['OS', a.os], ['Ambiente', a.ambiente]].filter(x => x[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}
+    ${a.passos?.length ? `<dt>Passos</dt><dd><ol style="margin:0;padding-left:18px">${a.passos.map(p => `<li>${esc(p)}</li>`).join('')}</ol></dd>` : ''}
+    ${[['Esperado', a.esperado], ['Obtido', a.obtido], ['Hoje', a.hoje], ['Sugestão', a.sugestao], ['Ganho', a.ganho], ['Frequência', a.frequencia], ['Prioridade sugerida', a.prioridade]].filter(x => x[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}
+    ${a.evidencias?.length ? `<dt>Evidência</dt><dd>${evid(a.evidencias)}</dd>` : ''}</dl></div>`).join('') : '<div class="vazio">Nenhum achado.</div>'}`;
+}
+async function novo(e) {
+  e.preventDefault(); const f = Object.fromEntries(new FormData(e.target));
+  const pref = { Bug: 'BUG', Tradução: 'TRA', Digitação: 'DIG', Inconsistência: 'INC', Melhoria: 'MEL' }[f.tipo];
+  const n = Math.max(0, ...dados.achados.filter(a => a.id.startsWith(pref)).map(a => +a.id.split('-')[1])) + 1;
+  await api('achados', { method: 'POST', body: JSON.stringify({ ...f, id: `${pref}-${String(n).padStart(2, '0')}`, passos: f.passos.split('\n').filter(Boolean),
+    evidencias: f.evidencias.split(',').map(s => s.trim()).filter(Boolean), ambiente: 'Dev · ' + new Date().toLocaleDateString('pt-BR') }) });
+  dados.achados = await api('achados'); render();
+}
+function tabela(col, cols) {
+  const l = dados[col];
+  return l.length ? `<div class="scroll"><table><tr>${cols.map(c => `<th>${c[1]}</th>`).join('')}<th></th></tr>${l.map(r => `<tr>${cols.map(([k]) =>
+    `<td>${k === 'evidencias' ? evid(r[k]) : Array.isArray(r[k]) ? r[k].map(esc).join('<br>') : esc(r[k])}</td>`).join('')}
+    <td><button class="del" onclick="apagar('${col}','${esc(r.id)}')">Apagar</button></td></tr>`).join('')}</table></div>` : '<div class="vazio">Vazio.</div>';
+}
+function render() {
+  document.getElementById('tabs').innerHTML = Object.entries(TABS).map(([k, v]) => `<button class="${k === aba ? 'on' : ''}" onclick="aba='${k}';render()">${v} (${dados[k]?.length ?? 0})</button>`).join('');
+  document.getElementById('main').innerHTML =
+    aba === 'achados' ? achados() :
+    aba === 'os' ? tabela('os', [['id', 'OS'], ['origem', 'Origem → destino'], ['metodo', 'Método'], ['status', 'Status'], ['etapas', 'Etapas'], ['impedimento', 'Impedimento'], ['evidencias', 'Evidências']]) :
+    aba === 'cenarios' ? tabela('cenarios', [['id', 'ID'], ['area', 'Área'], ['titulo', 'Cenário'], ['perfil', 'Perfil'], ['resultado', 'Resultado'], ['achados', 'Achados'], ['evidencias', 'Evidências']]) :
+    tabela('contas', [['id', 'Papel'], ['sistema', 'Sistema'], ['empresa', 'Empresa'], ['email', 'E-mail'], ['status', 'Status'], ['obs', 'Obs']]);
+}
+carregar();
+</script>
+</body>
+</html>

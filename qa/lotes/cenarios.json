@@ -1,0 +1,141 @@
+[
+ {
+  "id": "CT-01",
+  "area": "Conta e acesso",
+  "titulo": "Cadastro de prestadora com dados válidos",
+  "perfil": "Prestadora",
+  "resultado": "OK (202 UNDER_REVIEW)",
+  "achados": [
+   "MEL-02"
+  ],
+  "evidencias": [
+   "evidencias/cadastro/prestadora2/05-resultado.png"
+  ]
+ },
+ {
+  "id": "CT-02",
+  "area": "Conta e acesso",
+  "titulo": "Cadastro de prestadora: vazio, e-mail/CNPJ inválidos, texto longo",
+  "perfil": "Prestadora",
+  "resultado": "Falhou",
+  "achados": [
+   "BUG-02",
+   "BUG-03",
+   "INC-03"
+  ],
+  "evidencias": [
+   "evidencias/cadastro/prestadora1/03-invalidos.png"
+  ]
+ },
+ {
+  "id": "CT-03",
+  "area": "Conta e acesso",
+  "titulo": "Cadastro duplicado de prestadora",
+  "perfil": "Prestadora",
+  "resultado": "Falhou",
+  "achados": [
+   "BUG-05"
+  ],
+  "evidencias": [
+   "evidencias/cadastro/prestadora1/05-resultado.png"
+  ]
+ },
+ {
+  "id": "CT-04",
+  "area": "Conta e acesso",
+  "titulo": "Cadastro de cliente com dados válidos",
+  "perfil": "Cliente",
+  "resultado": "OK (202)",
+  "achados": [],
+  "evidencias": [
+   "evidencias/cadastro/cliente1/05-resultado.png"
+  ]
+ },
+ {
+  "id": "CT-05",
+  "area": "Conta e acesso",
+  "titulo": "Cadastro de cliente: vazio e inválidos",
+  "perfil": "Cliente",
+  "resultado": "Falhou",
+  "achados": [
+   "BUG-04",
+   "BUG-02",
+   "BUG-03"
+  ],
+  "evidencias": [
+   "evidencias/cadastro/cliente1/03-invalidos.png"
+  ]
+ },
+ {
+  "id": "CT-06",
+  "area": "Navegação geral",
+  "titulo": "Tradução das telas públicas EN/ES/PT do app",
+  "perfil": "Prestadora",
+  "resultado": "Falhou",
+  "achados": [
+   "TRA-01",
+   "TRA-02",
+   "TRA-03",
+   "TRA-04",
+   "DIG-01",
+   "BUG-01"
+  ],
+  "evidencias": [
+   "evidencias/mapeamento/app-idiomas/02-criar-conta-es.png"
+  ]
+ },
+ {
+  "id": "CT-07",
+  "area": "Conta e acesso",
+  "titulo": "Login / recuperação de senha nos 3 sistemas",
+  "perfil": "Todos",
+  "resultado": "Pendente (sem contas)",
+  "achados": [],
+  "evidencias": []
+ },
+ {
+  "id": "CT-08",
+  "area": "Perfis e permissões",
+  "titulo": "Cliente 1 não vê dados do Cliente 2 (URL direta e API)",
+  "perfil": "Cliente",
+  "resultado": "Pendente",
+  "achados": [],
+  "evidencias": []
+ },
+ {
+  "id": "CT-09",
+  "area": "Perfis e permissões",
+  "titulo": "Prestadora 1 não vê OS da Prestadora 2",
+  "perfil": "Prestadora",
+  "resultado": "Pendente",
+  "achados": [],
+  "evidencias": []
+ },
+ {
+  "id": "CT-10",
+  "area": "App de campo",
+  "titulo": "Relatório sem sinal e reconexão (sem perda/duplicação)",
+  "perfil": "Técnico",
+  "resultado": "Pendente",
+  "achados": [],
+  "evidencias": []
+ },
+ {
+  "id": "CT-11",
+  "area": "Solicitações e OS",
+  "titulo": "Ação repetida / clique duplo em Salvar / edição após encerramento",
+  "perfil": "Todos",
+  "resultado": "Pendente",
+  "achados": [],
+  "evidencias": []
+ },
+ {
+  "id": "CT-12",
+  "area": "Relatórios",
+  "titulo": "Período sem dados e data final < inicial",
+  "perfil": "Todos",
+  "resultado": "Pendente",
+  "achados": [],
+  "evidencias": []
+ }
+]

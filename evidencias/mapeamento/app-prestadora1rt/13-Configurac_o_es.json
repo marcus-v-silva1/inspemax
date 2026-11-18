@@ -1,0 +1,229 @@
+{
+  "url": "https://app-dev.inspemax.com/settings",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipe\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\nTestador RT Prestadora 1\nVisão consolidada\nGeral\n\nConsulte as configurações vigentes da sua Prestadora.\n\nEstas configurações são administradas pela equipe Inspemax no Backoffice.\nPerfis\n\nSomente leitura\n\nAdministrador da Prestadora\n1 usuário(s) ativo(s)\nAtivo\nInspetor\n0 usuário(s) ativo(s)\nAtivo\nAuditor\n0 usuário(s) ativo(s)\nAtivo\nGerente\n0 usuário(s) ativo(s)\nAtivo\nResponsável Técnico\n1 usuário(s) ativo(s)\nAtivo\nAssistente Operacional\n0 usuário(s) ativo(s)\nAtivo\nPlano\n\nSomente leitura\n\nPLANO CONTRATADO\nPlano Gratuito\nSITUAÇÃO\nAtivo\nLIMITE DE USUÁRIOS\n1\nCONTRATO\n3\nTécnicas ativas\n\nSomente leitura\n\nMT\nPartículas magnéticas\nPT\nLíquido penetrante\nUT\nUltrassom\nIdiomas e sistemas de unidades\n\nSomente leitura\n\nIDIOMA DA PRESTADORA\nPortuguês (Brasil)\nIDIOMAS DE RELATÓRIO\nPortuguês (Brasil), Inglês, Espanhol\nIDIOMA PADRÃO\nPortuguês (Brasil)\nSISTEMAS DE UNIDADES\nSistema métrico\nSISTEMA PADRÃO\nSistema métrico\nApp de Campo\n\nSomente leitura\n\nSITUAÇÃO\nAtivo\nSINCRONIZAÇÃO\nHabilitado\nACESSO OFFLINE\n7 dia(s)\nSESSÃO LOCAL\nSessão persistente\nGEOLOCALIZAÇÃO\nDesabilitado\nTimes\n\nSomente leitura\n\nMÓDULO\nHabilitado\nLIDERANÇA\nHabilitado\nPERFIS ELEGÍVEIS\nAdministrador da Prestadora, Inspetor, Gerente, Responsável Técnico\n0\nTimes ativos\n0\nMembros\n0\nLíderes\n0\nSem líder\nGeral\nProcedimentos\nInstruções de Trabalho\nMeu Perfil\nEmpresa",
+  "campos": [
+    {
+      "type": "date",
+      "label": "Data inicial",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "Data final",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "ClienteTodosQA Runbox Cliente Avulso P1 LtdaQA Runbox Cliente Dois LtdaQA Runbox Cliente Um Ltda",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "UnidadeTodosPlanta Avulso P1Planta QA Cliente 1Planta QA Cliente 2",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "EquipeTodos",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "ResponsávelTodosTestador Prestadora UmTestador RT Prestadora 1",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "TécnicaTodosPartículas magnéticasUltrassomRadiografiaLíquido penetrante",
+      "required": false
+    },
+    {
+      "type": "search",
+      "name": "requestSearch",
+      "label": null,
+      "placeholder": "Buscar protocolo, cliente, projeto ou tag",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "requestStatus",
+      "label": "Filtrar por estado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "name": "requestCustomer",
+      "label": "Filtrar por cliente",
+      "required": false
+    },
+    {
+      "type": "date",
+      "name": "submittedFrom",
+      "label": "Enviada desde",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "submittedTo",
+      "label": "Enviada até",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "search",
+      "name": "ion-searchbar-0",
+      "label": "search text",
+      "placeholder": "Pesquisar tarefas...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-2",
+      "label": null,
+      "placeholder": "Pesquisar...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "search",
+      "label": "Buscar clientes",
+      "placeholder": "Nome, CNPJ, contato ou contrato",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "Ordenar porNomeCNPJContratoStatus do PortalStatus do vínculoAtualização",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "PortalTodosNão habilitadoConvite pendenteAtivoSuspenso",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "VínculoTodosSolicitação pendenteVínculo ativoVínculo revogadoVínculo rejeitado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "ConviteTodosEnviadoAceitoExpiradoRevogado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OrigemTodosCadastrado pela prestadoraAutocadastradoConvidado pela plataformaImportadoOrigem não informada",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OperaçãoTodosAtivo na operaçãoInativo na operação",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "UnidadesTodos Com unidades ativas  Sem unidades ativas ",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Itens por página2050100",
+      "required": false
+    },
+    {
+      "type": "text",
+      "name": "ion-input-3",
+      "label": null,
+      "placeholder": "Buscar usuário por nome ou e-mail",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-4",
+      "label": null,
+      "placeholder": "Pesquisar...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-5",
+      "label": null,
+      "placeholder": "Pesquisar...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "StatusTodos Aberto  Em atendimento  Aguardando solicitante  Resolvido  Fechado  Cancelado ",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "CategoriaTodos Problema técnico  Dúvida  Acesso  Financeiro  Sugestão  Outro ",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "PrioridadeTodos Baixa  Normal  Alta  Urgente ",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "LeituraTodosNão lidosLidos",
+      "required": false
+    },
+    {
+      "type": "search",
+      "name": "ion-searchbar-1",
+      "label": "search text",
+      "placeholder": "Pesquisar ação...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "ion-input-6",
+      "label": null,
+      "placeholder": "Data inicial",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "ion-input-7",
+      "label": null,
+      "placeholder": "Data final",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-8",
+      "label": null,
+      "placeholder": "Pesquisar...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-9",
+      "label": null,
+      "placeholder": "Pesquisar...",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

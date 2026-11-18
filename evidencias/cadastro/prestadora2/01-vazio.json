@@ -1,0 +1,63 @@
+{
+  "url": "https://app-dev.inspemax.com/register-company",
+  "texto": "Ir para o conteúdo principal\nCADASTRO DE PRESTADORA\nCriar conta da prestadora\n\nInforme os dados da empresa e do administrador para análise do Backoffice.\n\nAnálise e segurança\n\nOs dados serão revisados pelo Backoffice. Nenhuma senha é solicitada nesta etapa.\n\nCampos com * são obrigatórios.\n\nDados da empresa\nRazão social *\nDocumento empresarial *\nNome fantasia\nE-mail institucional\nTelefone com código do país\nAdministrador da conta\nNome completo do administrador *\nE-mail pessoal do administrador *\nEnviar para análise\nVoltar ao login",
+  "campos": [
+    {
+      "type": "text",
+      "name": "companyName",
+      "label": "Razão social *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": 200
+    },
+    {
+      "type": "text",
+      "name": "document",
+      "label": "Documento empresarial *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": 50
+    },
+    {
+      "type": "text",
+      "name": "tradeName",
+      "label": "Nome fantasia",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 200
+    },
+    {
+      "type": "email",
+      "name": "companyEmail",
+      "label": "E-mail institucional",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 255
+    },
+    {
+      "type": "tel",
+      "name": "phone",
+      "label": "Telefone com código do país",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 30
+    },
+    {
+      "type": "text",
+      "name": "adminName",
+      "label": "Nome completo do administrador *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": 100
+    },
+    {
+      "type": "email",
+      "name": "adminEmail",
+      "label": "E-mail pessoal do administrador *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": 255
+    }
+  ],
+  "erros": []
+}

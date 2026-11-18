@@ -1,0 +1,57 @@
+{
+ "pt": {
+  "Dashboard": [],
+  "Solicitar_OS": [],
+  "Minhas_solicita_es": [],
+  "Minhas_OS": [],
+  "Notifica_es": [],
+  "Minha_empresa": [],
+  "Usu_rios": [],
+  "Auditoria": [],
+  "Unidades": [],
+  "Prestadoras": [],
+  "Relat_rios": [],
+  "Alterar_senha": [],
+  "Contato": []
+ },
+ "en": {
+  "Dashboard": [],
+  "Solicitar_OS": [],
+  "Minhas_solicita_es": [],
+  "Minhas_OS": [],
+  "Notifica_es": [
+   "Solicitação rejeitada",
+   "Ordem de serviço criada",
+   "Solicitação aceita",
+   "Informações adicionais solicitadas"
+  ],
+  "Minha_empresa": [],
+  "Usu_rios": [],
+  "Auditoria": [],
+  "Unidades": [],
+  "Prestadoras": [],
+  "Relat_rios": [],
+  "Alterar_senha": [],
+  "Contato": []
+ },
+ "es": {
+  "Dashboard": [],
+  "Solicitar_OS": [],
+  "Minhas_solicita_es": [],
+  "Minhas_OS": [],
+  "Notifica_es": [
+   "Solicitação rejeitada",
+   "Ordem de serviço criada",
+   "Solicitação aceita",
+   "Informações adicionais solicitadas"
+  ],
+  "Minha_empresa": [],
+  "Usu_rios": [],
+  "Auditoria": [],
+  "Unidades": [],
+  "Prestadoras": [],
+  "Relat_rios": [],
+  "Alterar_senha": [],
+  "Contato": []
+ }
+}

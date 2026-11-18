@@ -1,0 +1,71 @@
+{
+  "url": "https://app-dev.inspemax.com/register-company",
+  "texto": "Ir para o conteúdo principal\nREGISTRO DE PRESTADORA\nCrear cuenta del proveedor\n\nInforme los datos de la empresa y del administrador para revisión del Backoffice.\n\nRevisión y seguridad\n\nEl Backoffice revisará los datos. En esta etapa no se solicita ninguna contraseña.\n\nLos campos con * son obligatorios.\n\nDatos de la empresa\nRazón social *\nDocumento empresarial *\nTipo de documento empresarial *\nNombre comercial\nCorreo institucional\nTeléfono con código de país\nAdministrador de la cuenta\nNombre completo del administrador *\nCorreo personal del administrador *\nEnviar para revisión\nVolver al inicio de sesión",
+  "campos": [
+    {
+      "type": "text",
+      "name": "companyName",
+      "label": "Razón social *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": 200
+    },
+    {
+      "type": "text",
+      "name": "document",
+      "label": "Documento empresarial *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": 50
+    },
+    {
+      "type": "text",
+      "name": "documentType",
+      "label": "Tipo de documento empresarial *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": 60
+    },
+    {
+      "type": "text",
+      "name": "tradeName",
+      "label": "Nombre comercial",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 200
+    },
+    {
+      "type": "email",
+      "name": "companyEmail",
+      "label": "Correo institucional",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 255
+    },
+    {
+      "type": "tel",
+      "name": "phone",
+      "label": "Teléfono con código de país",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 30
+    },
+    {
+      "type": "text",
+      "name": "adminName",
+      "label": "Nombre completo del administrador *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": 100
+    },
+    {
+      "type": "email",
+      "name": "adminEmail",
+      "label": "Correo personal del administrador *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": 255
+    }
+  ],
+  "erros": []
+}

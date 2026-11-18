@@ -1,0 +1,38 @@
+E-mails de contato@inspemax.com recebidos em 17/11/2026 (Gmail, busca "from:contato@inspemax.com newer_than:1d").
+Somente mensagens da Inspemax; o restante da caixa de entrada não foi registrado.
+Links extraídos do HTML dos e-mails abertos (atributo href do botão).
+
+HORA   PARA (alias)                ASSUNTO                                   CONTEÚDO / LINK
+11:05  +inspemax-p1                Seu cadastro no Inspemax está sob análise  texto puro, sem link
+11:06  +inspemax-p2                Seu cadastro no Inspemax está sob análise  texto puro, sem link
+11:07  +inspemax-c1                Ative sua empresa no Inspemax              https://portal-dev.inspemax.com/ativar-empresa#token=***
+11:07  +inspemax-c2                Ative sua empresa no Inspemax              https://portal-dev.inspemax.com/ativar-empresa#token=***
+11:35  +inspemax-p2                Seu acesso ao Inspemax está liberado       https://app-dev.inspemax.com/provider-invitation/***
+11:37  +inspemax-p1                Seu acesso ao Inspemax está liberado       https://app-dev.inspemax.com/provider-invitation/***
+11:37  +inspemax-c1 / +c2          Inspemax - código de verificação (PT)      código de 6 dígitos
+11:40  +inspemax-c1                Inspemax - verification code (EN)          código de 6 dígitos
+11:44  +inspemax-c1                Inspemax - verification code (EN)          código de 6 dígitos
+11:59  +inspemax-c2                Inspemax - código de verificação (PT)      código de 6 dígitos
+12:04  +inspemax-c2                Inspemax - código de verificação (PT)      código de 6 dígitos
+12:05  +inspemax-c2                Inspemax - código de verificação (PT)      código de 6 dígitos
+12:29  +inspemax-p1                Nova OS atribuída  OS-2026-0001            https://app.inspemax.com/   <- PRODUÇÃO
+12:30  +inspemax-p1                Nova OS atribuída  OS-2026-0002            https://app.inspemax.com/   <- PRODUÇÃO
+12:30  +inspemax-p1                Nova OS atribuída  OS-2026-0003            https://app.inspemax.com/   <- PRODUÇÃO
+12:30  +inspemax-p2                Nova OS atribuída  OS-2026-0001            https://app.inspemax.com/   <- PRODUÇÃO
+12:31  +inspemax-p2                Nova OS atribuída  OS-2026-0002            https://app.inspemax.com/   <- PRODUÇÃO
+12:31  +inspemax-p2                Nova OS atribuída  OS-2026-0003            https://app.inspemax.com/   <- PRODUÇÃO
+12:31  +inspemax-p2                Nova OS atribuída  OS-2026-0004            https://app.inspemax.com/   <- PRODUÇÃO
+12:35  +inspemax-p1                Nova OS atribuída  OS-2026-0004            https://app.inspemax.com/   <- PRODUÇÃO
+13:52  +inspemax-p1                Nova OS atribuída  OS-2026-0005            https://app.inspemax.com/   <- PRODUÇÃO
+13:53  +inspemax-p2                Nova OS atribuída  OS-2026-0005            https://app.inspemax.com/   <- PRODUÇÃO
+13:55  +inspemax-p1                Nova inspeção atribuída INS-2026-0005-1    https://app.inspemax.com/   <- PRODUÇÃO
+13:56  +inspemax-p2                Nova inspeção atribuída INS-2026-0005-1    https://app.inspemax.com/   <- PRODUÇÃO
+14:22  +inspemax-p1rt              Seu acesso ao Inspemax está liberado       https://app-dev.inspemax.com/provider-invitation/***
+14:26  +inspemax-c1op              Invitation to the Inspemax Portal (EN)     https://portal-dev.inspemax.com/accept-invite?token=*** (invalidado pelo reenvio)
+14:27  +inspemax-c1op              Invitation to the Inspemax Portal (EN)     https://portal-dev.inspemax.com/accept-invite?token=***
+
+Não recebidos (nenhum e-mail com esses eventos):
+- prestadora: "nova solicitação recebida" (8 solicitações enviadas pelos clientes);
+- prestadora: "nova inspeção atribuída" para as 8 inspeções criadas no aceite;
+- cliente: aceite da solicitação, "informação solicitada" (SOL-2026-0004 / OS-09), início da OS, relatório de campo sincronizado.
+Tokens e códigos omitidos (***).

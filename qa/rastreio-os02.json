@@ -1,0 +1,144 @@
+{
+ "etapas": [
+  "Portal · revisão (cliente)",
+  "API · payload do rascunho",
+  "App · Fila de OS (prestadora)",
+  "App · OS-2026-0001",
+  "Campo · inspeção etapa 1",
+  "Portal · detalhe da OS (cliente)"
+ ],
+ "linhas": [
+  {
+   "campo": "Asset tag / TAG",
+   "quem": "Cliente",
+   "valor": "TAG-OS-02",
+   "Portal · revisão (cliente)": "✓ · rótulo: \"ASSET\"",
+   "API · payload do rascunho": "✓ · rótulo: \"a de testes QA\",\"tagId\"",
+   "App · Fila de OS (prestadora)": "✓ · rótulo: \"mponente Área de testes QA Tag\"",
+   "App · OS-2026-0001": "✓ · rótulo: \"TAG\"",
+   "Campo · inspeção etapa 1": "✓ · rótulo: \"mponente Área de testes QA TAG\"",
+   "Portal · detalhe da OS (cliente)": "✓ · rótulo: \"In progress\""
+  },
+  {
+   "campo": "Asset / Component (ativo)",
+   "quem": "Cliente",
+   "valor": "Vaso de pressão OS-02",
+   "Portal · revisão (cliente)": "✓ · rótulo: \"ready! ASSET TAG-OS-02 —\"",
+   "API · payload do rascunho": "✓ · rótulo: \"96fa1f562369\",\"project\"",
+   "App · Fila de OS (prestadora)": "✓ · rótulo: \"ão: decidir SOL-2026-0001\"",
+   "App · OS-2026-0001": "✓ · rótulo: \"ções QA Runbox Cliente Um Ltda\"",
+   "Campo · inspeção etapa 1": "✓ · rótulo: \"Obra / Projeto\"",
+   "Portal · detalhe da OS (cliente)": "✓ · rótulo: \"001 In progress TAG-OS-02\""
+  },
+  {
+   "campo": "Area / Sector (área)",
+   "quem": "Cliente",
+   "valor": "Área de testes QA",
+   "Portal · revisão (cliente)": "— (não aparece)",
+   "API · payload do rascunho": "✓ · rótulo: \"ssão OS-02\",\"component\"",
+   "App · Fila de OS (prestadora)": "✓ · rótulo: \"Componente\"",
+   "App · OS-2026-0001": "✓ · rótulo: \"Componente\"",
+   "Campo · inspeção etapa 1": "✓ · rótulo: \"Resumo Salvo neste aparelho UT\"",
+   "Portal · detalhe da OS (cliente)": "✓ · rótulo: \"Techniques\""
+  },
+  {
+   "campo": "Descrição / motivo",
+   "quem": "Cliente",
+   "valor": "[QA Runbox] OS-02 · UT · Cliente 1 → Prestadora 1. Inspeção de solda circunferencial.",
+   "Portal · revisão (cliente)": "— (não aparece)",
+   "API · payload do rascunho": "— (não aparece)",
+   "App · Fila de OS (prestadora)": "✓ · rótulo: \"das soldas Motivo\"",
+   "App · OS-2026-0001": "✓ · rótulo: \"Técnicas END UT Observações\"",
+   "Campo · inspeção etapa 1": "— (não aparece)",
+   "Portal · detalhe da OS (cliente)": "— (não aparece)"
+  },
+  {
+   "campo": "Técnica",
+   "quem": "Cliente",
+   "valor": "UT",
+   "Portal · revisão (cliente)": "✓ · rótulo: \"/ verification NDT TECHNIQUES\"",
+   "API · payload do rascunho": "— (não aparece)",
+   "App · Fila de OS (prestadora)": "✓ · rótulo: \"Ltda Planta QA Cliente 2\"",
+   "App · OS-2026-0001": "✓ · rótulo: \"Técnicas END\"",
+   "Campo · inspeção etapa 1": "✓ · rótulo: \"QA Runbox Prestadora Um Ltda\"",
+   "Portal · detalhe da OS (cliente)": "≈ Ultrasound · rótulo: \"TIONS Área de testes QA (\""
+  },
+  {
+   "campo": "Norma / código",
+   "quem": "Cliente",
+   "valor": "ASME V Art. 4",
+   "Portal · revisão (cliente)": "✓ · rótulo: \"S UT STANDARD / REFERENCE CODE\"",
+   "API · payload do rascunho": "✓ · rótulo: \"00:00.000Z\",\"standard\"",
+   "App · Fila de OS (prestadora)": "✓ · rótulo: \"Norma\"",
+   "App · OS-2026-0001": "— (não aparece)",
+   "Campo · inspeção etapa 1": "✓ · rótulo: \"Normas\"",
+   "Portal · detalhe da OS (cliente)": "— (não aparece)"
+  },
+  {
+   "campo": "Extensão da inspeção",
+   "quem": "Cliente",
+   "valor": "100% das soldas",
+   "Portal · revisão (cliente)": "— (não aparece)",
+   "API · payload do rascunho": "✓ · rótulo: \". 4\",\"inspectionExtent\"",
+   "App · Fila de OS (prestadora)": "✓ · rótulo: \"Extensão da inspeção\"",
+   "App · OS-2026-0001": "— (não aparece)",
+   "Campo · inspeção etapa 1": "— (não aparece)",
+   "Portal · detalhe da OS (cliente)": "— (não aparece)"
+  },
+  {
+   "campo": "Data desejada",
+   "quem": "Cliente",
+   "valor": "2026-12-15",
+   "Portal · revisão (cliente)": "✓ · rótulo: \"PRIORITY Normal DESIRED DATE\"",
+   "API · payload do rascunho": "✓ · rótulo: \"METRIC\",\"desiredDate\"",
+   "App · Fila de OS (prestadora)": "≈ 15/12/2026 · rótulo: \"Sistema métrico Data desejada\"",
+   "App · OS-2026-0001": "— (não aparece)",
+   "Campo · inspeção etapa 1": "— (não aparece)",
+   "Portal · detalhe da OS (cliente)": "✓ · rótulo: \"estador Prestadora Um DUE DATE\""
+  },
+  {
+   "campo": "Unidade / planta",
+   "quem": "Cliente",
+   "valor": "Planta QA Cliente 1",
+   "Portal · revisão (cliente)": "✓ · rótulo: \"UNIT / PLANT\"",
+   "API · payload do rascunho": "— (não aparece)",
+   "App · Fila de OS (prestadora)": "✓ · rótulo: \"QA Runbox Cliente Um Ltda\"",
+   "App · OS-2026-0001": "✓ · rótulo: \"12:10 Unidade QA-C1-U1 ·\"",
+   "Campo · inspeção etapa 1": "✓ · rótulo: \"Local / Endereço\"",
+   "Portal · detalhe da OS (cliente)": "✓ · rótulo: \"Unit\""
+  },
+  {
+   "campo": "Desenho isométrico",
+   "quem": "Prestadora",
+   "valor": "ISO-OS-02",
+   "Portal · revisão (cliente)": "— (não aparece)",
+   "API · payload do rascunho": "— (não aparece)",
+   "App · Fila de OS (prestadora)": "— (não aparece)",
+   "App · OS-2026-0001": "✓ · rótulo: \"s Número do Desenho Isométrico\"",
+   "Campo · inspeção etapa 1": "✓ · rótulo: \"Desenho\"",
+   "Portal · detalhe da OS (cliente)": "— (não aparece)"
+  },
+  {
+   "campo": "WPS/EPS",
+   "quem": "Prestadora",
+   "valor": "WPS-QA-OS-02",
+   "Portal · revisão (cliente)": "— (não aparece)",
+   "API · payload do rascunho": "— (não aparece)",
+   "App · Fila de OS (prestadora)": "— (não aparece)",
+   "App · OS-2026-0001": "✓ · rótulo: \"Número WPS/EPS\"",
+   "Campo · inspeção etapa 1": "— (não aparece)",
+   "Portal · detalhe da OS (cliente)": "— (não aparece)"
+  },
+  {
+   "campo": "Prazo (aceite: 15/12 17:00)",
+   "quem": "Prestadora",
+   "valor": "15/12/2026",
+   "Portal · revisão (cliente)": "— (não aparece)",
+   "API · payload do rascunho": "≈ 2026-12-15T · rótulo: \"METRIC\",\"desiredDate\"",
+   "App · Fila de OS (prestadora)": "✓ · rótulo: \"Sistema métrico Data desejada\"",
+   "App · OS-2026-0001": "≈ 14/12/2026 · rótulo: \"ressão OS-09 OS-2026-0004\"",
+   "Campo · inspeção etapa 1": "— (não aparece)",
+   "Portal · detalhe da OS (cliente)": "≈ 2026-12-15T · rótulo: \"estador Prestadora Um DUE DATE\""
+  }
+ ]
+}

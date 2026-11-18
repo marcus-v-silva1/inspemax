@@ -1,0 +1,23 @@
+[
+  { "n": 1, "evento": "Prestadora se cadastra", "para": "Admin da prestadora", "app": "—", "email": "Sim", "obs": "'Sob análise' em texto puro (INC-04)", "ev": "evidencias/onboarding-email/01-prestadoras-sob-analise-p1-p2.jpg" },
+  { "n": 2, "evento": "Backoffice libera a prestadora", "para": "Admin da prestadora", "app": "—", "email": "Sim", "obs": "Texto puro, com convite (INC-08)", "ev": "evidencias/onboarding-email/05-prestadoras-acesso-liberado.jpg" },
+  { "n": 3, "evento": "Cliente se cadastra", "para": "Admin do cliente", "app": "—", "email": "Sim", "obs": "Convite 'Ative sua empresa' em ~1 min, sem análise (INC-05)", "ev": "evidencias/onboarding-email/02-cliente1-ative-sua-empresa.jpg" },
+  { "n": 4, "evento": "Login do cliente com MFA", "para": "Usuário do cliente", "app": "—", "email": "Sim", "obs": "Idioma alterna PT/EN (TRA-06)", "ev": "evidencias/onboarding-email/04-codigo-mfa-em-ingles-c1.jpg" },
+  { "n": 5, "evento": "Admin da prestadora convida usuário", "para": "Novo usuário", "app": "—", "email": "Sim", "obs": "Reaproveita o texto 'acesso liberado' (INC-27)", "ev": "evidencias/onboarding-email/08-convite-usuario-rt.jpg" },
+  { "n": 6, "evento": "Admin do cliente convida usuário", "para": "Novo usuário", "app": "—", "email": "Sim", "obs": "Em inglês; envio lento gera 2 e-mails (BUG-22, TRA-14)", "ev": "evidencias/onboarding-email/09-convite-operator-cliente1.jpg" },
+  { "n": 7, "evento": "Cliente envia solicitação", "para": "Prestadora", "app": "Sim", "email": "Não", "obs": "'Nova solicitação de OS'", "ev": "evidencias/notificacoes/app-p1/02-lista-1.png" },
+  { "n": 8, "evento": "Prestadora pede informações", "para": "Cliente", "app": "Sim", "email": "Não", "obs": "Só o admin do cliente vê; Operator não", "ev": "evidencias/notificacoes/portal-c2/03-prestadora1-notificacoes.png" },
+  { "n": 9, "evento": "Cliente responde e reenvia", "para": "Prestadora", "app": "Sim", "email": "Não", "obs": "Chega como outra 'Nova solicitação', não como resposta", "ev": "evidencias/notificacoes/app-p1/notificacoes.txt" },
+  { "n": 10, "evento": "Prestadora aceita", "para": "Cliente", "app": "Sim", "email": "Não", "obs": "'Solicitação aceita' + 'Ordem de serviço criada'", "ev": "evidencias/notificacoes/portal-c1/03-prestadora1-notificacoes.png" },
+  { "n": 11, "evento": "OS criada / atribuída", "para": "Responsável na prestadora", "app": "Sim", "email": "Sim", "obs": "Link do e-mail vai para produção (BUG-19)", "ev": "evidencias/onboarding-email/06-nova-os-atribuida.jpg" },
+  { "n": 12, "evento": "Inspeção criada no aceite (8 inspeções)", "para": "Inspetor", "app": "Não", "email": "Não", "obs": "Só as 2 criadas à mão ('Nova Inspeção') avisam (INC-24)", "ev": "evidencias/notificacoes/app-p1/notificacoes.txt" },
+  { "n": 13, "evento": "Prestadora rejeita", "para": "Cliente", "app": "Sim", "email": "Não", "obs": "Marcada como crítica no portal", "ev": "evidencias/notificacoes/portal-c1/03-prestadora1-notificacoes.png" },
+  { "n": 14, "evento": "Cliente reabre", "para": "Prestadora", "app": "Sim", "email": "Não", "obs": "'Solicitação de OS reaberta'", "ev": "evidencias/notificacoes/app-p1/02-lista-1.png" },
+  { "n": 15, "evento": "Cliente cancela", "para": "Prestadora", "app": "Não", "email": "Não", "obs": "Some da fila sem aviso (INC-34)", "ev": "evidencias/notificacoes/app-p1/02-lista-1.png" },
+  { "n": 16, "evento": "OS iniciada no campo", "para": "Cliente", "app": "Não", "email": "Não", "obs": "Cliente só vê o status mudar (MEL-07)", "ev": "evidencias/notificacoes/portal-c1/03-prestadora1-notificacoes.png" },
+  { "n": 17, "evento": "Relatório de campo sincronizado", "para": "Prestadora / cliente", "app": "Não", "email": "Não", "obs": "Nenhum aviso de execução (MEL-07)", "ev": "evidencias/notificacoes/app-p2/02-lista-1.png" },
+  { "n": 18, "evento": "RDO criado e sincronizado", "para": "Prestadora / cliente", "app": "Não", "email": "Não", "obs": "", "ev": "evidencias/notificacoes/app-p2/02-lista-1.png" },
+  { "n": 19, "evento": "Recuperação de senha no app", "para": "Usuário", "app": "—", "email": "Sim", "obs": "Senha temporária em texto (BUG-24)", "ev": "evidencias/onboarding-email/10-recuperacao-app-senha-temporaria.jpg" },
+  { "n": 20, "evento": "Recuperação de senha no portal", "para": "Usuário", "app": "—", "email": "Sim", "obs": "Token de 64 caracteres, em inglês (INC-28)", "ev": "evidencias/onboarding-email/11-recuperacao-portal-token.jpg" },
+  { "n": 21, "evento": "Qualquer evento da empresa", "para": "Operator do cliente", "app": "Não", "email": "Não", "obs": "Central vazia (0) para o Operator (INC-34)", "ev": "evidencias/notificacoes/portal-c1op/03-prestadora1-notificacoes.png" }
+]

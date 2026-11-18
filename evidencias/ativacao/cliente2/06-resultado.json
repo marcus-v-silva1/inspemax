@@ -1,0 +1,12 @@
+{
+  "url": "https://portal-dev.inspemax.com/ativar-empresa",
+  "texto": "Pular para o conteúdo\nIdioma da interface\nPT-BR\nEN\nES\nATIVAÇÃO SEGURA\nAtive o acesso da sua empresa\n\nConfira os dados protegidos e conclua a ativação do Portal do Cliente.\n\n✓\nEmpresa ativada com sucesso\n\nAcesse o portal para concluir o primeiro login e escolher o contexto de trabalho.\n\nIr para o login\n← Voltar ao login",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "Idioma da interface\nPT-BR\nEN\nES",
+      "required": false
+    }
+  ],
+  "erros": []
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://app-dev.inspemax.com/settings",
+  "texto": "Ir para o conteúdo principal\nDashboard\nService Orders Queue\nService Orders\nTasks\nCalendar\nClients\nUsers\nEquipment\nSupport Tickets\nAudit\nSettings\n🇺🇸\n12\nTestador Prestadora Dois\nConsolidated view\nGeneral\n\nView the current settings for your Provider.\n\nThese settings are managed by the Inspemax team in Backoffice.\nRoles\n\nRead only\n\nProvider Administrator\n1 active user(s)\nActive\nInspector\n0 active user(s)\nActive\nAuditor\n0 active user(s)\nActive\nManager\n0 active user(s)\nActive\nTechnical Responsible\n0 active user(s)\nActive\nOperational Assistant\n0 active user(s)\nActive\nPlan\n\nRead only\n\nCONTRACTED PLAN\nPlano Gratuito\nSTATUS\nActive\nUSER LIMIT\n1\nCONTRACT\n3\nActive techniques\n\nRead only\n\nMT\nMagnetic particle testing\nPT\nLiquid penetrant testing\nUT\nUltrasonic testing\nLanguages and unit systems\n\nRead only\n\nPROVIDER LANGUAGE\nPortuguese (Brazil)\nREPORT LANGUAGES\nPortuguese (Brazil)\nDEFAULT LANGUAGE\nPortuguese (Brazil)\nUNIT SYSTEMS\nMetric system\nDEFAULT SYSTEM\nMetric system\nField App\n\nRead only\n\nSTATUS\nActive\nSYNCHRONIZATION\nEnabled\nOFFLINE ACCESS\n7 day(s)\nLOCAL SESSION\nPersistent session\nGEOLOCATION\nEnabled\nTeams\n\nRead only\n\nMODULE\nDisabled\nLEADERSHIP\nDisabled\nELIGIBLE ROLES\nProvider Administrator, Inspector, Manager, Technical Responsible\n0\nActive teams\n0\nMembers\n0\nLeaders\n0\nWithout leader\nGeneral\nProcedures\nWork Instructions\nMy Profile\nCompany",
+  "campos": [
+    {
+      "type": "text",
+      "name": "ion-input-0",
+      "label": null,
+      "placeholder": "equipment.search.placeholder",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-1",
+      "label": null,
+      "placeholder": "equipment.search.placeholder",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

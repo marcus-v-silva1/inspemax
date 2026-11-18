@@ -1,0 +1,137 @@
+[
+ {
+  "id": "OS-01",
+  "origem": "Cliente 1 → Prestadora 1",
+  "metodo": "RT",
+  "status": "Bloqueada",
+  "etapas": "Acesso",
+  "impedimento": "Contas aguardando aprovação do Backoffice",
+  "evidencias": []
+ },
+ {
+  "id": "OS-02",
+  "origem": "Cliente 1 → Prestadora 1",
+  "metodo": "UT",
+  "status": "Bloqueada",
+  "etapas": "Acesso",
+  "impedimento": "Contas aguardando aprovação do Backoffice",
+  "evidencias": []
+ },
+ {
+  "id": "OS-03",
+  "origem": "Cliente 1 → Prestadora 1",
+  "metodo": "MT",
+  "status": "Bloqueada",
+  "etapas": "Acesso",
+  "impedimento": "Contas aguardando aprovação do Backoffice",
+  "evidencias": []
+ },
+ {
+  "id": "OS-04",
+  "origem": "Cliente 1 → Prestadora 2",
+  "metodo": "RT",
+  "status": "Bloqueada",
+  "etapas": "Acesso",
+  "impedimento": "Contas aguardando aprovação do Backoffice",
+  "evidencias": []
+ },
+ {
+  "id": "OS-05",
+  "origem": "Cliente 1 → Prestadora 2",
+  "metodo": "UT",
+  "status": "Bloqueada",
+  "etapas": "Acesso",
+  "impedimento": "Contas aguardando aprovação do Backoffice",
+  "evidencias": []
+ },
+ {
+  "id": "OS-06",
+  "origem": "Cliente 1 → Prestadora 2",
+  "metodo": "MT",
+  "status": "Bloqueada",
+  "etapas": "Acesso",
+  "impedimento": "Contas aguardando aprovação do Backoffice",
+  "evidencias": []
+ },
+ {
+  "id": "OS-07",
+  "origem": "Cliente 2 → Prestadora 1",
+  "metodo": "RT",
+  "status": "Bloqueada",
+  "etapas": "Acesso",
+  "impedimento": "Contas aguardando aprovação do Backoffice",
+  "evidencias": []
+ },
+ {
+  "id": "OS-08",
+  "origem": "Cliente 2 → Prestadora 1",
+  "metodo": "UT",
+  "status": "Bloqueada",
+  "etapas": "Acesso",
+  "impedimento": "Contas aguardando aprovação do Backoffice",
+  "evidencias": []
+ },
+ {
+  "id": "OS-09",
+  "origem": "Cliente 2 → Prestadora 1",
+  "metodo": "MT",
+  "status": "Bloqueada",
+  "etapas": "Acesso",
+  "impedimento": "Contas aguardando aprovação do Backoffice",
+  "evidencias": []
+ },
+ {
+  "id": "OS-10",
+  "origem": "Cliente 2 → Prestadora 2",
+  "metodo": "RT",
+  "status": "Bloqueada",
+  "etapas": "Acesso",
+  "impedimento": "Contas aguardando aprovação do Backoffice",
+  "evidencias": []
+ },
+ {
+  "id": "OS-11",
+  "origem": "Cliente 2 → Prestadora 2",
+  "metodo": "UT",
+  "status": "Bloqueada",
+  "etapas": "Acesso",
+  "impedimento": "Contas aguardando aprovação do Backoffice",
+  "evidencias": []
+ },
+ {
+  "id": "OS-12",
+  "origem": "Cliente 2 → Prestadora 2",
+  "metodo": "MT",
+  "status": "Bloqueada",
+  "etapas": "Acesso",
+  "impedimento": "Contas aguardando aprovação do Backoffice",
+  "evidencias": []
+ },
+ {
+  "id": "OS-13",
+  "origem": "Prestadora 1 → não cadastrado",
+  "metodo": "RT",
+  "status": "Bloqueada",
+  "etapas": "Acesso",
+  "impedimento": "Contas aguardando aprovação do Backoffice",
+  "evidencias": []
+ },
+ {
+  "id": "OS-14",
+  "origem": "Prestadora 1 → não cadastrado",
+  "metodo": "UT",
+  "status": "Bloqueada",
+  "etapas": "Acesso",
+  "impedimento": "Contas aguardando aprovação do Backoffice",
+  "evidencias": []
+ },
+ {
+  "id": "OS-15",
+  "origem": "Prestadora 2 → não cadastrado",
+  "metodo": "MT",
+  "status": "Bloqueada",
+  "etapas": "Acesso",
+  "impedimento": "Contas aguardando aprovação do Backoffice",
+  "evidencias": []
+ }
+]

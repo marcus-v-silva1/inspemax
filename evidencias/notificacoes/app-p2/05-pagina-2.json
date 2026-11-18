@@ -1,0 +1,46 @@
+{
+  "url": "https://app-dev.inspemax.com/notificacoes",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n11\nTestador Prestadora Dois\nNotificações\nMarcar Todas Como Lidas\nNova solicitação de OS\n17/11/2026 12:11\n\nA solicitação SOL-2026-0001 foi enviada para análise.\n\nNova solicitação de OS\nTestador Prestadora Dois\n\nMostrando 11–11 de 11 itens\n\n1\n2",
+  "campos": [
+    {
+      "type": "date",
+      "label": "Data inicial",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "Data final",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "ClienteTodosQA Runbox Cliente Avulso P2 LtdaQA Runbox Cliente Dois LtdaQA Runbox Cliente Um Ltda",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "UnidadeTodosPlanta Avulso P2Planta Duplo CliquePlanta Duplo Clique P2Planta QA Cliente 1Planta QA Cliente 2",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "EquipeTodos",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "ResponsávelTodosTestador Prestadora Dois",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "TécnicaTodosPartículas magnéticasUltrassomRadiografiaLíquido penetrante",
+      "required": false
+    }
+  ],
+  "erros": []
+}

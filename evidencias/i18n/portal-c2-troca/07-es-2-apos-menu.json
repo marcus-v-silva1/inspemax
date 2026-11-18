@@ -1,0 +1,12 @@
+{
+  "url": "https://portal-dev.inspemax.com/minhas-os",
+  "texto": "Saltar al contenido\nPORTAL DEL CLIENTE\n☰\nQR\nQA Runbox Cliente Dois Ltda\nTC\nTestador Cliente Dois\nAdministrador del cliente\nPRINCIPAL\nPanel\nSolicitar orden\n+\nMis solicitudes\nMis órdenes de trabajo\nNotificaciones\nADMINISTRACIÓN\nMi empresa\nUsuarios\nAuditoría\nUnidades / Plantas\nProveedores\nDOCUMENTOS\nInformes y RDO\nSOPORTE\nCambiar contraseña\nTickets de soporte\nv0.0.287 · build 286\nMis solicitudes\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nSalir\nNueva orden\nTodas (3)\nEn análisis (0)\nEsperando información (0)\nCerradas (3)\nNueva solicitud\nPROTOCOLO\tACTIVO\tTÉCNICAS\tIDIOMA Y UNIDADES SOLICITADOS\tESTADO\tFECHA DESEADA\tACCIÓN\nSOL-2026-0007\tTAG-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-FIM\tUT\t\nPortugués (Brasil)\nSistema métrico\n\tRechazada\t2026-12-30\t\nReabrir\n\nSOL-2026-0004\tTAG-OS-09\tMT\t\nPortugués (Brasil)\nSistema métrico\n\tAceptada\t2026-12-15\t\n\nSOL-2026-0003\tTAG-OS-08\tUT\t\nPortugués (Brasil)\nSistema métrico\n\tAceptada\t2026-12-15\t",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    }
+  ],
+  "erros": []
+}

@@ -1,0 +1,15 @@
+{
+  "url": "https://app-dev.inspemax.com/users",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n12\nTestador Prestadora Dois\nUsuários\nNovo Usuário\nAlterar Perfis Em Massa\nNome\nE-mail\nPerfil\nEquipe\nAcesso\nTestador Prestadora Dois\n\nmarvmms+inspemax-p2@gmail.com\n\nAdministrador da Prestadora\n—\n\nMostrando 1–1 de 1 itens\n\n1",
+  "campos": [
+    {
+      "type": "text",
+      "name": "ion-input-0",
+      "label": null,
+      "placeholder": "Buscar usuário por nome ou e-mail",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

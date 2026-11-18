@@ -1,0 +1,2 @@
+POST 401 https://api-dev.inspemax.com/Auth/login req={"email":"marvmms+inspemax-p1rt@gmail.com","password":"***"} res={"type":"https://httpstatuses.com/401","title":"Authentication required","status":401,"detail":"Usuário ou Senha incorreta!","instance":"/Auth/login","traceId":"f7026d6af070433f87b8b13a03ae8ce7"}
+POST 200 https://api-dev.inspemax.com/Auth/login req={"email":"marvmms+inspemax-p1rt@gmail.com","password":"***"} res={"tokens":{"token":"***

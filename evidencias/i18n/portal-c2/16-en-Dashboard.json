@@ -1,0 +1,31 @@
+{
+  "url": "https://portal-dev.inspemax.com/dashboard",
+  "texto": "Skip to content\nCUSTOMER PORTAL\n☰\nQR\nQA Runbox Cliente Dois Ltda\nTC\nTestador Cliente Dois\nCustomer administrator\nMAIN\nDashboard\nRequest work order\n+\nMy requests\nMy work orders\nNotifications\nADMINISTRATION\nMy company\nUsers\nAudit\nUnits / Plants\nProviders\nDOCUMENTS\nReports & Daily reports\nSUPPORT\nChange password\nSupport tickets\nv0.0.287 · build 286\nDashboard\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nSign out\nNew work order\nDashboard filters\n\nChoose a period and unit to refresh all indicators.\n\nUnit time zone: America/Belem\nFrom\nTo\nUnit\nAll\nPlanta Duplo Clique\nPlanta QA Cliente 2\nClear\nRefresh\nOPEN WORK ORDERS\n2\nPending, planned, or in progress\nWORK ORDERS IN PROGRESS\n0\nActive execution\nREPORTS AWAITING DECISION\n0\nCustomer action required\nCOMPLETED WORK ORDERS\n0\nIn the selected period\nMONITORED ASSETS\n2\nTags with inspection\nUPCOMING DUE DATES\n0\nNext 7 days\nOVERDUE\n0\nUnfinished work orders\nRecent work orders\nOS\tPROJECT/TAG\tSTATUS\tDUE DATE\nOS-2026-0004\tVaso de pressão OS-09\tPlanned\t14/12/2026\nOS-2026-0003\tVaso de pressão OS-08\tPlanned\t14/12/2026\nInspections by technique\nMagneticParticle\n1\nUltrasound\n1",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "date",
+      "label": "From",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "To",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "Unit\nAll\nPlanta Duplo Clique\nPlanta QA Cliente 2",
+      "required": false
+    }
+  ],
+  "erros": []
+}

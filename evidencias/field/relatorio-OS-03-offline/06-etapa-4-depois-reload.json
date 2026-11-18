@@ -1,0 +1,247 @@
+{
+  "url": "https://field-dev.inspemax.com/tabs/inspections/8d80434b-77ca-4de1-af98-9c2b1144f369",
+  "texto": "QA Runbox Prestadora Um Ltda\nMT · INS-2026-0002-1\nPlanejamento incompleto\nVocê pode preencher e salvar o relatório, mas as ações de avanço dependem das pendências abaixo.\n• Espessura · Planejamento da prestadora\n• Equipamento da prestadora · Planejamento da prestadora\nETAPA 4 DE 8\nExecução\nSalvo neste aparelho\nExecução MT\n\nOs campos e as opções são os mesmos utilizados no Admin da Prestadora.\n\nIdentificação da peça\nIdentificação da peça\nJunta / área\nExtensão\nPreparação da superfície\nTemperatura da peça\nGeometria do componente\nNúmero do desenho\nEspessura (mm)\nEquipamentos e materiais\nMétodo de magnetização\nTipo de corrente\nModelo do equipamento\nNúmero de série\nTipo de partícula\nFabricante da partícula\nMarca da partícula\nLote da partícula\nObservações da partícula\nPreencha este texto em Português (Brasil). O conteúdo não será traduzido automaticamente.\nFabricante do contraste\nMarca do contraste\nLote do contraste\nObservações do contraste\nPreencha este texto em Português (Brasil). O conteúdo não será traduzido automaticamente.\nVeículo\nTipo de iluminação\nIntensidade luminosa (lx)\nLuz branca (lux)\nEquipamento medição\nTempo adaptação visual (UV)\nContraste de fundo\nParâmetros do ensaio\nDireção de magnetização\nTécnica de magnetização\nCorrente / amperagem (A)\nForça de levantamento (N)\nDistância entre polos (mm)\nIntensidade do campo (A/m)\nTemperatura da superfície (°C)\nTemperatura ambiente (°C)\nIndicador de campo\nIdentificação do indicador\nResultado da verificação\nVoltar\nContinuar\nInício\nOSs\nInspeções\nRDOs\nSincronizar",
+  "campos": [
+    {
+      "type": "text",
+      "name": "ion-input-2",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-3",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "number",
+      "name": "ion-input-4",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "number",
+      "name": "ion-input-5",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-6",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-7",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "number",
+      "name": "ion-input-8",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-9",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-10",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-11",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-12",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-13",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "name": "ion-textarea-0",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-14",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-15",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-16",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "name": "ion-textarea-1",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "number",
+      "name": "ion-input-17",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-18",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-19",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-20",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-21",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "number",
+      "name": "ion-input-22",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "number",
+      "name": "ion-input-23",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "number",
+      "name": "ion-input-24",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "number",
+      "name": "ion-input-25",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "number",
+      "name": "ion-input-26",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "number",
+      "name": "ion-input-27",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-28",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-29",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

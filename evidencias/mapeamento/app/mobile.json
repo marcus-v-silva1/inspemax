@@ -1,0 +1,76 @@
+{
+  "url": "https://app-dev.inspemax.com/login",
+  "titulo": "Inspemax | Autenticação",
+  "texto": "Ir para o conteúdo principal\nINSPECTION MANAGEMENT\nYour technical operation, connected end to end.\nSECURE ACCESS\nLog in\n\nAccess your operation with your corporate credentials.\n\nEmail Address\nPassword\nRemember me\nForgot password?\nLogin\nIs your company not using Inspemax yet?\nCreate account\n\n◆\nProtected environment and securely transmitted data\n\nv0.1.320 · build 318\n16/11/2026",
+  "campos": [
+    {
+      "tag": "ION-INPUT",
+      "type": "email",
+      "name": "ion-input-0",
+      "placeholder": "name@company.com"
+    },
+    {
+      "tag": "INPUT",
+      "type": "email",
+      "name": "ion-input-0",
+      "label": "",
+      "placeholder": "name@company.com"
+    },
+    {
+      "tag": "ION-INPUT",
+      "type": "password",
+      "name": "ion-input-1",
+      "placeholder": "Enter your password"
+    },
+    {
+      "tag": "INPUT",
+      "type": "password",
+      "name": "ion-input-1",
+      "label": "",
+      "placeholder": "Enter your password"
+    },
+    {
+      "tag": "INPUT",
+      "type": "hidden",
+      "name": "ion-cb-0",
+      "placeholder": null
+    }
+  ],
+  "links": [
+    {
+      "texto": "Ir para o conteúdo principal",
+      "href": "#main"
+    },
+    {
+      "texto": "",
+      "href": null
+    },
+    {
+      "texto": "",
+      "href": null
+    },
+    {
+      "texto": "",
+      "href": null
+    },
+    {
+      "texto": "Forgot password?",
+      "href": null
+    },
+    {
+      "texto": "Login",
+      "href": null
+    },
+    {
+      "texto": "",
+      "href": null
+    },
+    {
+      "texto": "Create account",
+      "href": null
+    }
+  ],
+  "erros": [
+    "goto: page.goto: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://app-dev.inspemax.com/\", waiting until \"networkidle\"\u001b[22m\n"
+  ]
+}

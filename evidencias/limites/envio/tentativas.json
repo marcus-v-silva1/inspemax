@@ -1,0 +1,45 @@
+[
+ {
+  "tag": "tentativa-1",
+  "tamanhos": {
+   "tag": 600,
+   "ativo": 600,
+   "area": 600,
+   "desc": 4096,
+   "norma": 600,
+   "restr": 600,
+   "obs": 600
+  },
+  "protocolo": null,
+  "errosApi": {
+   "TagId": [
+    "The field TagId must be a string with a maximum length of 100."
+   ],
+   "Project": [
+    "The field Project must be a string with a maximum length of 512."
+   ],
+   "Standard": [
+    "The field Standard must be a string with a maximum length of 256."
+   ],
+   "Component": [
+    "The field Component must be a string with a maximum length of 256."
+   ]
+  },
+  "mensagemTela": "Não foi possível enviar a solicitação."
+ },
+ {
+  "tag": "tentativa-2-no-limite",
+  "tamanhos": {
+   "tag": 100,
+   "ativo": 512,
+   "area": 256,
+   "desc": 4096,
+   "norma": 256,
+   "restr": 600,
+   "obs": 600
+  },
+  "protocolo": "SOL-2026-0007",
+  "errosApi": null,
+  "mensagemTela": null
+ }
+]

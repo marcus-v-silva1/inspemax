@@ -1,0 +1,43 @@
+{
+  "url": "https://portal-dev.inspemax.com/solicitar-os",
+  "texto": "Skip to content\nCUSTOMER PORTAL\n☰\nQR\nQA Runbox Cliente Um Ltda\nTC\nTestador Cliente Um\nCustomer administrator\nMAIN\nDashboard\nRequest work order\n+\nMy requests\nMy work orders\nNotifications\nADMINISTRATION\nMy company\nUsers\nAudit\nUnits / Plants\nProviders\nDOCUMENTS\nReports & Daily reports\nSUPPORT\nChange password\nSupport tickets\nv0.0.287 · build 286\nRequest work order\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Dois Ltda\nTC\nTestador Cliente Um\nmarvmms+inspemax-c1@gmail.com\nSign out\nNew work order\n1\nIdentification\n2\nNDT service\n3\nDocuments\n4\nReview\nDesired NDT service\nStep 2 of 4\nNDT technique(s) *\nMT\nPT\nUT\nStandard / reference code *\nInspection extent *\nSelect\n100% das soldas\nRegião específica (ver descrição)\nAmostragem 10%\nAmostragem 25%\nReport language *\nPortuguese (Brazil)\nYour organization language is not supported; the provider default was applied.\nMeasurement system *\nMetric system\nSuggested from your organization regional settings.\nAccess restrictions / additional information\n← Previous\nNext →",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "text",
+      "label": null,
+      "placeholder": "Ex.: API 510",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": null,
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "name": "requestedReportLanguage",
+      "label": "Report language *",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "name": "requestedMeasurementSystem",
+      "label": "Measurement system *",
+      "required": false
+    },
+    {
+      "type": "textarea",
+      "label": null,
+      "placeholder": "Espaço confinado, necessidade de PTW, restrições de horário...",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

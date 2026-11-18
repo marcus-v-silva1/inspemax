@@ -1,0 +1,22 @@
+[
+ {
+  "os": "OS-01",
+  "tec": "RT",
+  "status": "Bloqueada",
+  "obs": "Técnica RT não aparece na etapa 2 (só MT PT UT)"
+ },
+ {
+  "os": "OS-02",
+  "tec": "UT",
+  "status": "Solicitada",
+  "obs": "All (1) Under review (1) Awaiting information (0) Closed (0) New request PROTOCOL ASSET TECHNIQUES REQUESTED LANGUAGE AND UNITS STATUS DESIRED DATE ACTION SOL-2026-0001 TAG-OS-02 UT English Metric sys",
+  "url": "https://portal-dev.inspemax.com/minhas-os"
+ },
+ {
+  "os": "OS-03",
+  "tec": "MT",
+  "status": "Solicitada",
+  "obs": "All (2) Under review (2) Awaiting information (0) Closed (0) New request PROTOCOL ASSET TECHNIQUES REQUESTED LANGUAGE AND UNITS STATUS DESIRED DATE ACTION SOL-2026-0002 TAG-OS-03 MT English Metric sys",
+  "url": "https://portal-dev.inspemax.com/minhas-os"
+ }
+]

@@ -1,0 +1,33 @@
+{
+  "url": "https://portal-dev.inspemax.com/auditoria",
+  "texto": "Saltar al contenido\nPORTAL DEL CLIENTE\n☰\nQR\nQA Runbox Cliente Dois Ltda\nTC\nTestador Cliente Dois\nAdministrador del cliente\nPRINCIPAL\nPanel\nSolicitar orden\n+\nMis solicitudes\nMis órdenes de trabajo\nNotificaciones\nADMINISTRACIÓN\nMi empresa\nUsuarios\nAuditoría\nUnidades / Plantas\nProveedores\nDOCUMENTOS\nInformes y RDO\nSOPORTE\nCambiar contraseña\nTickets de soporte\nv0.0.287 · build 286\nAuditoría\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nSalir\nNueva orden\nEventos en la página\n21\nRegistro de auditoría\nEventos registrados en el contexto operativo del cliente.\nTodos\nAccesos\nCambios\nSistema\nFecha inicial\nFecha final\nLimpiar filtros\nFECHA / HORA\tUSUARIO\tACCIÓN\tMÓDULO\tORIGEN\n18/11/2026 12:26\tSistema\tActualizado\tService Request\t200.228.88.115\n17/11/2026 13:31\tSistema\tActualizado\tInspección\t200.228.88.115\n17/11/2026 13:31\tSistema\tActualizado\tInspección\t200.228.88.115\n17/11/2026 13:29\tSistema\tActualizado\tInspección\t200.228.88.115\n17/11/2026 13:29\tSistema\tActualizado\tInspección\t200.228.88.115\n17/11/2026 13:29\tSistema\tActualizado\tInspección\t200.228.88.115\n17/11/2026 13:29\tSistema\tActualizado\tInspección\t200.228.88.115\n17/11/2026 13:29\tSistema\tActualizado\tInspección\t200.228.88.115\n17/11/2026 13:05\tSistema\tActualizado\tInspección\t200.228.88.115\n17/11/2026 13:04\tSistema\tActualizado\tInspección\t200.228.88.115\n17/11/2026 12:52\tSistema\tActualizado\tOrden de servicio\t200.228.88.115\n17/11/2026 12:52\tSistema\tEstado de la orden cambiado\tOrden de servicio\tAPI\n17/11/2026 12:52\tSistema\tActualizado\tOrden de servicio\t200.228.88.115\n17/11/2026 12:52\tSistema\tEstado de la orden cambiado\tOrden de servicio\tAPI\n17/11/2026 12:35\tSistema\tActualizado\tService Request\t200.228.88.115\nMostrando 1–15 de 21\n← Anterior\n1\n2\nSiguiente →",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "search",
+      "label": "Buscar evento, usuario o módulo...",
+      "placeholder": "Buscar evento, usuario o módulo...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "Fecha inicial",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "Fecha final",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

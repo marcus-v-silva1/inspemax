@@ -1,0 +1,13 @@
+POST 200 https://api-dev.inspemax.com/Auth/login req={"email":"marvmms+inspemax-p2@gmail.com","password":"***"} res={"tokens":{"token":"***
+POST 201 https://api-dev.inspemax.com/api/ServiceOrder req=------WebKitFormBoundarymdDD1MIfPPrfgnfT
+Content-Disposition: form-data; name="companyId"
+
+b07b8fb0-f4fe-4fc7-bf22-7cb74ca9e6bb
+------WebKitFormBoundarymdDD1MIfPPrfgnfT
+Content-Disposition: form-data; name="customerId"
+
+14ff675a-9598-4374-893f-50509a2d76ee
+------WebKitFormBoundarymdDD1MIfPPrfgnfT
+Content-Disposition: form-data; name="targetCustomerAddressId"
+
+9d59fcdf-1bd7-4506-b11c-5ab res={"id":"9133b2d9-7138-4ff0-a8ed-4754a0294e68","companyId":"b07b8fb0-f4fe-4fc7-bf22-7cb74ca9e6bb","dueDate":"2026-12-15T00:00:00Z","plannedStartDate":"2026-11-19T00:00:00Z","plannedEndDate":"2026-11-19T00:00:00Z","shift":"diurno","requireDailyWorkReports":false,"lodging":"sim","mobilization":"veiculo_proprio","component":"Tubulação OS-15","tagId":"TAG-OS-15","epi":"database.epi.safetyHelmet","epiOth

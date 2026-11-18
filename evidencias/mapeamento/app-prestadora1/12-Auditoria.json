@@ -1,0 +1,213 @@
+{
+  "url": "https://app-dev.inspemax.com/auditoria",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipe\nEquipamentos\nTickets de Suporte\nAuditoria\nSuas Equipes\nConfigurações\n🇧🇷\nTestador Prestadora Um\nLog de auditoria\nExportar CSV\nFiltrar\nLimpar Filtros\nData/hora\nUsuário\nIP\nAção\nResultado\n17/11/2026,\n11:53:11\nTestador Prestadora Um\n\nmarvmms+inspemax-p1@gmail.com\n\n200.228.88.115\nRequisição HTTP\nFalhou\n17/11/2026,\n11:52:51\nTestador Prestadora Um\n\nmarvmms+inspemax-p1@gmail.com\n\n200.228.88.115\nAutenticação\nSucesso\n17/11/2026,\n11:52:26\nTestador Prestadora Um\n\nmarvmms+inspemax-p1@gmail.com\n\n200.228.88.115\nAutenticação\nSucesso\n17/11/2026,\n11:50:05\nTestador Prestadora Um\n\nmarvmms+inspemax-p1@gmail.com\n\n200.228.88.115\nAutenticação\nSucesso\n17/11/2026,\n11:49:41\nTestador Prestadora Um\n\nmarvmms+inspemax-p1@gmail.com\n\n200.228.88.115\nAutenticação\nSucesso\n17/11/2026,\n11:39:26\nAdministrador da Plataforma\n\ndcarlospa+sa@gmail.com\n\n181.216.62.28\nCliente da prestadora\nSucesso\n17/11/2026,\n11:39:26\nAdministrador da Plataforma\n\ndcarlospa+sa@gmail.com\n\n181.216.62.28\nCliente da prestadora\nSucesso\n17/11/2026,\n11:38:28\nAdministrador da Plataforma\n\ndcarlospa+sa@gmail.com\n\n181.216.62.28\nCliente da prestadora\nSucesso\n17/11/2026,\n11:38:28\nAdministrador da Plataforma\n\ndcarlospa+sa@gmail.com\n\n181.216.62.28\nCliente da prestadora\nSucesso\n17/11/2026,\n11:37:00\nAdministrador da Plataforma\n\ndcarlospa+sa@gmail.com\n\n181.216.62.28\nUsuário\nSucesso\n\nMostrando 1–10 de 43 itens\n\n1\n2\n3\n4\n5",
+  "campos": [
+    {
+      "type": "date",
+      "label": "Data inicial",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "Data final",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "ClienteTodosQA Runbox Cliente Dois LtdaQA Runbox Cliente Um Ltda",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "UnidadeTodos",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "EquipeTodos",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "ResponsávelTodosTestador Prestadora Um",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "TécnicaTodosPartículas magnéticasUltrassomRadiografiaLíquido penetrante",
+      "required": false
+    },
+    {
+      "type": "search",
+      "name": "requestSearch",
+      "label": null,
+      "placeholder": "Buscar protocolo, cliente, projeto ou tag",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "requestStatus",
+      "label": "Filtrar por estado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "name": "requestCustomer",
+      "label": "Filtrar por cliente",
+      "required": false
+    },
+    {
+      "type": "date",
+      "name": "submittedFrom",
+      "label": "Enviada desde",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "submittedTo",
+      "label": "Enviada até",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "search",
+      "name": "ion-searchbar-0",
+      "label": "search text",
+      "placeholder": "Pesquisar tarefas...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-2",
+      "label": null,
+      "placeholder": "Pesquisar...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "search",
+      "label": "Buscar clientes",
+      "placeholder": "Nome, CNPJ, contato ou contrato",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "Ordenar porclients.sort.nameclients.sort.identifierclients.sort.contractNumberclients.sort.portalStatusclients.sort.linkStatusclients.sort.updatedAt",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "PortalTodosclients.portalStatus.NOT_ENABLEDclients.portalStatus.INVITEDclients.portalStatus.ACTIVEclients.portalStatus.SUSPENDED",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "VínculoTodosclients.linkStatus.PENDINGclients.linkStatus.ACTIVEclients.linkStatus.REVOKEDclients.linkStatus.REJECTED",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "ConviteTodosclients.invitationStatus.SENTclients.invitationStatus.ACCEPTEDclients.invitationStatus.EXPIREDclients.invitationStatus.REVOKED",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OrigemTodosclients.origin.PROVIDER_CREATEDclients.origin.SELF_REGISTEREDclients.origin.PLATFORM_INVITEDclients.origin.IMPORTEDclients.origin.LEGACY_UNKNOWN",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OperaçãoTodosclients.operationalStatus.ACTIVEclients.operationalStatus.INACTIVE",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "UnidadesTodos Com unidades ativas  Sem unidades ativas ",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Itens por página2050100",
+      "required": false
+    },
+    {
+      "type": "text",
+      "name": "ion-input-3",
+      "label": null,
+      "placeholder": "Buscar usuário por nome ou e-mail",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-4",
+      "label": null,
+      "placeholder": "Pesquisar...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-5",
+      "label": null,
+      "placeholder": "Pesquisar...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "StatusTodos Aberto  Em atendimento  Aguardando solicitante  Resolvido  Fechado  Cancelado ",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "CategoriaTodos Problema técnico  Dúvida  Acesso  Financeiro  Sugestão  Outro ",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "PrioridadeTodos Baixa  Normal  Alta  Urgente ",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "LeituraTodosNão lidosLidos",
+      "required": false
+    },
+    {
+      "type": "search",
+      "name": "ion-searchbar-1",
+      "label": "search text",
+      "placeholder": "Pesquisar ação...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "ion-input-6",
+      "label": null,
+      "placeholder": "Data inicial",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "ion-input-7",
+      "label": null,
+      "placeholder": "Data final",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

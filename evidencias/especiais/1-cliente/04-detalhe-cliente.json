@@ -1,0 +1,12 @@
+{
+  "url": "https://portal-dev.inspemax.com/minhas-os",
+  "texto": "Skip to content\nCUSTOMER PORTAL\n☰\nQR\nQA Runbox Cliente Um Ltda\nTC\nTestador Cliente Um\nCustomer administrator\nMAIN\nDashboard\nRequest work order\n+\nMy requests\nMy work orders\nNotifications\nADMINISTRATION\nMy company\nUsers\nAudit\nUnits / Plants\nProviders\nDOCUMENTS\nReports & Daily reports\nSUPPORT\nChange password\nSupport tickets\nv0.0.287 · build 286\nMy requests\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Dois Ltda\nTC\nTestador Cliente Um\nmarvmms+inspemax-c1@gmail.com\nSign out\nNew work order\nAll (3)\nUnder review (1)\nAwaiting information (0)\nClosed (2)\nNew request\nPROTOCOL\tASSET\tTECHNIQUES\tREQUESTED LANGUAGE AND UNITS\tSTATUS\tDESIRED DATE\tACTION\nSOL-2026-0006\tTAG-Ç ã é ü ñ 🔧 \"aspas\" 'simples'\tUT\t\nPortuguese (Brazil)\nMetric system\n\tSubmitted\t2026-12-29\t\nEdit\nCancel\n\nSOL-2026-0002\tTAG-OS-06\tMT\t\nPortuguese (Brazil)\nMetric system\n\tAccepted\t2026-12-15\t\n\nSOL-2026-0001\tTAG-OS-05\tUT\t\nPortuguese (Brazil)\nMetric system\n\tAccepted\t2026-12-15\t\nREQUEST\nSOL-2026-0006\n✕\nASSET\nTAG-Ç ã é ü ñ 🔧 \"aspas\" 'simples'\nAtivo <b>negrito</b> & <i>itálico</i> 😀\nSTATUS\nSubmitted\nTYPE\nCorrective\nPRIORITY\nNormal\nDESIRED DATE\n2026-12-29\nTECHNIQUES\nUT\nREQUESTED LANGUAGE AND UNITS\nReport language\nPortuguese (Brazil)\nMeasurement system\nMetric system\nService journey\nRequested\n0%\nREASON\n[QA Runbox] Especiais: <script>alert(1)</script> '; DROP TABLE os;-- ação ÇÃÕ ü 日本語 مرحبا \\n quebra linha\nNOTES\n[QA Runbox] Especiais: <script>alert(1)</script> '; DROP TABLE os;-- ação ÇÃÕ ü 日本語 مرحبا \\n quebra linha\nATTACHMENTS (0)\nNo attachments.\nTIMELINE\nDraft created\nDraft\nSystem · Customer · 18/11/2026 12:36\nOriginally requested language:— → Portuguese (Brazil)\nOriginally requested measurement system:— → Metric system\nRequest submitted\nSubmitted\nSystem · Customer · 18/11/2026 12:36\nClose\nEdit",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    }
+  ],
+  "erros": []
+}

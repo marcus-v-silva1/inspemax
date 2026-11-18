@@ -1,0 +1,19 @@
+{
+  "url": "https://portal-dev.inspemax.com/os",
+  "texto": "Saltar al contenido\nPORTAL DEL CLIENTE\n☰\nQR\nQA Runbox Cliente Dois Ltda\nTC\nTestador Cliente Dois\nAdministrador del cliente\nPRINCIPAL\nPanel\nSolicitar orden\n+\nMis solicitudes\nMis órdenes de trabajo\nNotificaciones\nADMINISTRACIÓN\nMi empresa\nUsuarios\nAuditoría\nUnidades / Plantas\nProveedores\nDOCUMENTOS\nInformes y RDO\nSOPORTE\nCambiar contraseña\nTickets de soporte\nv0.0.287 · build 286\nMis órdenes de trabajo\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nSalir\nNueva orden\nOPERACIÓN Y SEGUIMIENTO\nMis órdenes de trabajo\n\nAcompañe la planificación, ejecución y resultados de sus órdenes de trabajo.\n\nActualizar\nEn curso\n0\nCompletadas\n0\nPlanificadas\n2\nTotal de órdenes\n2\nTodas\n2\nPendientes/planificadas\n2\nEn curso\n0\nCompletadas\n0\n2 orden(es) encontrada(s)\nORDEN DE TRABAJO\nOT-2026-0004\nPlanificada\nTAG-OS-09\nVaso de pressão OS-09\nUnidad\nPlanta QA Cliente 2\nTécnicas\nÁrea de testes QA\nInicio planificado\n17/11/2026, 21:00\nVer detalles\nORDEN DE TRABAJO\nOT-2026-0003\nPlanificada\nTAG-OS-08\nVaso de pressão OS-08\nUnidad\nPlanta QA Cliente 2\nTécnicas\nÁrea de testes QA\nInicio planificado\n17/11/2026, 21:00\nVer detalles",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "search",
+      "label": "Buscar orden, activo o unidad...",
+      "placeholder": "Buscar orden, activo o unidad...",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

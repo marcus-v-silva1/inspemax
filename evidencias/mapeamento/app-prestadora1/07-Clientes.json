@@ -1,0 +1,145 @@
+{
+  "url": "https://app-dev.inspemax.com/clientes",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipe\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\nTestador Prestadora Um\nInício\n/\nClientes\n\nRELACIONAMENTO COM CLIENTES\n\nCentral de clientes\n\nAcompanhe identidade, vínculo, operação local e acesso ao Portal como estados independentes.\n\n＋\nNovo cliente\n2\nVínculos ativos\n2\nPortal ativo\n0\nConvites pendentes\n0\nVínculos aguardando\n0\nInativos na operação\n0\nConflitos\nTodos\nSolicitações\nPortal ativo\nConvite pendente\nCadastro interno\nInativos\nConflitos\nFiltros\n⌄\n2 clientes encontrados\nClientes vinculados à prestadora\nEMPRESA E IDENTIDADE\tRELAÇÃO E CONTRATO\tPORTAL\tPRÓXIMA AÇÃO\t\nAÇÕES\n\n\nQR\nQA Runbox Cliente Dois Ltda\n57.390.222/0001-85\nAutocadastrado\t\nVínculo ativo\nNão informado\n\t\nAtivo\tNenhuma ação pendente\t\n•••\nAbrir ações\n\n\nQR\nQA Runbox Cliente Um Ltda\n57.390.214/0001-39\nAutocadastrado\t\nVínculo ativo\nNão informado\n\t\nAtivo\tNenhuma ação pendente\t\n•••\nAbrir ações",
+  "campos": [
+    {
+      "type": "date",
+      "label": "Data inicial",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "Data final",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "ClienteTodosQA Runbox Cliente Dois LtdaQA Runbox Cliente Um Ltda",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "UnidadeTodos",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "EquipeTodos",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "ResponsávelTodosTestador Prestadora Um",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "TécnicaTodosPartículas magnéticasUltrassomRadiografiaLíquido penetrante",
+      "required": false
+    },
+    {
+      "type": "search",
+      "name": "requestSearch",
+      "label": null,
+      "placeholder": "Buscar protocolo, cliente, projeto ou tag",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "requestStatus",
+      "label": "Filtrar por estado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "name": "requestCustomer",
+      "label": "Filtrar por cliente",
+      "required": false
+    },
+    {
+      "type": "date",
+      "name": "submittedFrom",
+      "label": "Enviada desde",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "submittedTo",
+      "label": "Enviada até",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "search",
+      "name": "ion-searchbar-0",
+      "label": "search text",
+      "placeholder": "Pesquisar tarefas...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-2",
+      "label": null,
+      "placeholder": "Pesquisar...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "search",
+      "label": "Buscar clientes",
+      "placeholder": "Nome, CNPJ, contato ou contrato",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "Ordenar porclients.sort.nameclients.sort.identifierclients.sort.contractNumberclients.sort.portalStatusclients.sort.linkStatusclients.sort.updatedAt",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "PortalTodosclients.portalStatus.NOT_ENABLEDclients.portalStatus.INVITEDclients.portalStatus.ACTIVEclients.portalStatus.SUSPENDED",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "VínculoTodosclients.linkStatus.PENDINGclients.linkStatus.ACTIVEclients.linkStatus.REVOKEDclients.linkStatus.REJECTED",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "ConviteTodosclients.invitationStatus.SENTclients.invitationStatus.ACCEPTEDclients.invitationStatus.EXPIREDclients.invitationStatus.REVOKED",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OrigemTodosclients.origin.PROVIDER_CREATEDclients.origin.SELF_REGISTEREDclients.origin.PLATFORM_INVITEDclients.origin.IMPORTEDclients.origin.LEGACY_UNKNOWN",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OperaçãoTodosclients.operationalStatus.ACTIVEclients.operationalStatus.INACTIVE",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "UnidadesTodos Com unidades ativas  Sem unidades ativas ",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Itens por página2050100",
+      "required": false
+    }
+  ],
+  "erros": []
+}

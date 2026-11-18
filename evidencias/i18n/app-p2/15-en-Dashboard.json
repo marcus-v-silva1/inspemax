@@ -1,0 +1,55 @@
+{
+  "url": "https://app-dev.inspemax.com/dashboard",
+  "texto": "Ir para o conteúdo principal\nDashboard\nService Orders Queue\nService Orders\nTasks\nCalendar\nClients\nUsers\nEquipment\nSupport Tickets\nAudit\nSettings\n🇺🇸\n12\nTestador Prestadora Dois\nOperational overview\n\nConsolidated indicators to prioritize operations and deadlines.\n\nClear\nApply filters\nStart date\nEnd date\nCustomer\nAll\nQA Runbox Cliente Avulso P2 Ltda\nQA Runbox Cliente Dois Ltda\nQA Runbox Cliente Um Ltda\nUnit\nAll\nPlanta Avulso P2\nPlanta Duplo Clique\nPlanta Duplo Clique P2\nPlanta QA Cliente 1\nPlanta QA Cliente 2\nTeam\nAll\nResponsible\nAll\nTestador Prestadora Dois\nTechnique\nAll\nMagnetic particle\nUltrasound\nRadiography\nLiquid penetrant\nService requests\nAwaiting review\n0\nInformation requested\n0\nOverdue\n0\nOrders and deadlines\nOpen\n5\nDue within 7 days\n0\nOverdue\n0\nInspections\nPending\n5\nIn progress\n0\nUnder review\n0\nCompleted\n0\nDocument workflow\nAwaiting author\n0\nAwaiting technical lead\n0\nAwaiting customer\n0\nCompleted\n0\nOperational workload\nBY TEAM\n\nNo data in period\n\nBY RESPONSIBLE\n\nTestador Prestadora Dois\n10\n\nCustomers and assets\nMonitored customers\n3\nMonitored assets\n0\nTickets and SLA\nOpen\n0\nHigh priority\n0\nSLA at risk\n0\nSLA overdue\n0\nCompleted in period\nCompleted service orders\n0\nPublished documents\n0\n5\nService Orders\n5\nInspections\n3\nCustomers\n0\nEquipments\n0%\nCompletion Rate\n0\nOverdue Orders\nSO by Status\nService order distribution\nSO by Priority\nClassification by urgency level\nInspections by Month\nMonthly evolution of completed and pending inspections\n5\n4\n3\n2\n1\n0\nNov\nCompleted\nPending\nTasks\nDistribution by status\nTasks\n0\nPending\nIn Execution\nValidation\nCompleted\nEquipment by Type\nEquipment fleet distribution\n40.0%\n60.0%\nUltrasound\nMagnetic Particle\nNew Customers by Month\nCustomer base growth\n3\n2.5\n2\n1.5\n1\n0.5\n0\nNov\nRecent Service Orders\nLatest orders in the system\nSO\tCUSTOMER\tSTATUS\tPRIORITY\tDUE DATE\nOS-2026-0005\tQA Runbox Cliente Avulso P2 Ltda\t\n\t\n\t12-14-2026\nOS-2026-0004\tQA Runbox Cliente Dois Ltda\t\n\t\n\t12-14-2026\nOS-2026-0003\tQA Runbox Cliente Dois Ltda\t\n\t\n\t12-14-2026\nOS-2026-0002\tQA Runbox Cliente Um Ltda\t\n\t\n\t12-14-2026\nOS-2026-0001\tQA Runbox Cliente Um Ltda\t\n\t\n\t12-14-2026",
+  "campos": [
+    {
+      "type": "date",
+      "label": "Start date",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "End date",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "Customer\nAll\nQA Runbox Cliente Avulso P2 Ltda\nQA Runbox Cliente Dois Ltda\nQA Runbox Cliente Um Ltda",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Unit\nAll\nPlanta Avulso P2\nPlanta Duplo Clique\nPlanta Duplo Clique P2\nPlanta QA Cliente 1\nPlanta QA Cliente 2",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Team\nAll",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Responsible\nAll\nTestador Prestadora Dois",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Technique\nAll\nMagnetic particle\nUltrasound\nRadiography\nLiquid penetrant",
+      "required": false
+    }
+  ],
+  "erros": [
+    "console: TypeError: Cannot read properties of undefined (reading 'hidden')\n    at https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:975\n    at Array.forEach (<anonymous>)\n    at o.value (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:951)\n    at o.create (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:4:1654)\n    at https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:201\n    at new D (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:2:2232)\n    at o.value (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:159:184351)\n    at https://app-dev.inspemax.com/chunk-P5TOZ6ZV.js:1:3514\n    at u.invoke (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:1:7128)\n    at _.run (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:1:1976)",
+    "console: TypeError: Cannot read properties of undefined (reading 'hidden')\n    at https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:975\n    at Array.forEach (<anonymous>)\n    at o.value (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:951)\n    at o.create (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:4:1654)\n    at https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:201\n    at new D (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:2:2232)\n    at o.value (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:159:184351)\n    at https://app-dev.inspemax.com/chunk-P5TOZ6ZV.js:1:3514\n    at u.invoke (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:1:7128)\n    at _.run (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:1:1976)",
+    "console: TypeError: Cannot read properties of undefined (reading 'hidden')\n    at https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:975\n    at Array.forEach (<anonymous>)\n    at o.value (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:951)\n    at o.create (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:4:1654)\n    at https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:201\n    at new D (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:2:2232)\n    at o.value (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:159:184351)\n    at https://app-dev.inspemax.com/chunk-P5TOZ6ZV.js:1:3514\n    at u.invoke (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:1:7128)\n    at _.run (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:1:1976)",
+    "console: TypeError: Cannot read properties of undefined (reading 'hidden')\n    at https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:975\n    at Array.forEach (<anonymous>)\n    at o.value (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:951)\n    at o.create (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:4:1654)\n    at https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:201\n    at new D (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:2:2232)\n    at o.value (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:159:184351)\n    at https://app-dev.inspemax.com/chunk-P5TOZ6ZV.js:1:3514\n    at u.invoke (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:1:7128)\n    at _.run (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:1:1976)",
+    "console: TypeError: Cannot read properties of undefined (reading 'hidden')\n    at https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:975\n    at Array.forEach (<anonymous>)\n    at o.value (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:951)\n    at o.create (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:4:1654)\n    at https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:201\n    at new D (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:2:2232)\n    at o.value (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:159:184351)\n    at https://app-dev.inspemax.com/chunk-P5TOZ6ZV.js:1:3514\n    at u.invoke (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:1:7128)\n    at _.run (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:1:1976)",
+    "console: TypeError: Cannot read properties of undefined (reading 'hidden')\n    at https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:975\n    at Array.forEach (<anonymous>)\n    at o.value (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:951)\n    at o.create (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:4:1654)\n    at https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:201\n    at new D (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:2:2232)\n    at o.value (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:159:184351)\n    at https://app-dev.inspemax.com/chunk-P5TOZ6ZV.js:1:3514\n    at u.invoke (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:1:7128)\n    at _.run (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:1:1976)",
+    "console: TypeError: Cannot read properties of undefined (reading 'hidden')\n    at https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:975\n    at Array.forEach (<anonymous>)\n    at o.value (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:951)\n    at o.create (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:4:1654)\n    at https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:201\n    at new D (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:2:2232)\n    at o.value (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:159:184351)\n    at https://app-dev.inspemax.com/chunk-P5TOZ6ZV.js:1:3514\n    at u.invoke (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:1:7128)\n    at _.run (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:1:1976)",
+    "console: TypeError: Cannot read properties of undefined (reading 'hidden')\n    at https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:975\n    at Array.forEach (<anonymous>)\n    at o.value (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:951)\n    at o.create (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:4:1654)\n    at https://app-dev.inspemax.com/chunk-2KIJT7ME.js:908:201\n    at new D (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:2:2232)\n    at o.value (https://app-dev.inspemax.com/chunk-2KIJT7ME.js:159:184351)\n    at https://app-dev.inspemax.com/chunk-P5TOZ6ZV.js:1:3514\n    at u.invoke (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:1:7128)\n    at _.run (https://app-dev.inspemax.com/polyfills-4E3X7RTC.js:1:1976)"
+  ]
+}

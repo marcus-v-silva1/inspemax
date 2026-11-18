@@ -1,0 +1,22 @@
+[
+ {
+  "os": "OS-10",
+  "tec": "RT",
+  "status": "Bloqueada",
+  "obs": "Técnica RT não aparece na etapa 2 (só ?)"
+ },
+ {
+  "os": "OS-11",
+  "tec": "UT",
+  "status": "Solicitada",
+  "obs": "Todas (1) Em análise (1) Aguardando informação (0) Encerradas (0) Nova solicitação PROTOCOLO ATIVO TÉCNICAS IDIOMA E UNIDADES SOLICITADOS STATUS DATA DESEJADA AÇÃO SOL-2026-0003 TAG-OS-11 UT Português",
+  "url": "https://portal-dev.inspemax.com/minhas-os"
+ },
+ {
+  "os": "OS-12",
+  "tec": "MT",
+  "status": "Solicitada",
+  "obs": "Todas (2) Em análise (2) Aguardando informação (0) Encerradas (0) Nova solicitação PROTOCOLO ATIVO TÉCNICAS IDIOMA E UNIDADES SOLICITADOS STATUS DATA DESEJADA AÇÃO SOL-2026-0004 TAG-OS-12 MT Português",
+  "url": "https://portal-dev.inspemax.com/minhas-os"
+ }
+]

@@ -1,0 +1,50 @@
+{
+  "url": "https://app-dev.inspemax.com/solicitacoes-os?requestId=b30898bf-27a1-4e36-b07e-b1fdd1aed99b",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipe\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n7\nTestador Prestadora Um\nSolicitações de OS\n\nAnalise as solicitações dos clientes e converta o escopo aprovado em uma Ordem de Serviço.\n\nAtualizar\nFila atual\nProcessadas\nTodos os estados\nAguardando análise\nInformação solicitada\nTodos os clientes\nQA Runbox Cliente Dois Ltda\nQA Runbox Cliente Um Ltda\nAplicar\nSolicitações\n1 solicitações\nPROTOCOLO\tCLIENTE\tUNIDADE\tTÉCNICAS END\tENVIADA EM\tSITUAÇÃO\n\nSOL-2026-0004\nVaso de pressão OS-09\n\tQA Runbox Cliente Dois Ltda\tPlanta QA Cliente 2\t\nMT\n\t17/11/2026 12:13\tAguardando análise\nPróxima ação: decidir\nSOL-2026-0004\nQA Runbox Cliente Dois Ltda\n\nPlanta QA Cliente 2\n\nAguardando análise\nJornada do atendimento\nSolicitada\n0%\n⋮\nCliente e solicitante\nSolicitante\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nCNPJ\n57390222000185\nUnidade\nQA-C2-U1 · Planta QA Cliente 2\nRua de Teste, 100, Belém, PA\nEnviada em\n17/11/2026 12:13\nEscopo solicitado\nProjeto\nVaso de pressão OS-09\nComponente\nÁrea de testes QA\nTag\nTAG-OS-09\nTécnicas END\nMT\nTipo solicitado\nVerificação de inspeção\nPrioridade solicitada\nNormal\nIdioma de relatório solicitado\nPortuguês (Brasil)\nSistema de unidades solicitado\nSistema métrico\nData desejada\n15/12/2026\nNorma\nASME V Art. 7\nExtensão da inspeção\n100% das soldas\nMotivo\n[QA Runbox] OS-09 · MT · Cliente 2 → Prestadora 1. Inspeção de solda circunferencial.\nRestrições\n—\nObservações adicionais\n—\nTermos aceitos\nSim · 1.0\nAnexos 0\n\nNenhum anexo enviado nesta solicitação.\n\nHistórico da solicitação\nRascunho criado\n17/11/2026 12:13\nTestador Cliente Dois\nIdioma de relatório solicitado\n—\n→\nPortuguês (Brasil)\nSistema de unidades solicitado\n—\n→\nSistema métrico\nSolicitação enviada\n17/11/2026 12:13\nTestador Cliente Dois\nSolicitar informações\n\nExplique com clareza o que o cliente precisa corrigir ou complementar.\n\nJustificativa / orientação\n92/3\nCancelar\nConfirmar",
+  "campos": [
+    {
+      "type": "search",
+      "name": "requestSearch",
+      "label": null,
+      "placeholder": "Buscar protocolo, cliente, projeto ou tag",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "requestStatus",
+      "label": "Filtrar por estado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "name": "requestCustomer",
+      "label": "Filtrar por cliente",
+      "required": false
+    },
+    {
+      "type": "date",
+      "name": "submittedFrom",
+      "label": "Enviada desde",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "submittedTo",
+      "label": "Enviada até",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "label": "Justificativa / orientação\n92/3",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 4096
+    }
+  ],
+  "erros": []
+}

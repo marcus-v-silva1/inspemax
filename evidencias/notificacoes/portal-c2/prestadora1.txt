@@ -1,0 +1,27 @@
+Total de notificações
+5
+Não lidas
+5
+Críticas
+0
+Central de Notificações
+Eventos operacionais e atualizações da sua prestadora.
+Todas
+Não lidas
+Críticas
+Marcar todas como lidas
+Ordem de serviço criada
+A OS OS-2026-0004 foi criada para acompanhamento.
+17/11/2026 12:35
+Solicitação aceita
+A solicitação SOL-2026-0004 foi aceita e convertida na OS OS-2026-0004.
+17/11/2026 12:35
+Informações adicionais solicitadas
+A prestadora atualizou a solicitação SOL-2026-0004: [QA Runbox] OS-09: informe a espessura nominal da chapa e se há isolamento térmico no local.
+17/11/2026 12:32
+Ordem de serviço criada
+A OS OS-2026-0003 foi criada para acompanhamento.
+17/11/2026 12:30
+Solicitação aceita
+A solicitação SOL-2026-0003 foi aceita e convertida na OS OS-2026-0003.
+17/11/2026 12:30

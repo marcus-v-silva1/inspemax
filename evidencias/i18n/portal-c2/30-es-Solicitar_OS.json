@@ -1,0 +1,65 @@
+{
+  "url": "https://portal-dev.inspemax.com/solicitar-os",
+  "texto": "Saltar al contenido\nPORTAL DEL CLIENTE\n☰\nQR\nQA Runbox Cliente Dois Ltda\nTC\nTestador Cliente Dois\nAdministrador del cliente\nPRINCIPAL\nPanel\nSolicitar orden\n+\nMis solicitudes\nMis órdenes de trabajo\nNotificaciones\nADMINISTRACIÓN\nMi empresa\nUsuarios\nAuditoría\nUnidades / Plantas\nProveedores\nDOCUMENTOS\nInformes y RDO\nSOPORTE\nCambiar contraseña\nTickets de soporte\nv0.0.287 · build 286\nSolicitar orden\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nSalir\nNueva orden\n1\nIdentificación\n2\nServicio END\n3\nDocumentos\n4\nRevisión\nIdentificación del activo y ubicación\nPaso 1 de 4\nUnidad / Planta *\nSeleccione la unidad\nPlanta Duplo Clique\nPlanta QA Cliente 2\nEtiqueta del activo *\nActivo / Componente *\nÁrea / Sector *\nDescripción del problema / motivo de inspección *\nTipo de orden *\nPreventiva\nPeriódica\nCorrectiva\nCorrectiva planificada\nMejora\nInspección / verificación\nOtros\nPrioridad\nBaja\nNormal\nAlta\nUrgente (parada operativa)\nFecha deseada *\nCancelar\nSiguiente →",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "name": "unitId",
+      "label": "Unidad / Planta *",
+      "required": false
+    },
+    {
+      "type": "text",
+      "name": "assetTag",
+      "label": "Etiqueta del activo *",
+      "placeholder": "Ex.: V-101, P-202, TQ-04",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "label": null,
+      "placeholder": "Ex.: Vaso de pressão vertical",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "label": null,
+      "placeholder": "Ex.: Área de compressão",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "label": null,
+      "placeholder": "Descreva o que motivou a solicitação de inspeção...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "orderType",
+      "label": "Tipo de orden *",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": null,
+      "required": false
+    },
+    {
+      "type": "date",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

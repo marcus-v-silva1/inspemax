@@ -1,0 +1,65 @@
+{
+  "url": "https://portal-dev.inspemax.com/solicitar-os",
+  "texto": "Pular para o conteúdo\nPORTAL DO CLIENTE\n✕\nQR\nQA Runbox Cliente Dois Ltda\nTC\nTestador Cliente Dois\nAdministrador do Cliente\nPRINCIPAL\nDashboard\nSolicitar OS\n+\nMinhas Solicitações\nMinhas OS\nNotificações\nADMINISTRAÇÃO\nMinha empresa\nUsuários\nAuditoria\nUnidades / Plantas\nPrestadoras\nDOCUMENTOS\nRelatórios & RDO\nSUPORTE\nAlterar senha\nTickets de Suporte\nv0.0.287 · build 286\nSolicitar OS\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nSair\n1\nIdentificação\n2\n3\n4\nIdentificação do ativo e local\nPasso 1 de 4\nUnidade / Planta *\nSelecione a unidade\nPlanta QA Cliente 2\nTag do ativo *\nAtivo / Componente *\nÁrea / Setor *\nDescrição do problema / motivo da inspeção *\nTipo de OS *\nPreventiva\nPeriódica\nCorretiva\nCorretiva planejada\nMelhoria\nInspeção / verificação\nOutros\nPrioridade\nBaixa\nNormal\nAlta\nUrgente (parada operacional)\nData desejada *\nCancelar\nPróximo →",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "name": "unitId",
+      "label": "Unidade / Planta *",
+      "required": false
+    },
+    {
+      "type": "text",
+      "name": "assetTag",
+      "label": "Tag do ativo *",
+      "placeholder": "Ex.: V-101, P-202, TQ-04",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "label": null,
+      "placeholder": "Ex.: Vaso de pressão vertical",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "label": null,
+      "placeholder": "Ex.: Área de compressão",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "label": null,
+      "placeholder": "Descreva o que motivou a solicitação de inspeção...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "orderType",
+      "label": "Tipo de OS *",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": null,
+      "required": false
+    },
+    {
+      "type": "date",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

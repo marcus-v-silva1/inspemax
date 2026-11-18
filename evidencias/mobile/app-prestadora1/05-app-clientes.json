@@ -1,0 +1,54 @@
+{
+  "url": "https://app-dev.inspemax.com/clientes",
+  "texto": "Ir para o conteúdo principal\n🇧🇷\n11\nInício\n/\nClientes\n\nRELACIONAMENTO COM CLIENTES\n\nCentral de clientes\n\nAcompanhe identidade, vínculo, operação local e acesso ao Portal como estados independentes.\n\n＋\nNovo cliente\n3\nVínculos ativos\n2\nPortal ativo\n0\nConvites pendentes\n0\nVínculos aguardando\n0\nInativos na operação\n0\nConflitos\nTodos\nSolicitações\nPortal ativo\nConvite pendente\nCadastro interno\nInativos\nConflitos\nFiltros\n⌄\n3 clientes encontrados\nQR\nQA Runbox Cliente Avulso P1 Ltda\n69120435000176\n•••\nAbrir ações\nRELAÇÃO E CONTRATO\nVínculo ativo\n200\nPORTAL\nNão habilitado\nATIVIDADE\nAtivo na operação\nUNIDADES\n1\nPRÓXIMA AÇÃO\nAtivar Portal\nQR\nQA Runbox Cliente Dois Ltda\n57390222000185\n•••\nAbrir ações\nRELAÇÃO E CONTRATO\nVínculo ativo\nNão informado\nPORTAL\nAtivo\nATIVIDADE\nAtivo na operação\nUNIDADES\n1\nPRÓXIMA AÇÃO\nNenhuma ação pendente\nQR\nQA Runbox Cliente Um Ltda\n57390214000139\n•••\nAbrir ações\nRELAÇÃO E CONTRATO\nVínculo ativo\nNão informado\nPORTAL\nAtivo\nATIVIDADE\nAtivo na operação\nUNIDADES\n1\nPRÓXIMA AÇÃO\nNenhuma ação pendente",
+  "campos": [
+    {
+      "type": "search",
+      "label": "Buscar clientes",
+      "placeholder": "Nome, CNPJ, contato ou contrato",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "Ordenar porclients.sort.nameclients.sort.identifierclients.sort.contractNumberclients.sort.portalStatusclients.sort.linkStatusclients.sort.updatedAt",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "PortalTodosclients.portalStatus.NOT_ENABLEDclients.portalStatus.INVITEDclients.portalStatus.ACTIVEclients.portalStatus.SUSPENDED",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "VínculoTodosclients.linkStatus.PENDINGclients.linkStatus.ACTIVEclients.linkStatus.REVOKEDclients.linkStatus.REJECTED",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "ConviteTodosclients.invitationStatus.SENTclients.invitationStatus.ACCEPTEDclients.invitationStatus.EXPIREDclients.invitationStatus.REVOKED",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OrigemTodosclients.origin.PROVIDER_CREATEDclients.origin.SELF_REGISTEREDclients.origin.PLATFORM_INVITEDclients.origin.IMPORTEDclients.origin.LEGACY_UNKNOWN",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OperaçãoTodosclients.operationalStatus.ACTIVEclients.operationalStatus.INACTIVE",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "UnidadesTodos Com unidades ativas  Sem unidades ativas ",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Itens por página2050100",
+      "required": false
+    }
+  ],
+  "erros": []
+}

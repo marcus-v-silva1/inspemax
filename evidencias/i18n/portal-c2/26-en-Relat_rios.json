@@ -1,0 +1,43 @@
+{
+  "url": "https://portal-dev.inspemax.com/relatorios",
+  "texto": "Skip to content\nCUSTOMER PORTAL\n☰\nQR\nQA Runbox Cliente Dois Ltda\nTC\nTestador Cliente Dois\nCustomer administrator\nMAIN\nDashboard\nRequest work order\n+\nMy requests\nMy work orders\nNotifications\nADMINISTRATION\nMy company\nUsers\nAudit\nUnits / Plants\nProviders\nDOCUMENTS\nReports & Daily reports\nSUPPORT\nChange password\nSupport tickets\nv0.0.287 · build 286\nReports & Daily reports\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nSign out\nNew work order\nAwaiting approval\n0\nApproved\n0\nChanges requested\n0\nTotal documents\n0\nAll\nPending\nApproved\nRDO\nType\nAll\nMagnetic particles\nUltrasound\nRadiography\nLiquid penetrant\nRDO\nStatus\nAll\nAwaiting approval\nPublished\nApproved and signed\nChanges requested\nFrom\nTo\n0 document(s) found\nClear filters\nNo reports found.",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "search",
+      "label": "Search reports...",
+      "placeholder": "Search reports...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "Type\nAll\nMagnetic particles\nUltrasound\nRadiography\nLiquid penetrant\nRDO",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Status\nAll\nAwaiting approval\nPublished\nApproved and signed\nChanges requested",
+      "required": false
+    },
+    {
+      "type": "date",
+      "label": "From",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "To",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

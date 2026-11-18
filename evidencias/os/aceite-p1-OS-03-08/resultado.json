@@ -1,0 +1,12 @@
+[
+ {
+  "os": "OS-03",
+  "prot": "SOL-2026-0002",
+  "trecho": "SOL-2026-0002 Solicitante Testador Cliente Um marvmms+inspemax-c1@gmail.com Idioma solicitado Inglês Sistema solicitado Sistema métrico Enviada em 17/11/2026 12:11 Unidade QA-C1-U1 · Planta QA Cliente 1 Técnicas END MT Observações [QA Runbox] OS-03 · MT · Cliente 1 → Prestadora 1. Inspeção de solda "
+ },
+ {
+  "os": "OS-08",
+  "prot": "SOL-2026-0003",
+  "trecho": "SOL-2026-0003 Solicitante Testador Cliente Dois marvmms+inspemax-c2@gmail.com Idioma solicitado Português (Brasil) Sistema solicitado Sistema métrico Enviada em 17/11/2026 12:12 Unidade QA-C2-U1 · Planta QA Cliente 2 Técnicas END UT Observações [QA Runbox] OS-08 · UT · Cliente 2 → Prestadora 1. Insp"
+ }
+]

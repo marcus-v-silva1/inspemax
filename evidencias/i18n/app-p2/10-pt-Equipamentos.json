@@ -1,0 +1,15 @@
+{
+  "url": "https://app-dev.inspemax.com/equipamentos",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n12\nTestador Prestadora Dois\nEquipamentos\nNovo Equipamento\nNome\tTipo\tModelo\tNúmero de Série\tFabricante\tValidade da Calibração\tTransdutor\tAções\n\nNenhum equipamento encontrado\n\nMostrando 0–0 de 0 itens",
+  "campos": [
+    {
+      "type": "text",
+      "name": "ion-input-0",
+      "label": null,
+      "placeholder": "Pesquisar...",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

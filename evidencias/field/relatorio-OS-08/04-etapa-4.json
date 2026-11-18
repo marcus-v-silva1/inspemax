@@ -1,0 +1,153 @@
+{
+  "url": "https://field-dev.inspemax.com/tabs/inspections/0e74c9a7-70ff-4524-b483-66c4a55c7876",
+  "texto": "QA Runbox Prestadora Um Ltda\nUT · INS-2026-0003-1\nPlanejamento incompleto\nVocê pode preencher e salvar o relatório, mas as ações de avanço dependem das pendências abaixo.\n• Espessura · Planejamento da prestadora\n• Equipamento da prestadora · Planejamento da prestadora\nETAPA 4 DE 8\nExecução\nSalvo neste aparelho\nDados técnicos de ultrassom\n\nO rascunho pode ser parcial. Os campos marcados com * são necessários para enviar à aprovação.\n\nIdentificação da peça *\nTAG\nJunta / área *\nDesenho\nRevisão do desenho\nMaterial *\nSelecione\nAço carbono\nAço\nAço inoxidável\nAlumínio\nBronze\nCompósitos\nDuplex\nFerro fundido\nInconel\nMonel\nOutro\nNão se aplica\nProcesso de fabricação *\nSelecione\nSoldado\nFundido\nForjado\nLaminado\nChapa\nTubo\nBarra\nUsinado\nCompósito\nOutro\nNão se aplica\nAcabamento superficial *\nSelecione\nComo soldado\nEsmerilhada\nUsinada\nEscovada\nJateada\nBruta de Fusão / Fundida\nBruta de Forjamento\nOutro\nNão se aplica\nAcoplante *\nSelecione\nÁgua\nMetilcelulose\nGel\nGel alta temperatura\nÓleo\nGraxa\nOutro\nNão se aplica\nEspessura nominal (mm) *\nDiâmetro externo (mm)\nTemperatura da peça (°C)\nNúmero do procedimento *\nRevisão do procedimento *\nNormas aplicáveis (uma por linha) *\nData do ensaio *\nBloco de calibração\nIdentificação do bloco\nMaterial\nBloco de referência\nIdentificação do bloco\nMaterial\nOutro bloco\nIdentificação do bloco\nMaterial\nAparelhos\nAdicionar · Aparelhos\nConfigurações de transdutor\nAdicionar · Configurações de transdutor\nSapatas e ajustes\nAdicionar · Sapatas e ajustes\nVoltar\nContinuar\nInício\nOSs\nInspeções\nRDOs\nSincronizar",
+  "campos": [
+    {
+      "type": "text",
+      "label": "Identificação da peça *",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 256
+    },
+    {
+      "type": "text",
+      "label": "TAG",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 256
+    },
+    {
+      "type": "text",
+      "label": "Junta / área *",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 256
+    },
+    {
+      "type": "text",
+      "label": "Desenho",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 256
+    },
+    {
+      "type": "text",
+      "label": "Revisão do desenho",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 256
+    },
+    {
+      "type": "select-one",
+      "label": "Material *\nSelecione\nAço carbono\nAço\nAço inoxidável\nAlumínio\nBronze\nCompósitos\nDuplex\nFerro fundido\nInconel\nMonel\nOutro\nNão se aplica",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Processo de fabricação *\nSelecione\nSoldado\nFundido\nForjado\nLaminado\nChapa\nTubo\nBarra\nUsinado\nCompósito\nOutro\nNão se aplica",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Acabamento superficial *\nSelecione\nComo soldado\nEsmerilhada\nUsinada\nEscovada\nJateada\nBruta de Fusão / Fundida\nBruta de Forjamento\nOutro\nNão se aplica",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Acoplante *\nSelecione\nÁgua\nMetilcelulose\nGel\nGel alta temperatura\nÓleo\nGraxa\nOutro\nNão se aplica",
+      "required": false
+    },
+    {
+      "type": "number",
+      "label": "Espessura nominal (mm) *",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "label": "Diâmetro externo (mm)",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 256
+    },
+    {
+      "type": "text",
+      "label": "Temperatura da peça (°C)",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 256
+    },
+    {
+      "type": "text",
+      "label": "Número do procedimento *",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 256
+    },
+    {
+      "type": "text",
+      "label": "Revisão do procedimento *",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 256
+    },
+    {
+      "type": "textarea",
+      "label": "Normas aplicáveis (uma por linha) *",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "Data do ensaio *",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "label": "Identificação do bloco",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 256
+    },
+    {
+      "type": "text",
+      "label": "Material",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 256
+    },
+    {
+      "type": "text",
+      "label": "Identificação do bloco",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 256
+    },
+    {
+      "type": "text",
+      "label": "Material",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 256
+    },
+    {
+      "type": "text",
+      "label": "Identificação do bloco",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 256
+    },
+    {
+      "type": "text",
+      "label": "Material",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 256
+    }
+  ],
+  "erros": []
+}

@@ -1,0 +1,36 @@
+{
+  "url": "https://portal-dev.inspemax.com/alterar-senha",
+  "texto": "Skip to content\nCUSTOMER PORTAL\n☰\nQR\nQA Runbox Cliente Um Ltda\nTO\nTestador Operator Cliente 1\nOperator\nMAIN\nDashboard\nRequest work order\n+\nMy requests\nMy work orders\n1\nNotifications\nADMINISTRATION\nMy company\nProviders\nDOCUMENTS\nReports & Daily reports\nSUPPORT\nChange password\nSupport tickets\nv0.0.287 · build 286\nChange password\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTO\nTestador Operator Cliente 1\nmarvmms+inspemax-c1op@gmail.com\nSign out\nNew work order\nACCOUNT SECURITY\nChange password\n\nUpdate your access credentials securely.\n\nProtect your account\nUse at least 8 characters.\nAfter the change, sign in again with your new password.\nCurrent password\nShow\nNew password\nShow\nUse at least 8 characters.\nConfirm new password\nShow\nChange password",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "password",
+      "name": "currentPassword",
+      "label": "Current password",
+      "placeholder": "",
+      "required": true,
+      "maxlength": -1
+    },
+    {
+      "type": "password",
+      "name": "newPassword",
+      "label": "New password",
+      "placeholder": "",
+      "required": true,
+      "maxlength": -1
+    },
+    {
+      "type": "password",
+      "name": "confirmPassword",
+      "label": "Confirm new password",
+      "placeholder": "",
+      "required": true,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

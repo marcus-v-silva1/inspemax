@@ -1,0 +1,14 @@
+{
+  "url": "https://field-dev.inspemax.com/tabs/inspections/d526a0a5-f3bc-48fe-b743-79fb604b906f",
+  "texto": "QA Runbox Prestadora Dois Ltda\nMT · INS-2026-0005-1\nPlanejamento incompleto\nVocê pode preencher e salvar o relatório, mas as ações de avanço dependem das pendências abaixo.\n• Espessura · Planejamento da prestadora\n• Referência normativa · Planejamento da prestadora\n• Equipamento da prestadora · Planejamento da prestadora\nETAPA 6 DE 8\nEvidências\nSalvo neste aparelho\nEvidências\n\nEnvie até 20 imagens, cada uma com no máximo 10 MB.\n\nCategoria da imagem\nAdicionar imagens\n2 de 20 imagens · máximo de 10 MB cada\nOS-15-foto3.png\nAguardando sincronização · 0.0 MB\nOS-15-foto2.png\nAguardando sincronização · 0.0 MB\nVoltar\nContinuar\nInício\nOSs\nInspeções\nRDOs\nSincronizar",
+  "campos": [
+    {
+      "type": "file",
+      "label": "Adicionar imagens\n2 de 20 imagens · máximo de 10 MB cada",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

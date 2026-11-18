@@ -1,0 +1,82 @@
+{
+  "url": "https://portal-dev.inspemax.com/solicitar-acesso",
+  "texto": "Pular para o conteúdo\nIdioma da interface\nPT-BR\nEN\nES\nSOLICITAÇÃO DE ACESSO\nSolicite acesso para uma empresa existente\n\nUse este fluxo quando sua empresa já aparece no contexto de uma prestadora, mas ainda não acessa o Portal do Cliente.\n\nA solicitação não altera o cadastro agora\n\nValidaremos a identidade e enviaremos as próximas instruções ao canal informado, sem revelar se há outro cadastro.\n\nDados da empresa\nRazão social *\nCNPJ *\nCódigo da prestadora (opcional)\nInforme somente se recebeu um código permanente da prestadora.\nResponsável pela solicitação\nNome completo *\nE-mail *\nTelefone (opcional)\nIdioma do portal *\nPortuguês (Brasil)\nEnglish\nEspañol\nEvidências e documentos\n\nSe a análise solicitar evidências, o envio será habilitado no link opaco entregue ao seu canal verificado.\n\nVerificação de segurança\n\nResolva a operação para confirmar que esta solicitação está sendo enviada por uma pessoa.\n\n7 + 6 = ?\nGerar outra pergunta\nAutorizo o tratamento destes dados para validação de identidade e contato sobre esta solicitação.\nEnviar solicitação",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "Idioma da interface\nPT-BR\nEN\nES",
+      "required": false
+    },
+    {
+      "type": "text",
+      "name": "companyName",
+      "label": "Razão social *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "identifier",
+      "label": "CNPJ *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": 18
+    },
+    {
+      "type": "text",
+      "name": "providerPermanentCode",
+      "label": "Código da prestadora (opcional)\nInforme somente se recebeu um código permanente da prestadora.",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "contactName",
+      "label": "Nome completo *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": -1
+    },
+    {
+      "type": "email",
+      "name": "email",
+      "label": "E-mail *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": -1
+    },
+    {
+      "type": "tel",
+      "name": "phone",
+      "label": "Telefone (opcional)",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "language",
+      "label": "Idioma do portal *\nPortuguês (Brasil)\nEnglish\nEspañol",
+      "required": false
+    },
+    {
+      "type": "number",
+      "name": "captchaAnswer",
+      "label": "7 + 6 = ?",
+      "placeholder": "",
+      "required": true,
+      "maxlength": -1
+    },
+    {
+      "type": "checkbox",
+      "name": "consent",
+      "label": "Autorizo o tratamento destes dados para validação de identidade e contato sobre esta solicitação.",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

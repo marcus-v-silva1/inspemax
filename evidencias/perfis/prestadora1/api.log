@@ -1,0 +1,14 @@
+POST 200 https://api-dev.inspemax.com/Auth/login req={"email":"marvmms+inspemax-p1@gmail.com","password":"***"} res={"tokens":{"token":"***
+POST 201 https://api-dev.inspemax.com/Invite req=------WebKitFormBoundaryHvrUofrnjPU3QNQW
+Content-Disposition: form-data; name="name"
+
+Testador RT Prestadora 1
+------WebKitFormBoundaryHvrUofrnjPU3QNQW
+Content-Disposition: form-data; name="email"
+
+marvmms+inspemax-p1rt@gmail.com
+------WebKitFormBoundaryHvrUofrnjPU3QNQW
+Content-Disposition: form-data; name="companyId"
+
+56a26379-e8c5-4eb5-98cb-d489c899f16e
+------WebKitFormBoundaryHvrUof res={"id":"f80b85d6-2d83-4c82-aa83-792be93d7190","email":"marvmms+inspemax-p1rt@gmail.com","name":"Testador RT Prestadora 1","birthDate":null,"inviteStatus":0,"roleCodes":["TECHNICAL_RESPONSIBLE"],"teamId":null,"teamName":null,"companyId":"56a26379-e8c5-4eb5-98cb-d489c899f16e","companyName":"QA Runbox Prestadora Um Ltda","createdAt":"2026-11-17T17:22:49.8064109Z","userImageUrl":null}

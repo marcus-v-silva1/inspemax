@@ -1,0 +1,5 @@
+POST 200 https://api-dev.inspemax.com/Auth/login req={"email":"marvmms+inspemax-p2@gmail.com","password":"***"} res={"tokens":{"token":"***
+PUT 200 https://api-dev.inspemax.com/User/me/language req={"uiLanguage":"pt-br"} res={"providerLanguage":"pt-br","uiLanguage":"pt-br","effectiveUiLanguage":"pt-br"}
+PUT 200 https://api-dev.inspemax.com/User/me/language req={"uiLanguage":"en"} res={"providerLanguage":"pt-br","uiLanguage":"en","effectiveUiLanguage":"en"}
+PUT 200 https://api-dev.inspemax.com/User/me/language req={"uiLanguage":"es"} res={"providerLanguage":"pt-br","uiLanguage":"es","effectiveUiLanguage":"es"}
+PUT 200 https://api-dev.inspemax.com/User/me/language req={"uiLanguage":"pt-br"} res={"providerLanguage":"pt-br","uiLanguage":"pt-br","effectiveUiLanguage":"pt-br"}

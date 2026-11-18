@@ -1,0 +1,15 @@
+{
+  "url": "https://app-dev.inspemax.com/ordens-servico/consultar",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipe\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n14\nTestador Prestadora Um\nNova Ordem\nFiltros e busca\nLimpar filtros\nOrdens de serviços (1)\nQA Runbox Cliente Dois Ltda\nVaso de pressão OS-08\nOS-2026-0003\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\n\nSelecione uma ordem de serviço para ver os detalhes",
+  "campos": [
+    {
+      "type": "text",
+      "name": "ion-input-0",
+      "label": null,
+      "placeholder": "Buscar",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

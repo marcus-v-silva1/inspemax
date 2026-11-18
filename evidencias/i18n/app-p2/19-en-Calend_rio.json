@@ -1,0 +1,19 @@
+{
+  "url": "https://app-dev.inspemax.com/calendary",
+  "texto": "Ir para o conteúdo principal\nDashboard\nService Orders Queue\nService Orders\nTasks\nCalendar\nClients\nUsers\nEquipment\nSupport Tickets\nAudit\nSettings\n🇺🇸\n12\nTestador Prestadora Dois\nCalendar\n\nYou have 10 tasks to complete\n\nNew Task\nNovember 2026\nToday\nSunday\nMonday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n1\n2\n3\n4\n5",
+  "campos": [
+    {
+      "type": "text",
+      "name": "ion-input-0",
+      "label": null,
+      "placeholder": "Search...",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": [
+    "http 500 GET https://api-dev.inspemax.com/Task?includeClosed=true&includeDeleted=false",
+    "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "console: Error loading tasks: {title: Unexpected server error, status: 500, code: undefined, detail: Ocorreu um erro inesperado., errors: undefined}"
+  ]
+}

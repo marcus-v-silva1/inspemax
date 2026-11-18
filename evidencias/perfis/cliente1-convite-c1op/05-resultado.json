@@ -1,0 +1,38 @@
+{
+  "url": "https://portal-dev.inspemax.com/usuarios",
+  "texto": "Skip to content\nCUSTOMER PORTAL\n☰\nQR\nQA Runbox Cliente Um Ltda\nTC\nTestador Cliente Um\nCustomer administrator\nMAIN\nDashboard\nRequest work order\n+\nMy requests\nMy work orders\n1\nNotifications\nADMINISTRATION\nMy company\nUsers\nAudit\nUnits / Plants\nProviders\nDOCUMENTS\nReports & Daily reports\nSUPPORT\nChange password\nSupport tickets\nv0.0.287 · build 286\nUsers\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Um\nmarvmms+inspemax-c1@gmail.com\nSign out\nNew work order\nTotal users\n2\nActive\n1\nPending invitations\n1\nAdministrators\n1\nUser invitations\n\nInvite people to the active company here. Company activation is a separate flow.\n\nView company activations\nUser management\nGlobal customer users. They are never deleted, only activated or deactivated.\nInvite user\nAll 2\nPending invitations 1\nInactive 1\nUSER\tPROFILE\tSTATUS\tLAST ACCESS\tACTIONS\n\nTC\nTestador Cliente Um\nmarvmms+inspemax-c1@gmail.com\n\tCustomer administrator\t\nActive\t—\t\nChange photo\n\n\nTO\nTestador Operator Cliente 1\nmarvmms+inspemax-c1op@gmail.com\n\t\nCustomer administrator\nOperator\nAuditor\n\t\nInvitation pending\nInvitation sent\nExpires at Nov 24, 2026, 02:27 PM\n\t—\t\nChange photo\nResend invitation\nRevoke invitation\nActivate",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "search",
+      "label": "Search user or email...",
+      "placeholder": "Search user or email...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "file",
+      "label": "Change photo",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": null,
+      "required": false
+    },
+    {
+      "type": "file",
+      "label": "Change photo",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

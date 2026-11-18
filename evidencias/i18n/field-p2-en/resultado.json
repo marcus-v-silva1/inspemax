@@ -1,0 +1,98 @@
+[
+ {
+  "sistema": "field",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Execução",
+  "tela": "Início",
+  "url": "https://field-dev.inspemax.com/tabs/home",
+  "linhasAvaliadas": 11,
+  "fora": 11,
+  "misto": 0,
+  "exemplos": [
+   "[en] FIELD INSPECTIONS",
+   "[en] Service orders",
+   "[en] Pending inspections",
+   "[en] In progress",
+   "[en] Sync status",
+   "[en] 0 pending changes",
+   "[en] Next jobs",
+   "[en] View"
+  ]
+ },
+ {
+  "sistema": "field",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Execução",
+  "tela": "OSs",
+  "url": "https://field-dev.inspemax.com/tabs/orders",
+  "linhasAvaliadas": 8,
+  "fora": 8,
+  "misto": 0,
+  "exemplos": [
+   "[en] My work orders",
+   "[en] Work assigned to you and your Teams",
+   "[en] Previous",
+   "[en] Planned",
+   "[en] 1 inspections",
+   "[en] 1 pending",
+   "[en] Home",
+   "[en] Inspections"
+  ]
+ },
+ {
+  "sistema": "field",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Execução",
+  "tela": "Inspeções",
+  "url": "https://field-dev.inspemax.com/tabs/inspections",
+  "linhasAvaliadas": 6,
+  "fora": 5,
+  "misto": 0,
+  "exemplos": [
+   "[en] Inspections",
+   "[en] Plan, execute and record evidence",
+   "[en] 2 pending items",
+   "[en] 3 pending items",
+   "[en] Home"
+  ]
+ },
+ {
+  "sistema": "field",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Execução",
+  "tela": "RDOs",
+  "url": "https://field-dev.inspemax.com/tabs/rdos",
+  "linhasAvaliadas": 3,
+  "fora": 3,
+  "misto": 0,
+  "exemplos": [
+   "[en] Daily Work Reports",
+   "[en] Home",
+   "[en] Inspections"
+  ]
+ },
+ {
+  "sistema": "field",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Execução",
+  "tela": "Sincronizar",
+  "url": "https://field-dev.inspemax.com/tabs/sync",
+  "linhasAvaliadas": 7,
+  "fora": 7,
+  "misto": 0,
+  "exemplos": [
+   "[en] CONTROL YOUR DATA",
+   "[en] You control when changes are sent",
+   "[en] 0 pending changes",
+   "[en] Data and forms",
+   "[en] No pending changes.",
+   "[en] Home",
+   "[en] Inspections"
+  ]
+ }
+]

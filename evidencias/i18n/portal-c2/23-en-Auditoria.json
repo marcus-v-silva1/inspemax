@@ -1,0 +1,33 @@
+{
+  "url": "https://portal-dev.inspemax.com/auditoria",
+  "texto": "Skip to content\nCUSTOMER PORTAL\n☰\nQR\nQA Runbox Cliente Dois Ltda\nTC\nTestador Cliente Dois\nCustomer administrator\nMAIN\nDashboard\nRequest work order\n+\nMy requests\nMy work orders\nNotifications\nADMINISTRATION\nMy company\nUsers\nAudit\nUnits / Plants\nProviders\nDOCUMENTS\nReports & Daily reports\nSUPPORT\nChange password\nSupport tickets\nv0.0.287 · build 286\nAudit\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nSign out\nNew work order\nEvents on page\n21\nAudit log\nEvents recorded in the customer operational context.\nAll\nAccess\nChanges\nSystem\nStart date\nEnd date\nClear filters\nDATE / TIME\tUSER\tACTION\tMODULE\tSOURCE\n18/11/2026 12:26\tSistema\tUpdated\tService Request\t200.228.88.115\n17/11/2026 13:31\tSistema\tUpdated\tInspection\t200.228.88.115\n17/11/2026 13:31\tSistema\tUpdated\tInspection\t200.228.88.115\n17/11/2026 13:29\tSistema\tUpdated\tInspection\t200.228.88.115\n17/11/2026 13:29\tSistema\tUpdated\tInspection\t200.228.88.115\n17/11/2026 13:29\tSistema\tUpdated\tInspection\t200.228.88.115\n17/11/2026 13:29\tSistema\tUpdated\tInspection\t200.228.88.115\n17/11/2026 13:29\tSistema\tUpdated\tInspection\t200.228.88.115\n17/11/2026 13:05\tSistema\tUpdated\tInspection\t200.228.88.115\n17/11/2026 13:04\tSistema\tUpdated\tInspection\t200.228.88.115\n17/11/2026 12:52\tSistema\tUpdated\tWork order\t200.228.88.115\n17/11/2026 12:52\tSistema\tWork order status changed\tWork order\tAPI\n17/11/2026 12:52\tSistema\tUpdated\tWork order\t200.228.88.115\n17/11/2026 12:52\tSistema\tWork order status changed\tWork order\tAPI\n17/11/2026 12:35\tSistema\tUpdated\tService Request\t200.228.88.115\nShowing 1–15 of 21\n← Previous\n1\n2\nNext →",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "search",
+      "label": "Search event, user or module...",
+      "placeholder": "Search event, user or module...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "Start date",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "End date",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

@@ -1,0 +1,13 @@
+POST 200 https://api-dev.inspemax.com/Auth/login req={"email":"marvmms+inspemax-p2@gmail.com","password":"***"} res={"tokens":{"token":"***
+POST 400 https://api-dev.inspemax.com/api/ServiceOrder req=------WebKitFormBoundaryGBAffIbScrWV1g38
+Content-Disposition: form-data; name="companyId"
+
+b07b8fb0-f4fe-4fc7-bf22-7cb74ca9e6bb
+------WebKitFormBoundaryGBAffIbScrWV1g38
+Content-Disposition: form-data; name="customerId"
+
+14ff675a-9598-4374-893f-50509a2d76ee
+------WebKitFormBoundaryGBAffIbScrWV1g38
+Content-Disposition: form-data; name="targetCustomerAddressId"
+
+0e7e3bf3-e502-463e-838a-f68 res={"type":"https://httpstatuses.com/400","title":"Invalid request","status":400,"instance":"/api/ServiceOrder","errors":{"DueDate":["A data de vencimento não pode estar no passado."],"Description":["The Description field is required.","A descrição é obrigatória."],"PlannedEndDate.Value":["A data de término prevista deve ser maior ou igual à data de início prevista."]},"traceId":"d868366cf5a842a0ba8e

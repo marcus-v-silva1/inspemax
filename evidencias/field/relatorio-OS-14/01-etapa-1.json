@@ -1,0 +1,21 @@
+{
+  "url": "https://field-dev.inspemax.com/tabs/inspections/dc42def0-df3d-4cea-b7cf-e4f84a311b82",
+  "texto": "QA Runbox Prestadora Um Ltda\nUT · INS-2026-0005-1\nPlanejamento incompleto\nVocê pode preencher e salvar o relatório, mas as ações de avanço dependem das pendências abaixo.\n• Espessura · Planejamento da prestadora\n• Referência normativa · Planejamento da prestadora\n• Equipamento da prestadora · Planejamento da prestadora\nETAPA 1 DE 8\nResumo\nSalvo neste aparelho\nUT\nTubulação OS-14\n\nConfira os dados essenciais e preencha o relatório técnico completo.\n\nStatus\nEm planejamento\nPlanejamento\n80%\n3 informações pendentes\nDados da OS e da inspeção\n\nDados do planejamento. O preenchimento do relatório permanece editável.\n\nOrdem de serviço\nOS-2026-0005\nInspeção\nINS-2026-0005-1\nCliente\nQA Runbox Cliente Avulso P1 Ltda\nCNPJ / Documento\n69120435000176\nContrato\n200\nObra / Projeto\n[QA Runbox] OS-14 · UT · cliente não cadastrado\nLocal / Endereço\nAv. de Teste, 200, Centro, Belém, PA\nComponente\nTubulação OS-14\nTAG\nTAG-OS-14\nDesenho\nISO-OS-14\nProcedimento / Revisão\n—\nInstrução de trabalho\n—\nNormas\n—\nInspetor designado\nTestador Prestadora Um\nMapa / plano de varredura\n\nEnvie as imagens do plano nesta primeira tela. Elas ficam separadas das fotos de ensaio.\n\nAdicionar imagens\n1 de 20 imagens · máximo de 10 MB cada\nOS-14-foto1.png\nAguardando sincronização\nLegenda\nMover para cima\nMover para baixo\nRemover\nVoltar\nContinuar\nInício\nOSs\nInspeções\nRDOs\nSincronizar",
+  "campos": [
+    {
+      "type": "file",
+      "label": "Adicionar imagens\n1 de 20 imagens · máximo de 10 MB cada",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "label": "Legenda",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 1000
+    }
+  ],
+  "erros": []
+}

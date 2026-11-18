@@ -1,0 +1,55 @@
+{
+  "url": "https://field-dev.inspemax.com/tabs/inspections/d526a0a5-f3bc-48fe-b743-79fb604b906f",
+  "texto": "QA Runbox Prestadora Dois Ltda\nMT · INS-2026-0005-1\nPlanejamento incompleto\nVocê pode preencher e salvar o relatório, mas as ações de avanço dependem das pendências abaixo.\n• Espessura · Planejamento da prestadora\n• Referência normativa · Planejamento da prestadora\n• Equipamento da prestadora · Planejamento da prestadora\nETAPA 7 DE 8\nRelatório\nSalvo neste aparelho\nRelatório técnico\n\nInforme responsáveis, conclusão e aprovação do relatório.\n\nResultado final\nSupervisor *\nInspetor do relatório\nQualificação do supervisor\nQualificação do inspetor\nRepresentante do cliente\nCargo do representante\nData de aprovação\nComentários da conclusão\nPreencha este texto em Português (Brasil). O conteúdo não será traduzido automaticamente.\nVoltar\nContinuar\nInício\nOSs\nInspeções\nRDOs\nSincronizar",
+  "campos": [
+    {
+      "type": "text",
+      "name": "ion-input-35",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-36",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-37",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-38",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "ion-input-39",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "name": "ion-textarea-3",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

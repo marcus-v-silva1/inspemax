@@ -1,0 +1,100 @@
+[
+ {
+  "tela": "portal-dashboard",
+  "url": "https://portal-dev.inspemax.com/dashboard",
+  "estouro": false,
+  "w": 412,
+  "scrollW": 412,
+  "fora": [
+   "🇧🇷 Português",
+   "BUTTON",
+   "svg",
+   "path",
+   "DIV"
+  ]
+ },
+ {
+  "tela": "portal-solicitar-os",
+  "url": "https://portal-dev.inspemax.com/solicitar-os",
+  "estouro": false,
+  "w": 412,
+  "scrollW": 412,
+  "fora": [
+   "🇧🇷 Português",
+   "BUTTON",
+   "svg",
+   "path",
+   "DIV"
+  ]
+ },
+ {
+  "tela": "portal-minhas-os",
+  "url": "https://portal-dev.inspemax.com/minhas-os",
+  "estouro": false,
+  "w": 412,
+  "scrollW": 412,
+  "fora": [
+   "🇧🇷 Português",
+   "BUTTON",
+   "svg",
+   "path",
+   "DIV"
+  ]
+ },
+ {
+  "tela": "portal-os",
+  "url": "https://portal-dev.inspemax.com/os",
+  "estouro": false,
+  "w": 412,
+  "scrollW": 412,
+  "fora": [
+   "🇧🇷 Português",
+   "BUTTON",
+   "svg",
+   "path",
+   "DIV"
+  ]
+ },
+ {
+  "tela": "portal-notificacoes",
+  "url": "https://portal-dev.inspemax.com/notificacoes",
+  "estouro": false,
+  "w": 412,
+  "scrollW": 412,
+  "fora": [
+   "🇧🇷 Português",
+   "BUTTON",
+   "svg",
+   "path",
+   "DIV"
+  ]
+ },
+ {
+  "tela": "portal-unidades-plantas",
+  "url": "https://portal-dev.inspemax.com/unidades-plantas",
+  "estouro": false,
+  "w": 412,
+  "scrollW": 412,
+  "fora": [
+   "🇧🇷 Português",
+   "BUTTON",
+   "svg",
+   "path",
+   "DIV"
+  ]
+ },
+ {
+  "tela": "portal-usuarios",
+  "url": "https://portal-dev.inspemax.com/usuarios",
+  "estouro": false,
+  "w": 412,
+  "scrollW": 412,
+  "fora": [
+   "🇧🇷 Português",
+   "BUTTON",
+   "svg",
+   "path",
+   "DIV"
+  ]
+ }
+]

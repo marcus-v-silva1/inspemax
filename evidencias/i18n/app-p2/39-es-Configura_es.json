@@ -1,0 +1,23 @@
+{
+  "url": "https://app-dev.inspemax.com/settings",
+  "texto": "Ir para o conteúdo principal\nPanel de Control\nCola de Órdenes\nÓrdenes de Servicio\nTareas\nCalendario\nClientes\nUsuarios\nEquipos\nTickets de Soporte\nAuditoría\nConfiguración\n🇪🇸\n12\nTestador Prestadora Dois\nVista consolidada\nGeneral\n\nConsulte las configuraciones vigentes de su Prestadora.\n\nEstas configuraciones son administradas por el equipo Inspemax en el Backoffice.\nPerfiles\n\nSolo lectura\n\nAdministrador de la Prestadora\n1 usuario(s) activo(s)\nActivo\nInspector\n0 usuario(s) activo(s)\nActivo\nAuditor\n0 usuario(s) activo(s)\nActivo\nGerente\n0 usuario(s) activo(s)\nActivo\nResponsable Técnico\n0 usuario(s) activo(s)\nActivo\nAsistente Operativo\n0 usuario(s) activo(s)\nActivo\nPlan\n\nSolo lectura\n\nPLAN CONTRATADO\nPlano Gratuito\nSITUACIÓN\nActivo\nLÍMITE DE USUARIOS\n1\nCONTRATO\n3\nTécnicas activas\n\nSolo lectura\n\nMT\nPartículas magnéticas\nPT\nLíquidos penetrantes\nUT\nUltrasonido\nIdiomas y sistemas de unidades\n\nSolo lectura\n\nIDIOMA DE LA PRESTADORA\nPortugués (Brasil)\nIDIOMAS DE INFORME\nPortugués (Brasil)\nIDIOMA PREDETERMINADO\nPortugués (Brasil)\nSISTEMAS DE UNIDADES\nSistema métrico\nSISTEMA PREDETERMINADO\nSistema métrico\nApp de Campo\n\nSolo lectura\n\nSITUACIÓN\nActivo\nSINCRONIZACIÓN\nHabilitado\nACCESO SIN CONEXIÓN\n7 día(s)\nSESIÓN LOCAL\nSesión persistente\nGEOLOCALIZACIÓN\nHabilitado\nEquipos\n\nSolo lectura\n\nMÓDULO\nDeshabilitado\nLIDERAZGO\nDeshabilitado\nPERFILES ELEGIBLES\nAdministrador de la Prestadora, Inspector, Gerente, Responsable Técnico\n0\nEquipos activos\n0\nMiembros\n0\nLíderes\n0\nSin líder\nGeneral\nProcedimientos\nInstrucciones de Trabajo\nMi Perfil\nEmpresa",
+  "campos": [
+    {
+      "type": "text",
+      "name": "ion-input-0",
+      "label": null,
+      "placeholder": "equipment.search.placeholder",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-1",
+      "label": null,
+      "placeholder": "equipment.search.placeholder",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

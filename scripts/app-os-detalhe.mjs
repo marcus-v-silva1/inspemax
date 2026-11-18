@@ -1,0 +1,21 @@
+// App: painel da OS (texto + botões) e o relatório da inspeção. Uso: node scripts/app-os-detalhe.mjs <n> <OS-2026-xxxx> <OS-yy>
+import { abrir, URLS } from './lib.mjs';
+import { loginApp } from './lib-app.mjs';
+const [n, os, ref] = process.argv.slice(2);
+const { page, snap, fim } = await abrir(`evidencias/os/${ref}-app-apos-campo`);
+await loginApp(page, snap, n);
+await page.goto(`${URLS.app}/ordens-servico/consultar`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(5000);
+await page.getByText(os).first().click(); await page.waitForTimeout(4000);
+const c = page.locator('ion-content').last();
+await snap('os');
+const t = (await c.innerText()).replace(/\s+/g, ' ');
+console.log('OS:', t.slice(t.lastIndexOf(os), t.lastIndexOf(os) + 1500));
+console.log('BOTOES:', JSON.stringify([...new Set((await c.locator('ion-button, button').allInnerTexts()).map(x => x.trim()).filter(Boolean))]));
+const rel = page.locator('[data-testid^="provider-inspection-report-"]').first();
+console.log('BOTAO INSPECAO:', (await rel.innerText().catch(() => '?')).trim());
+await rel.dispatchEvent('click'); await page.waitForTimeout(5000);
+await snap('relatorio');
+const r = (await page.locator('ion-modal').last().or(page.locator('ion-content').last()).last().innerText()).replace(/\s+/g, ' ');
+console.log('RELATORIO:', page.url(), r.slice(0, 2500));
+console.log('IMAGENS NA TELA:', await page.locator('ion-modal img, ion-content img').count());
+await fim();

@@ -1,0 +1,27 @@
+Total de notificações
+5
+Não lidas
+5
+Críticas
+1
+Central de Notificações
+Eventos operacionais e atualizações da sua prestadora.
+Todas
+Não lidas
+Críticas
+Marcar todas como lidas
+Solicitação rejeitada
+A prestadora atualizou a solicitação SOL-2026-0005: [QA Runbox] Solicitação extra só para testar anexos e limites; não faz parte das 15 OS.
+18/11/2026 10:29
+Ordem de serviço criada
+A OS OS-2026-0004 foi criada para acompanhamento.
+17/11/2026 12:31
+Solicitação aceita
+A solicitação SOL-2026-0004 foi aceita e convertida na OS OS-2026-0004.
+17/11/2026 12:31
+Ordem de serviço criada
+A OS OS-2026-0003 foi criada para acompanhamento.
+17/11/2026 12:31
+Solicitação aceita
+A solicitação SOL-2026-0003 foi aceita e convertida na OS OS-2026-0003.
+17/11/2026 12:31

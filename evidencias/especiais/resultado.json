@@ -1,0 +1,77 @@
+{
+ "protocolo": "SOL-2026-0006",
+ "valores": {
+  "tag": "TAG-Ç ã é ü ñ 🔧 \"aspas\" 'simples'",
+  "ativo": "Ativo <b>negrito</b> & <i>itálico</i> 😀",
+  "area": "Área <img src=x onerror=alert(2)> ✅",
+  "desc": "[QA Runbox] Especiais: <script>alert(1)</script> '; DROP TABLE os;-- ação ÇÃÕ ü 日本語 مرحبا \\n quebra\nlinha",
+  "norma": "ASME «V» – Art. 4 ° ±"
+ },
+ "telas": [
+  {
+   "tela": "Portal · revisão",
+   "textoLiteral": {
+    "tag": "igual",
+    "ativo": "igual",
+    "area": "não aparece",
+    "desc": "não aparece",
+    "norma": "igual"
+   },
+   "htmlRenderizado": {
+    "b": false,
+    "img": false,
+    "script": false
+   },
+   "emojiOk": true
+  },
+  {
+   "tela": "Portal · detalhe da solicitação",
+   "textoLiteral": {
+    "tag": "igual",
+    "ativo": "igual",
+    "area": "não aparece",
+    "desc": "igual",
+    "norma": "não aparece"
+   },
+   "htmlRenderizado": {
+    "b": false,
+    "img": false,
+    "script": false
+   },
+   "emojiOk": true
+  },
+  {
+   "tela": "App · fila (lista)",
+   "textoLiteral": {
+    "tag": "não aparece",
+    "ativo": "igual",
+    "area": "não aparece",
+    "desc": "não aparece",
+    "norma": "não aparece"
+   },
+   "htmlRenderizado": {
+    "b": false,
+    "img": false,
+    "script": false
+   },
+   "emojiOk": false
+  },
+  {
+   "tela": "App · fila (detalhe)",
+   "textoLiteral": {
+    "tag": "igual",
+    "ativo": "igual",
+    "area": "igual",
+    "desc": "igual",
+    "norma": "igual"
+   },
+   "htmlRenderizado": {
+    "b": false,
+    "img": false,
+    "script": false
+   },
+   "emojiOk": true
+  }
+ ],
+ "alertas": []
+}

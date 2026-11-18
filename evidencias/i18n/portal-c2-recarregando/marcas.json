@@ -1,0 +1,261 @@
+{
+ "pt": {
+  "Dashboard": [],
+  "Solicitar_OS": [],
+  "Minhas_solicita_es": [],
+  "Minhas_OS": [],
+  "Notifica_es": [],
+  "Minha_empresa": [],
+  "Usu_rios": [],
+  "Auditoria": [],
+  "Unidades": [],
+  "Prestadoras": [],
+  "Relat_rios": [],
+  "Alterar_senha": [],
+  "Contato": []
+ },
+ "en": {
+  "Dashboard": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Execução ativa",
+   "RELATÓRIOS AGUARDANDO DECISÃO",
+   "Ação do cliente necessária",
+   "Tags com inspeção",
+   "OS não finalizadas",
+   "Inspeções por técnica"
+  ],
+  "Solicitar_OS": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Identificação",
+   "Serviço NDT",
+   "Revisão",
+   "Identificação do ativo e local",
+   "Descrição do problema / motivo da inspeção *",
+   "Inspeção / verificação"
+  ],
+  "Minhas_solicita_es": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Aguardando informação (0)",
+   "Nova solicitação",
+   "PROTOCOLO\tATIVO\tTÉCNICAS\tIDIOMA E UNIDADES SOLICITADOS\tSTATUS\tDATA DESEJADA\tAÇÃO"
+  ],
+  "Minhas_OS": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "OPERAÇÃO E ACOMPANHAMENTO",
+   "Acompanhe o planejamento, a execução e os resultados das suas ordens de serviço.",
+   "ORDEM DE SERVIÇO"
+  ],
+  "Notifica_es": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Total de notificações",
+   "Não lidas",
+   "Central de Notificações",
+   "Eventos operacionais e atualizações da sua prestadora.",
+   "Solicitação rejeitada",
+   "Ordem de serviço criada",
+   "Solicitação aceita",
+   "Informações adicionais solicitadas"
+  ],
+  "Minha_empresa": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Identidade, acesso ao portal, vínculos com prestadoras e usuários são eixos independentes.",
+   "ACESSO DA ORGANIZAÇÃO",
+   "REVISÃO CADASTRAL",
+   "Pendente de confirmação",
+   "Vínculo: Ativo · Operação: Ativo",
+   "Ativações da empresa",
+   "Convites de ativação da empresa são diferentes de convites para novos usuários."
+  ],
+  "Usu_rios": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Aqui você convida pessoas para a empresa já ativa. A ativação da empresa é um fluxo separa",
+   "Ver ativações da empresa",
+   "Gestão de Usuários",
+   "Usuários globais do cliente. Nunca são excluídos, apenas ativados ou desativados.",
+   "USUÁRIO\tPERFIL\tSTATUS\tÚLTIMO ACESSO\tAÇÕES"
+  ],
+  "Auditoria": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Alterações",
+   "DATA / HORA\tUSUÁRIO\tAÇÃO\tMÓDULO\tORIGEM",
+   "17/11/2026 13:31\tSistema\tAtualizado\tInspeção\t200.228.88.115",
+   "17/11/2026 13:29\tSistema\tAtualizado\tInspeção\t200.228.88.115",
+   "17/11/2026 13:05\tSistema\tAtualizado\tInspeção\t200.228.88.115",
+   "17/11/2026 13:04\tSistema\tAtualizado\tInspeção\t200.228.88.115",
+   "17/11/2026 12:52\tSistema\tAtualizado\tOrdem de serviço\t200.228.88.115",
+   "17/11/2026 12:52\tSistema\tStatus da OS alterado\tOrdem de serviço\tAPI"
+  ],
+  "Unidades": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Cadastro integrado à API: unidades nunca são excluídas, apenas inativadas.",
+   "CÓDIGO\tUNIDADE / PLANTA\tCONTATO\tSTATUS\tCIDADE/UF\tAÇÕES"
+  ],
+  "Prestadoras": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Vínculos globais do cliente, independentes da prestadora selecionada na sessão."
+  ],
+  "Relat_rios": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Aguardando aprovação",
+   "Situação"
+  ],
+  "Alterar_senha": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "SEGURANÇA DA CONTA",
+   "Atualize sua credencial de acesso com segurança.",
+   "Após a alteração, você entrará novamente com a nova senha."
+  ],
+  "Contato": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Sugestão"
+  ]
+ },
+ "es": {
+  "Dashboard": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Execução ativa",
+   "RELATÓRIOS AGUARDANDO DECISÃO",
+   "Ação do cliente necessária",
+   "Tags com inspeção",
+   "OS não finalizadas",
+   "Inspeções por técnica"
+  ],
+  "Solicitar_OS": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Identificação",
+   "Serviço NDT",
+   "Revisão",
+   "Identificação do ativo e local",
+   "Descrição do problema / motivo da inspeção *",
+   "Inspeção / verificação"
+  ],
+  "Minhas_solicita_es": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Aguardando informação (0)",
+   "Nova solicitação",
+   "PROTOCOLO\tATIVO\tTÉCNICAS\tIDIOMA E UNIDADES SOLICITADOS\tSTATUS\tDATA DESEJADA\tAÇÃO"
+  ],
+  "Minhas_OS": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "OPERAÇÃO E ACOMPANHAMENTO",
+   "Acompanhe o planejamento, a execução e os resultados das suas ordens de serviço.",
+   "ORDEM DE SERVIÇO"
+  ],
+  "Notifica_es": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Total de notificações",
+   "Não lidas",
+   "Central de Notificações",
+   "Eventos operacionais e atualizações da sua prestadora.",
+   "Solicitação rejeitada",
+   "Ordem de serviço criada",
+   "Solicitação aceita",
+   "Informações adicionais solicitadas"
+  ],
+  "Minha_empresa": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Identidade, acesso ao portal, vínculos com prestadoras e usuários são eixos independentes.",
+   "ACESSO DA ORGANIZAÇÃO",
+   "REVISÃO CADASTRAL",
+   "Pendente de confirmação",
+   "Vínculo: Ativo · Operação: Ativo",
+   "Ativações da empresa",
+   "Convites de ativação da empresa são diferentes de convites para novos usuários."
+  ],
+  "Usu_rios": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Aqui você convida pessoas para a empresa já ativa. A ativação da empresa é um fluxo separa",
+   "Ver ativações da empresa",
+   "Gestão de Usuários",
+   "Usuários globais do cliente. Nunca são excluídos, apenas ativados ou desativados.",
+   "USUÁRIO\tPERFIL\tSTATUS\tÚLTIMO ACESSO\tAÇÕES"
+  ],
+  "Auditoria": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Alterações",
+   "DATA / HORA\tUSUÁRIO\tAÇÃO\tMÓDULO\tORIGEM",
+   "17/11/2026 13:31\tSistema\tAtualizado\tInspeção\t200.228.88.115",
+   "17/11/2026 13:29\tSistema\tAtualizado\tInspeção\t200.228.88.115",
+   "17/11/2026 13:05\tSistema\tAtualizado\tInspeção\t200.228.88.115",
+   "17/11/2026 13:04\tSistema\tAtualizado\tInspeção\t200.228.88.115",
+   "17/11/2026 12:52\tSistema\tAtualizado\tOrdem de serviço\t200.228.88.115",
+   "17/11/2026 12:52\tSistema\tStatus da OS alterado\tOrdem de serviço\tAPI"
+  ],
+  "Unidades": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Cadastro integrado à API: unidades nunca são excluídas, apenas inativadas.",
+   "CÓDIGO\tUNIDADE / PLANTA\tCONTATO\tSTATUS\tCIDADE/UF\tAÇÕES"
+  ],
+  "Prestadoras": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Vínculos globais do cliente, independentes da prestadora selecionada na sessão."
+  ],
+  "Relat_rios": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Aguardando aprovação",
+   "Situação"
+  ],
+  "Alterar_senha": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "SEGURANÇA DA CONTA",
+   "Atualize sua credencial de acesso com segurança.",
+   "Após a alteração, você entrará novamente com a nova senha."
+  ],
+  "Contato": [
+   "Minhas Solicitações",
+   "Notificações",
+   "ADMINISTRAÇÃO",
+   "Sugestão"
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://field-dev.inspemax.com/login",
+  "texto": "QA Runbox Prestadora Um Ltda\nInspemax\nField Service\nINSPEÇÕES EM CAMPO\nEntrar\nE-mail\nSenha\nEntrar\nDispositivo principal\nEste usuário já possui outro dispositivo vinculado. Ao continuar, este aparelho será o principal e o anterior será desconectado. As pendências do aparelho anterior serão preservadas e bloqueadas para recuperação.\nCANCELAR\nVINCULAR ESTE DISPOSITIVO",
+  "campos": [
+    {
+      "type": "email",
+      "name": "ion-input-0",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "password",
+      "name": "ion-input-1",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

@@ -1,0 +1,27 @@
+{
+  "url": "https://app-dev.inspemax.com/tickets",
+  "texto": "Ir para o conteúdo principal\nDashboard\nService Orders Queue\nService Orders\nTasks\nCalendar\nClients\nUsers\nEquipment\nSupport Tickets\nAudit\nSettings\n🇺🇸\n12\nTestador Prestadora Dois\nINSPEMAX\nSupport Tickets\n\nSend a support request to the Inspemax team.\n\n＋ Request Support\nStatus\nAll\nOpen\nIn progress\nWaiting for requester\nResolved\nClosed\nCanceled\nCategory\nAll\nTechnical issue\nQuestion\nAccess\nBilling\nSuggestion\nOther\nPriority\nAll\nLow\nNormal\nHigh\nUrgent\nRead state\nAll\nUnread\nRead\nNo tickets found.\nSelect a ticket to view its details.",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "Status\nAll\nOpen\nIn progress\nWaiting for requester\nResolved\nClosed\nCanceled",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Category\nAll\nTechnical issue\nQuestion\nAccess\nBilling\nSuggestion\nOther",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Priority\nAll\nLow\nNormal\nHigh\nUrgent",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Read state\nAll\nUnread\nRead",
+      "required": false
+    }
+  ],
+  "erros": []
+}

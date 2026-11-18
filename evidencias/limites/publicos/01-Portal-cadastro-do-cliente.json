@@ -1,0 +1,53 @@
+{
+  "url": "https://portal-dev.inspemax.com/signup",
+  "texto": "Portal do Cliente\nCADASTRO SEGURO\nCOMECE AGORA\nSua operação de inspeção em um só lugar.\n\nCadastre sua empresa para organizar solicitações, acompanhar ordens de serviço e acessar relatórios técnicos com segurança.\n\n01\nAcompanhe solicitações e ordens em tempo real.\n02\nCentralize relatórios e documentos técnicos.\n03\nGerencie unidades e usuários da sua empresa.\nINSPEMAX\nSolicitar acesso ao Portal\n\nInforme os dados da sua empresa e do administrador primário. O código da prestadora é opcional.\n\nRazão social da empresa *\nCNPJ *\nNome do administrador *\nE-mail do administrador *\nIdioma do portal *\nPortuguês (Brasil)\nEnglish\nEspañol\nCódigo da prestadora (opcional)\nSolicitar acesso\nJá tem acesso? Faça login\nA empresa já existe em uma prestadora? Solicitar acesso\nv0.0.287 · build 286 · 16/11/2026",
+  "campos": [
+    {
+      "type": "text",
+      "name": "customerName",
+      "label": "Razão social da empresa *",
+      "placeholder": "Razão social da empresa",
+      "required": true,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "cnpj",
+      "label": "CNPJ *",
+      "placeholder": "00.000.000/0000-00",
+      "required": true,
+      "maxlength": 18
+    },
+    {
+      "type": "text",
+      "name": "administratorName",
+      "label": "Nome do administrador *",
+      "placeholder": "Nome do administrador",
+      "required": true,
+      "maxlength": -1
+    },
+    {
+      "type": "email",
+      "name": "administratorEmail",
+      "label": "E-mail do administrador *",
+      "placeholder": "admin@example.com",
+      "required": true,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "language",
+      "label": "Idioma do portal *",
+      "required": false
+    },
+    {
+      "type": "text",
+      "name": "providerPermanentCode",
+      "label": "Código da prestadora (opcional)",
+      "placeholder": "INSP-0001",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

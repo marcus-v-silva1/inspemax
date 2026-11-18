@@ -1,0 +1,50 @@
+[
+ {
+  "t": "☰",
+  "h": null
+ },
+ {
+  "t": "✕",
+  "h": null
+ },
+ {
+  "t": "Dashboard",
+  "h": "/dashboard"
+ },
+ {
+  "t": "Request work order\n+",
+  "h": "/solicitar-os"
+ },
+ {
+  "t": "My requests",
+  "h": "/minhas-os"
+ },
+ {
+  "t": "My work orders\n1",
+  "h": "/os"
+ },
+ {
+  "t": "Notifications",
+  "h": "/notificacoes"
+ },
+ {
+  "t": "My company",
+  "h": "/empresa"
+ },
+ {
+  "t": "Providers",
+  "h": "/prestadoras"
+ },
+ {
+  "t": "Reports & Daily reports",
+  "h": "/relatorios"
+ },
+ {
+  "t": "Change password",
+  "h": "/alterar-senha"
+ },
+ {
+  "t": "Support tickets",
+  "h": "/contato"
+ }
+]

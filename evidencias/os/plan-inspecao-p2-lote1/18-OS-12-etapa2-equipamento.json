@@ -1,0 +1,55 @@
+{
+  "url": "https://app-dev.inspemax.com/ordens-servico/consultar",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n8\nTestador Prestadora Dois\nNova Ordem\nFiltros e busca\nOrdens de serviços (4)\nQA Runbox Cliente Dois Ltda\nVaso de pressão OS-12\nOS-2026-0004\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\nQA Runbox Cliente Dois Ltda\nVaso de pressão OS-11\nOS-2026-0003\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\nQA Runbox Cliente Um Ltda\nVaso de pressão OS-06\nOS-2026-0002\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\nQA Runbox Cliente Um Ltda\nVaso de pressão OS-05\nOS-2026-0001\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\nOS-2026-0004\nJORNADA DA OS\nPronta para executar\n43%\nRESPONSÁVEL ATUAL\nTestador Prestadora Dois\nPRAZO\n14/12/2026\nPRINCIPAL PENDÊNCIA\nInspeção ainda está ativa\nPRÓXIMA MELHOR AÇÃO\nIniciar OS\nPendências para avançar o fluxo\nInspeção ainda está ativa\nHistórico do ciclo de vida\nEm planejamento → Planejada\nRecálculo automático do planejamento\n11/17/26, 12:54 PM\nmarvmms+inspemax-p2@gmail.com · API\nCriação → Em planejamento\nCriação\n11/17/26, 12:31 PM\nmarvmms+inspemax-p2@gmail.com · API\nCliente\nQA Runbox Cliente Dois Ltda\nIdioma do relatório\nPortuguês (Brasil)\nSistema de unidades\nSistema métrico\nData Limite\n14/12/2026 21:00\nData Início Prevista\n17/11/2026\nData Término Prevista\n17/11/2026\nTurno\nDiurno\nHospedagem\nSim\nMobilização\nVeículo próprio\nTipo\nInspeção / Verificação\nNúmero de Inspeção\n1\nProjeto\nVaso de pressão OS-12\nOrigem da OS\nSolicitação do cliente\nSOL-2026-0004\nSolicitante\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nIdioma solicitado\nPortuguês (Brasil)\nSistema solicitado\nSistema métrico\nEnviada em\n17/11/2026 12:14\nUnidade\nQA-C2-U1 · Planta QA Cliente 2\nTécnicas END\nMT\nObservações\n[QA Runbox] OS-12 · MT · Cliente 2 → Prestadora 2. Inspeção de solda circunferencial.\nResponsável\nResponsável (ID: Testador Prestadora Dois)\n\nCargo não disponível\n\nStatus\nPlanejada\nPrioridade\nDescrição\n\n[QA Runbox] OS-12 · MT · Cliente 2 → Prestadora 2. Inspeção de solda circunferencial.\n\nInformações Técnicas\nNúmero do Desenho Isométrico\n\nISO-OS-12\n\nNúmero WPS/EPS\n\nWPS-QA-OS-12\n\nTAG\n\nTAG-OS-12\n\nComponente\n\nÁrea de testes QA\n\nInspeção (1)\nNova Inspeção\nRDO (0)\nNovo RDO\nQA Runbox Cliente Dois Ltda\nOS-2026-0004\n7\n\nPreencha as etapas abaixo para cadastrar a inspeção.\n\n1\nTipo de Ensaio\n2\nEquipamento\n3\nTipo de Teste e Escopo\n4\nInstruções de Trabalho\nTipos de Ensaio\nUltrassom (UT)\nPartículas Magnéticas (MT)\nLíquido Penetrante (PT)\nComponente / Material\nData de início *\nComponente *\nTAG/ID\nTipo de Material *\nEspessura (mm) *\nEquipamentos\nNovo Equipamento\nNenhum equipamento encontrado\nTipo de Teste\nEscopo\nDetalhes Técnicos\nNúmero do Desenho Isométrico\nNúmero WPS/EPS\nInstruções de Trabalho\nProcedimento Normativo\nNorma de Fabricação\nVoltar\nPróximo",
+  "campos": [
+    {
+      "type": "date",
+      "name": "ion-input-0",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-1",
+      "label": null,
+      "placeholder": "Ex: Tubo de aço inoxidável",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-2",
+      "label": null,
+      "placeholder": "Ex: TAG-001",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-3",
+      "label": null,
+      "placeholder": "Ex: 12.7 mm",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-4",
+      "label": null,
+      "placeholder": "Ex: ISO-2023-005",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-5",
+      "label": null,
+      "placeholder": "Ex: WPS-UT-001",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

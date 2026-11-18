@@ -1,0 +1,19 @@
+{
+  "url": "https://portal-dev.inspemax.com/os",
+  "texto": "Pular para o conteúdo\nPORTAL DO CLIENTE\n☰\nQR\nQA Runbox Cliente Um Ltda\nTO\nTestador Operator Cliente 1\nOperador\nPRINCIPAL\nDashboard\nSolicitar OS\n+\nMinhas Solicitações\nMinhas OS\n1\nNotificações\nADMINISTRAÇÃO\nMinha empresa\nPrestadoras\nDOCUMENTOS\nRelatórios & RDO\nSUPORTE\nAlterar senha\nTickets de Suporte\nv0.0.287 · build 286\nMinhas OS\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTO\nTestador Operator Cliente 1\nmarvmms+inspemax-c1op@gmail.com\nSair\nNova OS\nOPERAÇÃO E ACOMPANHAMENTO\nMinhas OS\n\nAcompanhe o planejamento, a execução e os resultados das suas ordens de serviço.\n\nAtualizar\nEm andamento\n1\nConcluídas\n0\nPlanejadas\n1\nTotal de OS\n2\nTodas\n2\nPendentes/planejadas\n1\nEm andamento\n1\nConcluídas\n0\n2 ordem(ns) encontrada(s)\nORDEM DE SERVIÇO\nOS-2026-0002\nPlanejada\nTAG-OS-03\nVaso de pressão OS-03\nUnidade\nPlanta QA Cliente 1\nTécnicas\nÁrea de testes QA\nInício planejado\n2026-11-18T00:00:00Z\nVer detalhes\nORDEM DE SERVIÇO\nOS-2026-0001\nEm andamento\nTAG-OS-02\nVaso de pressão OS-02\nUnidade\nPlanta QA Cliente 1\nTécnicas\nÁrea de testes QA\nInício planejado\n2026-11-18T00:00:00Z\nVer detalhes",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "search",
+      "label": "Buscar OS, ativo ou unidade...",
+      "placeholder": "Buscar OS, ativo ou unidade...",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

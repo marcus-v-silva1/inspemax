@@ -1,0 +1,24 @@
+Total notifications
+4
+Unread
+4
+Critical
+0
+Notification center
+Operational events and updates from your provider.
+All
+Unread
+Critical
+Mark all as read
+Ordem de serviço criada
+A OS OS-2026-0002 foi criada para acompanhamento.
+17/11/2026 12:31
+Solicitação aceita
+A solicitação SOL-2026-0002 foi aceita e convertida na OS OS-2026-0002.
+17/11/2026 12:31
+Ordem de serviço criada
+A OS OS-2026-0001 foi criada para acompanhamento.
+17/11/2026 12:30
+Solicitação aceita
+A solicitação SOL-2026-0001 foi aceita e convertida na OS OS-2026-0001.
+17/11/2026 12:30

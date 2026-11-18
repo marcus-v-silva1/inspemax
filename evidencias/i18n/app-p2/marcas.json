@@ -1,0 +1,53 @@
+{
+ "pt": {
+  "Dashboard": [],
+  "Fila_de_OS": [],
+  "Ordens_de_Servi_o": [],
+  "Tarefas": [],
+  "Calend_rio": [],
+  "Clientes": [],
+  "Usu_rios": [],
+  "Equipe": [],
+  "Equipamentos": [],
+  "Tickets": [],
+  "Auditoria": [],
+  "Configura_es": [],
+  "Notifica_es": []
+ },
+ "en": {
+  "Dashboard": [],
+  "Fila_de_OS": [],
+  "Ordens_de_Servi_o": [],
+  "Tarefas": [],
+  "Calend_rio": [],
+  "Clientes": [],
+  "Usu_rios": [],
+  "Equipe": [],
+  "Equipamentos": [],
+  "Tickets": [],
+  "Auditoria": [],
+  "Configura_es": [],
+  "Notifica_es": [
+   "Nova solicitação de OS",
+   "Nova inspeção atribuída"
+  ]
+ },
+ "es": {
+  "Dashboard": [],
+  "Fila_de_OS": [],
+  "Ordens_de_Servi_o": [],
+  "Tarefas": [],
+  "Calend_rio": [],
+  "Clientes": [],
+  "Usu_rios": [],
+  "Equipe": [],
+  "Equipamentos": [],
+  "Tickets": [],
+  "Auditoria": [],
+  "Configura_es": [],
+  "Notifica_es": [
+   "Nova solicitação de OS",
+   "Nova inspeção atribuída"
+  ]
+ }
+}

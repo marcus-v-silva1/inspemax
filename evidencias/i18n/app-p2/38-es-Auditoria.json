@@ -1,0 +1,31 @@
+{
+  "url": "https://app-dev.inspemax.com/auditoria",
+  "texto": "Ir para o conteúdo principal\nPanel de Control\nCola de Órdenes\nÓrdenes de Servicio\nTareas\nCalendario\nClientes\nUsuarios\nEquipos\nTickets de Soporte\nAuditoría\nConfiguración\n🇪🇸\n12\nTestador Prestadora Dois\nLog de auditoría\nExportar CSV\nFiltrar\nLimpiar Filtros\nFecha/hora\nUsuario\nIP\nAcción\nResultado\n18-11-2026,\n12:59:52\nTestador Prestadora Dois\n\nmarvmms+inspemax-p2@gmail.com\n\n200.228.88.115\nSolicitud HTTP\nFalló\n18-11-2026,\n12:59:48\nTestador Prestadora Dois\n\nmarvmms+inspemax-p2@gmail.com\n\n200.228.88.115\nSolicitud HTTP\nFalló\n18-11-2026,\n12:59:31\nTestador Prestadora Dois\n\nmarvmms+inspemax-p2@gmail.com\n\n200.228.88.115\nUsuario\nÉxito\n18-11-2026,\n12:58:45\nTestador Prestadora Dois\n\nmarvmms+inspemax-p2@gmail.com\n\n200.228.88.115\nSolicitud HTTP\nFalló\n18-11-2026,\n12:58:41\nTestador Prestadora Dois\n\nmarvmms+inspemax-p2@gmail.com\n\n200.228.88.115\nSolicitud HTTP\nFalló\n18-11-2026,\n12:58:24\nTestador Prestadora Dois\n\nmarvmms+inspemax-p2@gmail.com\n\n200.228.88.115\nUsuario\nÉxito\n18-11-2026,\n12:57:37\nTestador Prestadora Dois\n\nmarvmms+inspemax-p2@gmail.com\n\n200.228.88.115\nSolicitud HTTP\nFalló\n18-11-2026,\n12:57:33\nTestador Prestadora Dois\n\nmarvmms+inspemax-p2@gmail.com\n\n200.228.88.115\nSolicitud HTTP\nFalló\n18-11-2026,\n12:57:16\nTestador Prestadora Dois\n\nmarvmms+inspemax-p2@gmail.com\n\n200.228.88.115\nUsuario\nÉxito\n18-11-2026,\n12:57:04\nTestador Prestadora Dois\n\nmarvmms+inspemax-p2@gmail.com\n\n200.228.88.115\nAutenticación\nÉxito\n\nMostrando 1–10 de 36 elementos\n\n1\n2\n3\n4",
+  "campos": [
+    {
+      "type": "search",
+      "name": "ion-searchbar-0",
+      "label": "search text",
+      "placeholder": "Buscar acción...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "ion-input-0",
+      "label": null,
+      "placeholder": "Fecha inicial",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "ion-input-1",
+      "label": null,
+      "placeholder": "Fecha final",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

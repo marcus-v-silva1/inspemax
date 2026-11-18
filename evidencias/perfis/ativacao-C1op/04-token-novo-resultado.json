@@ -1,0 +1,37 @@
+{
+  "url": "https://portal-dev.inspemax.com/login?conviteAtivado=1",
+  "texto": "Portal do Cliente\nACESSO SEGURO AO PORTAL DO CLIENTE\nPLATAFORMA OPERACIONAL\nControle ordens, laudos e auditoria em um único fluxo.\n\nUma área centralizada para acompanhar solicitações de OS, documentos técnicos e notificações em tempo real.\n\nStatus da operação\nOnline\n18\nOS ativas\n06\nLaudos pendentes\n03\nAlertas críticos\nAMBIENTE DE DESENVOLVIMENTO\nEntrar no portal\n\nInforme as credenciais do seu usuário do Portal do Cliente.\n\nConvite aceito. Entre com a senha cadastrada.\nE-MAIL\nSENHA\nAcessar portal\nEsqueci minha senha\nSua empresa ainda não tem acesso? Solicite o cadastro\nA empresa já existe em uma prestadora? Solicitar acesso\nv0.0.287 · build 286 · 16/11/2026\nAPI v0.0.1211 · build 1211",
+  "campos": [
+    {
+      "type": "password",
+      "name": "password",
+      "label": "Nova senha *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": 128
+    },
+    {
+      "type": "password",
+      "name": "confirmPassword",
+      "label": "Confirmar senha *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": -1
+    },
+    {
+      "type": "email",
+      "label": "E-MAIL",
+      "placeholder": "exemplo@empresa.com",
+      "required": true,
+      "maxlength": -1
+    },
+    {
+      "type": "password",
+      "label": "SENHA",
+      "placeholder": "Digite sua senha",
+      "required": true,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

@@ -1,0 +1,15 @@
+{
+  "url": "https://portal-dev.inspemax.com/forgot-password",
+  "texto": "RECUPERAR ACESSO\nEsqueceu sua senha?\n\nInforme seu e-mail e enviaremos as instruções para redefinir sua senha.\n\nE-MAIL\nEnviando...\n← Voltar ao login",
+  "campos": [
+    {
+      "type": "email",
+      "name": "email",
+      "label": "E-MAIL",
+      "placeholder": "seuemail@empresa.com",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

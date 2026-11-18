@@ -1,0 +1,520 @@
+[
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Acompanhamento",
+  "tela": "Dashboard",
+  "url": "https://app-dev.inspemax.com/dashboard",
+  "linhasAvaliadas": 49,
+  "fora": 4,
+  "misto": 1,
+  "exemplos": [
+   "[en] Dashboard",
+   "[en] OS por Status",
+   "[en] Distribuição por status",
+   "[en] OS\tCLIENTE\tSTATUS\tPRIORIDADE\tVENCIMENTO"
+  ]
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Tratamento",
+  "tela": "Fila de OS",
+  "url": "https://app-dev.inspemax.com/solicitacoes-os",
+  "linhasAvaliadas": 22,
+  "fora": 1,
+  "misto": 1,
+  "exemplos": [
+   "[en] Dashboard"
+  ]
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Planejamento",
+  "tela": "Ordens de Serviço",
+  "url": "https://app-dev.inspemax.com/ordens-servico/consultar",
+  "linhasAvaliadas": 16,
+  "fora": 1,
+  "misto": 1,
+  "exemplos": [
+   "[en] Dashboard"
+  ]
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Planejamento",
+  "tela": "Tarefas",
+  "url": "https://app-dev.inspemax.com/kanban",
+  "linhasAvaliadas": 15,
+  "fora": 1,
+  "misto": 1,
+  "exemplos": [
+   "[en] Dashboard"
+  ]
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Planejamento",
+  "tela": "Calendário",
+  "url": "https://app-dev.inspemax.com/calendary",
+  "linhasAvaliadas": 12,
+  "fora": 1,
+  "misto": 1,
+  "exemplos": [
+   "[en] Dashboard"
+  ]
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Cadastros",
+  "tela": "Clientes",
+  "url": "https://app-dev.inspemax.com/clientes",
+  "linhasAvaliadas": 22,
+  "fora": 1,
+  "misto": 1,
+  "exemplos": [
+   "[en] Dashboard"
+  ]
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Administração",
+  "tela": "Usuários",
+  "url": "https://app-dev.inspemax.com/users",
+  "linhasAvaliadas": 13,
+  "fora": 1,
+  "misto": 1,
+  "exemplos": [
+   "[en] Dashboard"
+  ]
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Administração",
+  "tela": "Equipe",
+  "url": "https://app-dev.inspemax.com/gestao-equipes/consultar",
+  "linhasAvaliadas": 10,
+  "fora": 1,
+  "misto": 1,
+  "exemplos": [
+   "[en] Dashboard"
+  ]
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Cadastros",
+  "tela": "Equipamentos",
+  "url": "https://app-dev.inspemax.com/equipamentos",
+  "linhasAvaliadas": 12,
+  "fora": 1,
+  "misto": 1,
+  "exemplos": [
+   "[en] Dashboard"
+  ]
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Suporte",
+  "tela": "Tickets",
+  "url": "https://app-dev.inspemax.com/tickets",
+  "linhasAvaliadas": 16,
+  "fora": 2,
+  "misto": 2,
+  "exemplos": [
+   "[en] Dashboard",
+   "[en] Status"
+  ]
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Administração",
+  "tela": "Auditoria",
+  "url": "https://app-dev.inspemax.com/auditoria",
+  "linhasAvaliadas": 13,
+  "fora": 3,
+  "misto": 1,
+  "exemplos": [
+   "[en] Dashboard",
+   "[en] Service Request",
+   "[en] Portal Provider Selection"
+  ]
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Administração",
+  "tela": "Configurações",
+  "url": "https://app-dev.inspemax.com/settings",
+  "linhasAvaliadas": 20,
+  "fora": 2,
+  "misto": 1,
+  "exemplos": [
+   "[en] Dashboard",
+   "[es] IDIOMA PADRÃO"
+  ]
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Notificações",
+  "tela": "Notificações",
+  "url": "https://app-dev.inspemax.com/notificacoes",
+  "linhasAvaliadas": 15,
+  "fora": 2,
+  "misto": 1,
+  "exemplos": [
+   "[en] Dashboard",
+   "[es] Marcar Todas Como Lidas"
+  ]
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "en",
+  "topico": "Acompanhamento",
+  "tela": "Dashboard",
+  "url": "https://app-dev.inspemax.com/dashboard",
+  "linhasAvaliadas": 46,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "en",
+  "topico": "Tratamento",
+  "tela": "Fila de OS",
+  "url": "https://app-dev.inspemax.com/solicitacoes-os",
+  "linhasAvaliadas": 20,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "en",
+  "topico": "Planejamento",
+  "tela": "Ordens de Serviço",
+  "url": "https://app-dev.inspemax.com/ordens-servico/consultar",
+  "linhasAvaliadas": 15,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "en",
+  "topico": "Planejamento",
+  "tela": "Tarefas",
+  "url": "https://app-dev.inspemax.com/kanban",
+  "linhasAvaliadas": 11,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "en",
+  "topico": "Planejamento",
+  "tela": "Calendário",
+  "url": "https://app-dev.inspemax.com/calendary",
+  "linhasAvaliadas": 9,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "en",
+  "topico": "Cadastros",
+  "tela": "Clientes",
+  "url": "https://app-dev.inspemax.com/clientes",
+  "linhasAvaliadas": 30,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "en",
+  "topico": "Administração",
+  "tela": "Usuários",
+  "url": "https://app-dev.inspemax.com/users",
+  "linhasAvaliadas": 12,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "en",
+  "topico": "Administração",
+  "tela": "Equipe",
+  "url": "https://app-dev.inspemax.com/gestao-equipes/consultar",
+  "linhasAvaliadas": 9,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "en",
+  "topico": "Cadastros",
+  "tela": "Equipamentos",
+  "url": "https://app-dev.inspemax.com/equipamentos",
+  "linhasAvaliadas": 11,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "en",
+  "topico": "Suporte",
+  "tela": "Tickets",
+  "url": "https://app-dev.inspemax.com/tickets",
+  "linhasAvaliadas": 19,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "en",
+  "topico": "Administração",
+  "tela": "Auditoria",
+  "url": "https://app-dev.inspemax.com/auditoria",
+  "linhasAvaliadas": 14,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "en",
+  "topico": "Administração",
+  "tela": "Configurações",
+  "url": "https://app-dev.inspemax.com/settings",
+  "linhasAvaliadas": 27,
+  "fora": 0,
+  "misto": 0,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "en",
+  "topico": "Notificações",
+  "tela": "Notificações",
+  "url": "https://app-dev.inspemax.com/notificacoes",
+  "linhasAvaliadas": 14,
+  "fora": 3,
+  "misto": 0,
+  "exemplos": [
+   "[pt] Nova solicitação de OS",
+   "[pt] Nova inspeção atribuída",
+   "[pt] Nova OS atribuída"
+  ]
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "es",
+  "topico": "Acompanhamento",
+  "tela": "Dashboard",
+  "url": "https://app-dev.inspemax.com/dashboard",
+  "linhasAvaliadas": 40,
+  "fora": 3,
+  "misto": 2,
+  "exemplos": [
+   "[pt] Técnica",
+   "[pt] Información solicitada",
+   "[pt] Atrasados"
+  ]
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "es",
+  "topico": "Tratamento",
+  "tela": "Fila de OS",
+  "url": "https://app-dev.inspemax.com/solicitacoes-os",
+  "linhasAvaliadas": 20,
+  "fora": 1,
+  "misto": 1,
+  "exemplos": [
+   "[pt] Información solicitada"
+  ]
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "es",
+  "topico": "Planejamento",
+  "tela": "Ordens de Serviço",
+  "url": "https://app-dev.inspemax.com/ordens-servico/consultar",
+  "linhasAvaliadas": 14,
+  "fora": 0,
+  "misto": 1,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "es",
+  "topico": "Planejamento",
+  "tela": "Tarefas",
+  "url": "https://app-dev.inspemax.com/kanban",
+  "linhasAvaliadas": 12,
+  "fora": 0,
+  "misto": 1,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "es",
+  "topico": "Planejamento",
+  "tela": "Calendário",
+  "url": "https://app-dev.inspemax.com/calendary",
+  "linhasAvaliadas": 10,
+  "fora": 0,
+  "misto": 1,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "es",
+  "topico": "Cadastros",
+  "tela": "Clientes",
+  "url": "https://app-dev.inspemax.com/clientes",
+  "linhasAvaliadas": 16,
+  "fora": 0,
+  "misto": 3,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "es",
+  "topico": "Administração",
+  "tela": "Usuários",
+  "url": "https://app-dev.inspemax.com/users",
+  "linhasAvaliadas": 12,
+  "fora": 0,
+  "misto": 2,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "es",
+  "topico": "Administração",
+  "tela": "Equipe",
+  "url": "https://app-dev.inspemax.com/gestao-equipes/consultar",
+  "linhasAvaliadas": 10,
+  "fora": 0,
+  "misto": 1,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "es",
+  "topico": "Cadastros",
+  "tela": "Equipamentos",
+  "url": "https://app-dev.inspemax.com/equipamentos",
+  "linhasAvaliadas": 11,
+  "fora": 0,
+  "misto": 1,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "es",
+  "topico": "Suporte",
+  "tela": "Tickets",
+  "url": "https://app-dev.inspemax.com/tickets",
+  "linhasAvaliadas": 13,
+  "fora": 1,
+  "misto": 1,
+  "exemplos": [
+   "[en] No se encontraron tickets."
+  ]
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "es",
+  "topico": "Administração",
+  "tela": "Auditoria",
+  "url": "https://app-dev.inspemax.com/auditoria",
+  "linhasAvaliadas": 13,
+  "fora": 0,
+  "misto": 1,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "es",
+  "topico": "Administração",
+  "tela": "Configurações",
+  "url": "https://app-dev.inspemax.com/settings",
+  "linhasAvaliadas": 21,
+  "fora": 0,
+  "misto": 3,
+  "exemplos": []
+ },
+ {
+  "sistema": "app",
+  "papel": "p2",
+  "idioma": "es",
+  "topico": "Notificações",
+  "tela": "Notificações",
+  "url": "https://app-dev.inspemax.com/notificacoes",
+  "linhasAvaliadas": 15,
+  "fora": 3,
+  "misto": 1,
+  "exemplos": [
+   "[pt] Nova solicitação de OS",
+   "[pt] Nova inspeção atribuída",
+   "[pt] Nova OS atribuída"
+  ]
+ }
+]

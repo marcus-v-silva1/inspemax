@@ -1,0 +1,317 @@
+[
+ {
+  "form": "Portal · cadastro do cliente",
+  "campo": "Razão social da empresa *",
+  "nome": "customerName",
+  "tipo": "text",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "Portal · cadastro do cliente",
+  "campo": "CNPJ *",
+  "nome": "cnpj",
+  "tipo": "text",
+  "maxlength": 18,
+  "aceitou": 18,
+  "cortou": true
+ },
+ {
+  "form": "Portal · cadastro do cliente",
+  "campo": "Nome do administrador *",
+  "nome": "administratorName",
+  "tipo": "text",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "Portal · cadastro do cliente",
+  "campo": "E-mail do administrador *",
+  "nome": "administratorEmail",
+  "tipo": "email",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "Portal · cadastro do cliente",
+  "campo": "Código da prestadora (opcional)",
+  "nome": "providerPermanentCode",
+  "tipo": "text",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "App · cadastro da prestadora",
+  "campo": "Razão social *",
+  "nome": "companyName",
+  "tipo": "text",
+  "maxlength": 200,
+  "aceitou": 200,
+  "cortou": true
+ },
+ {
+  "form": "App · cadastro da prestadora",
+  "campo": "Documento empresarial *",
+  "nome": "document",
+  "tipo": "text",
+  "maxlength": 50,
+  "aceitou": 50,
+  "cortou": true
+ },
+ {
+  "form": "App · cadastro da prestadora",
+  "campo": "Nome fantasia",
+  "nome": "tradeName",
+  "tipo": "text",
+  "maxlength": 200,
+  "aceitou": 200,
+  "cortou": true
+ },
+ {
+  "form": "App · cadastro da prestadora",
+  "campo": "E-mail institucional",
+  "nome": "companyEmail",
+  "tipo": "email",
+  "maxlength": 255,
+  "aceitou": 255,
+  "cortou": true
+ },
+ {
+  "form": "App · cadastro da prestadora",
+  "campo": "Telefone com código do país",
+  "nome": "phone",
+  "tipo": "tel",
+  "maxlength": 30,
+  "aceitou": 30,
+  "cortou": true
+ },
+ {
+  "form": "App · cadastro da prestadora",
+  "campo": "Nome completo do administrador *",
+  "nome": "adminName",
+  "tipo": "text",
+  "maxlength": 100,
+  "aceitou": 100,
+  "cortou": true
+ },
+ {
+  "form": "App · cadastro da prestadora",
+  "campo": "E-mail pessoal do administrador *",
+  "nome": "adminEmail",
+  "tipo": "email",
+  "maxlength": 255,
+  "aceitou": 255,
+  "cortou": true
+ },
+ {
+  "form": "Portal · nova unidade",
+  "campo": "Código *",
+  "nome": "",
+  "tipo": "text",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "Portal · nova unidade",
+  "campo": "Nome da unidade / planta *",
+  "nome": "",
+  "tipo": "text",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "Portal · nova unidade",
+  "campo": "Logradouro *",
+  "nome": "",
+  "tipo": "text",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "Portal · nova unidade",
+  "campo": "Número *",
+  "nome": "",
+  "tipo": "text",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "Portal · nova unidade",
+  "campo": "Bairro *",
+  "nome": "",
+  "tipo": "text",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "Portal · nova unidade",
+  "campo": "Cidade *",
+  "nome": "",
+  "tipo": "text",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "Portal · nova unidade",
+  "campo": "Estado *",
+  "nome": "",
+  "tipo": "text",
+  "maxlength": 2,
+  "aceitou": 2,
+  "cortou": true
+ },
+ {
+  "form": "Portal · nova unidade",
+  "campo": "CEP *",
+  "nome": "",
+  "tipo": "text",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "Portal · nova unidade",
+  "campo": "Fuso horário",
+  "nome": "",
+  "tipo": "text",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "Portal · solicitação etapa 1",
+  "campo": "Tag do ativo *",
+  "nome": "assetTag",
+  "tipo": "text",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "Portal · solicitação etapa 1",
+  "campo": "Ativo / Componente *",
+  "nome": "",
+  "tipo": "text",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "Portal · solicitação etapa 1",
+  "campo": "Área / Setor *",
+  "nome": "",
+  "tipo": "text",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "Portal · solicitação etapa 1",
+  "campo": "Descrição do problema / motivo da inspeção *",
+  "nome": "",
+  "tipo": "textarea",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "Portal · solicitação etapa 2",
+  "campo": "Norma / código de referência *",
+  "nome": "",
+  "tipo": "text",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "Portal · solicitação etapa 2",
+  "campo": "Restrições de acesso / informações adicionais",
+  "nome": "",
+  "tipo": "textarea",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "Portal · solicitação etapa 3",
+  "campo": "Observações para o inspetor",
+  "nome": "",
+  "tipo": "textarea",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "App · Nova Ordem",
+  "campo": "Nome do projeto",
+  "nome": "ion-input-0",
+  "tipo": "text",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "App · Nova Ordem",
+  "campo": "Informe o TAG do equipamento",
+  "nome": "ion-input-4",
+  "tipo": "text",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "App · Nova Ordem",
+  "campo": "Informe o componente",
+  "nome": "ion-input-5",
+  "tipo": "text",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "App · Nova Ordem",
+  "campo": "Informe o número do desenho isométrico",
+  "nome": "ion-input-6",
+  "tipo": "text",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "App · Nova Ordem",
+  "campo": "Informe o número WPS/EPS",
+  "nome": "ion-input-7",
+  "tipo": "text",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "App · Nova Ordem",
+  "campo": "Descreva os detalhes da ordem de serviço",
+  "nome": "ion-textarea-0",
+  "tipo": "textarea",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ },
+ {
+  "form": "App · Nova Ordem",
+  "campo": "Revise ou complemente as informações enviadas pelo",
+  "nome": "ion-textarea-1",
+  "tipo": "textarea",
+  "maxlength": null,
+  "aceitou": 4999,
+  "cortou": false
+ }
+]

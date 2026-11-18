@@ -1,0 +1,304 @@
+{
+  "url": "https://app-dev.inspemax.com/clientes/14ff675a-9598-4374-893f-50509a2d76ee?tab=units",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n10\nTestador Prestadora Dois\nClientes\n/\nDetalhe\nQR\n\nCLIENTE\n\nQA Runbox Cliente Avulso P2 Ltda\n\n69120443000112\n\nVínculo ativo\nNão habilitado\nAtivo na operação\nPRÓXIMA AÇÃO\nAtivar Portal\nAtivar Portal\nResumo\nUnidades e contatos\nContrato e vínculo\nPortal\nOS e documentos\nHistórico e conflitos\n\nOPERAÇÃO LOCAL\n\nUnidades\n\nEndereços e unidades disponíveis somente no vínculo autorizado.\n\nAdicionar unidade\nPlanta Avulso P2\nAV-P2-U1\nAtiva\nAv. de Teste, 200\nCentro · Belém/PA\n66010000\n\n0 contatos\n\nEditar unidade\nPlanta Duplo Clique P2\nAV-P2-DUP\nAtiva\nAv. de Teste, 300\nCentro · Belém/PA\n66010000\n\n0 contatos\n\nEditar unidade\nContatos operacionais\n\nPessoas de referência para a operação da prestadora.\n\nAdicionar contato\n\nContato operacional não é usuário do Portal. Usá-lo como candidato apenas preenche o convite.\n\nNenhum contato cadastrado.",
+  "campos": [
+    {
+      "type": "search",
+      "label": "Buscar clientes",
+      "placeholder": "Nome, CNPJ, contato ou contrato",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "Ordenar porNomeCNPJContratoStatus do PortalStatus do vínculoAtualização",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "PortalTodosNão habilitadoConvite pendenteAtivoSuspenso",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "VínculoTodosSolicitação pendenteVínculo ativoVínculo revogadoVínculo rejeitado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "ConviteTodosEnviadoAceitoExpiradoRevogado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OrigemTodosCadastrado pela prestadoraAutocadastradoConvidado pela plataformaImportadoOrigem não informada",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OperaçãoTodosAtivo na operaçãoInativo na operação",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "UnidadesTodos Com unidades ativas  Sem unidades ativas ",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Itens por página2050100",
+      "required": false
+    },
+    {
+      "type": "text",
+      "name": "name",
+      "label": "Nome da unidade",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "code",
+      "label": "Código da unidade",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "street",
+      "label": "Logradouro",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "number",
+      "label": "Número",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "complement",
+      "label": "Complemento",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "neighborhood",
+      "label": "Bairro",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "city",
+      "label": "Cidade",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "state",
+      "label": "UF",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 2
+    },
+    {
+      "type": "text",
+      "name": "zipCode",
+      "label": "CEP",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "timeZone",
+      "label": "Fuso horário",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "checkbox",
+      "name": "isPrimary",
+      "label": "Definir como principal",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "checkbox",
+      "name": "active",
+      "label": "Unidade ativa",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "name",
+      "label": "Nome do contato",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "email",
+      "name": "email",
+      "label": "E-mail",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "tel",
+      "name": "phone",
+      "label": "Celular",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "tel",
+      "name": "landlinePhone",
+      "label": "Telefone fixo",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "role",
+      "label": "Função",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "checkbox",
+      "name": "isPrimary",
+      "label": "Definir como principal",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "name",
+      "label": "Nome do administrador",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "email",
+      "name": "email",
+      "label": "E-mail",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "tel",
+      "name": "phone",
+      "label": "Celular",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "language",
+      "label": "IdiomaPortuguês (Brasil)InglêsEspanhol",
+      "required": false
+    },
+    {
+      "type": "text",
+      "name": "contractNumber",
+      "label": "Número do contrato",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "alias",
+      "label": "Nome interno",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "name": "notes",
+      "label": "Observações",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "operationalStatus",
+      "label": "Operação localAtivo na operaçãoInativo na operação",
+      "required": false
+    },
+    {
+      "type": "textarea",
+      "name": "reason",
+      "label": "MotivoInativar bloqueia novas operações desta prestadora, mas preserva histórico, Portal e outros vínculos.",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "field",
+      "label": "Campo Razão social  CNPJ  Idioma ",
+      "required": false
+    },
+    {
+      "type": "text",
+      "name": "proposedValue",
+      "label": "Valor proposto",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "name": "reason",
+      "label": "Motivo",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "name": "linkReason",
+      "label": "Motivo",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "name": "invitationReason",
+      "label": "Motivo",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

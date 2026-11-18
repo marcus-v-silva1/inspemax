@@ -1,0 +1,54 @@
+{
+  "url": "https://app-dev.inspemax.com/clientes",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n12\nTestador Prestadora Dois\nInício\n/\nClientes\n\nRELACIONAMENTO COM CLIENTES\n\nCentral de clientes\n\nAcompanhe identidade, vínculo, operação local e acesso ao Portal como estados independentes.\n\n＋\nNovo cliente\n3\nVínculos ativos\n2\nPortal ativo\n0\nConvites pendentes\n0\nVínculos aguardando\n0\nInativos na operação\n0\nConflitos\nTodos\nSolicitações\nPortal ativo\nConvite pendente\nCadastro interno\nInativos\nConflitos\nFiltros\n⌄\n3 clientes encontrados\nClientes vinculados à prestadora\nEMPRESA E IDENTIDADE\tRELAÇÃO E CONTRATO\tPORTAL\tPRÓXIMA AÇÃO\t\nAÇÕES\n\n\nQR\nQA Runbox Cliente Avulso P2 Ltda\n69.120.443/0001-12\nCadastrado pela prestadora\t\nVínculo ativo\n200\n\t\nNão habilitado\tAtivar Portal\t\n•••\nAbrir ações\n\n\nQR\nQA Runbox Cliente Dois Ltda\n57.390.222/0001-85\nAutocadastrado\t\nVínculo ativo\nNão informado\n\t\nAtivo\tNenhuma ação pendente\t\n•••\nAbrir ações\n\n\nQR\nQA Runbox Cliente Um Ltda\n57.390.214/0001-39\nAutocadastrado\t\nVínculo ativo\nNão informado\n\t\nAtivo\tNenhuma ação pendente\t\n•••\nAbrir ações",
+  "campos": [
+    {
+      "type": "search",
+      "label": "Buscar clientes",
+      "placeholder": "Nome, CNPJ, contato ou contrato",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "Ordenar porNomeCNPJContratoStatus do PortalStatus do vínculoAtualização",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "PortalTodosNão habilitadoConvite pendenteAtivoSuspenso",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "VínculoTodosSolicitação pendenteVínculo ativoVínculo revogadoVínculo rejeitado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "ConviteTodosEnviadoAceitoExpiradoRevogado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OrigemTodosCadastrado pela prestadoraAutocadastradoConvidado pela plataformaImportadoOrigem não informada",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OperaçãoTodosAtivo na operaçãoInativo na operação",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "UnidadesTodos Com unidades ativas  Sem unidades ativas ",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Itens por página2050100",
+      "required": false
+    }
+  ],
+  "erros": []
+}

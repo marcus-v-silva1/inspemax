@@ -1,0 +1,71 @@
+{
+  "url": "https://app-dev.inspemax.com/register-company",
+  "texto": "Ir para o conteúdo principal\nPROVIDER REGISTRATION\nCreate a provider account\n\nEnter the company and administrator details for Backoffice review.\n\nReview and security\n\nThe details will be reviewed by the Backoffice. No password is requested at this stage.\n\nFields marked * are required.\n\nCompany details\nLegal company name *\nBusiness registration number *\nBusiness document type *\nTrading name\nCompany email\nPhone including country code\nAccount administrator\nAdministrator full name *\nAdministrator personal email *\nSubmit for review\nBack to sign in",
+  "campos": [
+    {
+      "type": "text",
+      "name": "companyName",
+      "label": "Legal company name *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": 200
+    },
+    {
+      "type": "text",
+      "name": "document",
+      "label": "Business registration number *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": 50
+    },
+    {
+      "type": "text",
+      "name": "documentType",
+      "label": "Business document type *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": 60
+    },
+    {
+      "type": "text",
+      "name": "tradeName",
+      "label": "Trading name",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 200
+    },
+    {
+      "type": "email",
+      "name": "companyEmail",
+      "label": "Company email",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 255
+    },
+    {
+      "type": "tel",
+      "name": "phone",
+      "label": "Phone including country code",
+      "placeholder": "",
+      "required": false,
+      "maxlength": 30
+    },
+    {
+      "type": "text",
+      "name": "adminName",
+      "label": "Administrator full name *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": 100
+    },
+    {
+      "type": "email",
+      "name": "adminEmail",
+      "label": "Administrator personal email *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": 255
+    }
+  ],
+  "erros": []
+}

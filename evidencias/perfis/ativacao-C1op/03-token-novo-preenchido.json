@@ -1,0 +1,23 @@
+{
+  "url": "https://portal-dev.inspemax.com/accept-invite?token=***",
+  "texto": "INSPEMAX\nAceite seu convite\n\nDefina uma senha para ativar seu acesso ao portal do cliente.\n\nConvidado\nTestador Operator Cliente 1\nmarvmms+inspemax-c1op@gmail.com\nNova senha *\nConfirmar senha *\nAtivar acesso\nJá tem acesso? Faça login\nv0.0.287 · build 286 · 16/11/2026",
+  "campos": [
+    {
+      "type": "password",
+      "name": "password",
+      "label": "Nova senha *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": 128
+    },
+    {
+      "type": "password",
+      "name": "confirmPassword",
+      "label": "Confirmar senha *",
+      "placeholder": "",
+      "required": true,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

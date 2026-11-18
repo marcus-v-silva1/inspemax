@@ -1,0 +1,12 @@
+{
+  "url": "https://portal-dev.inspemax.com/notificacoes",
+  "texto": "Pular para o conteúdo\nPORTAL DO CLIENTE\n☰\nQR\nQA Runbox Cliente Um Ltda\nTO\nTestador Operator Cliente 1\nOperador\nPRINCIPAL\nDashboard\nSolicitar OS\n+\nMinhas Solicitações\nMinhas OS\n1\nNotificações\nADMINISTRAÇÃO\nMinha empresa\nPrestadoras\nDOCUMENTOS\nRelatórios & RDO\nSUPORTE\nAlterar senha\nTickets de Suporte\nv0.0.287 · build 286\nNotificações\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTO\nTestador Operator Cliente 1\nmarvmms+inspemax-c1op@gmail.com\nSair\nNova OS\nTotal de notificações\n0\nNão lidas\n0\nCríticas\n0\nCentral de Notificações\nEventos operacionais e atualizações da sua prestadora.\nTodas\nNão lidas\nCríticas\nMarcar todas como lidas\nNenhuma notificação encontrada.",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    }
+  ],
+  "erros": []
+}

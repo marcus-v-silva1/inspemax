@@ -1,0 +1,15 @@
+{
+  "url": "https://portal-dev.inspemax.com/ativar-empresa",
+  "texto": "Pular para o conteúdo\nIdioma da interface\nPT-BR\nEN\nES\nATIVAÇÃO SEGURA\nAtive o acesso da sua empresa\n\nConfira os dados protegidos e conclua a ativação do Portal do Cliente.\n\n!\nNão foi possível usar este convite\n\nEste convite já foi utilizado.\n\nSolicitar novo convite\n← Voltar ao login",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "Idioma da interface\nPT-BR\nEN\nES",
+      "required": false
+    }
+  ],
+  "erros": [
+    "http 409 POST https://api-dev.inspemax.com/api/portal/activations/preview",
+    "console: Failed to load resource: the server responded with a status of 409 (Conflict)"
+  ]
+}

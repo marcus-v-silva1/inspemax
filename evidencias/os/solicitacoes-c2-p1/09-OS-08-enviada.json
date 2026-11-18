@@ -1,0 +1,12 @@
+{
+  "url": "https://portal-dev.inspemax.com/minhas-os",
+  "texto": "Pular para o conteúdo\nPORTAL DO CLIENTE\n☰\nQR\nQA Runbox Cliente Dois Ltda\nTC\nTestador Cliente Dois\nAdministrador do Cliente\nPRINCIPAL\nDashboard\nSolicitar OS\n+\nMinhas Solicitações\nMinhas OS\nNotificações\nADMINISTRAÇÃO\nMinha empresa\nUsuários\nAuditoria\nUnidades / Plantas\nPrestadoras\nDOCUMENTOS\nRelatórios & RDO\nSUPORTE\nAlterar senha\nTickets de Suporte\nv0.0.287 · build 286\nMinhas Solicitações\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nSair\nNova OS\nTodas (1)\nEm análise (1)\nAguardando informação (0)\nEncerradas (0)\nNova solicitação\nPROTOCOLO\tATIVO\tTÉCNICAS\tIDIOMA E UNIDADES SOLICITADOS\tSTATUS\tDATA DESEJADA\tAÇÃO\nSOL-2026-0003\tTAG-OS-08\tUT\t\nPortuguês (Brasil)\nSistema métrico\n\tEnviada\t2026-12-15\t\nEditar\nCancelar",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    }
+  ],
+  "erros": []
+}

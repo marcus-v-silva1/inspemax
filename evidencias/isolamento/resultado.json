@@ -1,0 +1,15 @@
+[
+ {
+  "teste": "Cliente 1 abre solicitação do Cliente 2 (?edit=id)",
+  "vazou": []
+ },
+ {
+  "teste": "Prestadora 2 abre solicitação da Prestadora 1 (?requestId=)",
+  "vazou": []
+ },
+ {
+  "teste": "Prestadora 2 abre inspeção da Prestadora 1 no app de campo",
+  "vazou": [],
+  "url": "https://field-dev.inspemax.com/tabs/inspections/3b9a7647-f40a-487d-a8df-9c534d789440"
+ }
+]

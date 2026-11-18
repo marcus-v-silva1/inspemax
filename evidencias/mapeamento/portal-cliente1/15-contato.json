@@ -1,0 +1,22 @@
+{
+  "url": "https://portal-dev.inspemax.com/contato",
+  "texto": "Skip to content\nCUSTOMER PORTAL\n☰\nQR\nQA Runbox Cliente Um Ltda\nTC\nTestador Cliente Um\nCustomer administrator\nMAIN\nDashboard\nRequest work order\n+\nMy requests\nMy work orders\nNotifications\nADMINISTRATION\nMy company\nUsers\nAudit\nUnits / Plants\nProviders\nDOCUMENTS\nReports & Daily reports\nSUPPORT\nChange password\nSupport tickets\nv0.0.287 · build 286\nSupport tickets\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Um\nmarvmms+inspemax-c1@gmail.com\nSign out\nNew work order\nINSPEMAX\nSupport Tickets\n\nSend a support request to the Inspemax team\n\n＋ Request Support\nStatus\nAll\nOpen\nIn progress\nWaiting for requester\nResolved\nClosed\nCanceled\nCategory\nAll\nTechnical issue\nQuestion\nAccess\nBilling\nSuggestion\nOther\nNo tickets found.\nSelect a ticket or request support.",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Status\nAll\nOpen\nIn progress\nWaiting for requester\nResolved\nClosed\nCanceled",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Category\nAll\nTechnical issue\nQuestion\nAccess\nBilling\nSuggestion\nOther",
+      "required": false
+    }
+  ],
+  "erros": []
+}

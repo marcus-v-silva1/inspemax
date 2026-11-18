@@ -1,0 +1,54 @@
+{
+  "url": "https://app-dev.inspemax.com/clientes/novo",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n8\nTestador Prestadora Dois\nClientes\n/\nNovo cliente\n\nCADASTRO IDENTITY-FIRST\n\nNovo cliente\n\nIdentifique a empresa antes de criar ou relacionar dados, evitando duplicidade.\n\n1\nIdentificar\n2\nRelacionar\n3\nOperar\n4\nConvidar\n5\nRevisar\nComece pelo CNPJ\n\nA plataforma verificará com segurança se a identidade já existe e quais ações são permitidas.\n\nRESULTADO DA IDENTIFICAÇÃO\n\nEmpresa ainda não cadastrada\nNova identidade\n\nCrie a identidade global e o vínculo da sua prestadora.\n\nUsar outro CNPJ\nContinuar cadastro",
+  "campos": [
+    {
+      "type": "search",
+      "label": "Buscar clientes",
+      "placeholder": "Nome, CNPJ, contato ou contrato",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "Ordenar porNomeCNPJContratoStatus do PortalStatus do vínculoAtualização",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "PortalTodosNão habilitadoConvite pendenteAtivoSuspenso",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "VínculoTodosSolicitação pendenteVínculo ativoVínculo revogadoVínculo rejeitado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "ConviteTodosEnviadoAceitoExpiradoRevogado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OrigemTodosCadastrado pela prestadoraAutocadastradoConvidado pela plataformaImportadoOrigem não informada",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OperaçãoTodosAtivo na operaçãoInativo na operação",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "UnidadesTodos Com unidades ativas  Sem unidades ativas ",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Itens por página2050100",
+      "required": false
+    }
+  ],
+  "erros": []
+}

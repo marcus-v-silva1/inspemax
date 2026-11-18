@@ -1,0 +1,3 @@
+POST 204 https://api-dev.inspemax.com/api/portal/auth/forgot-password req={"email":"naoexiste-qa-runbox@example.com"} res=
+POST 200 https://api-dev.inspemax.com/Auth/forgot-password req={"email":"marvmms+inspemax-p1rt@gmail.com"} res={"message":"Se o email estiver cadastrado, uma nova senha será enviada."}
+POST 200 https://api-dev.inspemax.com/Auth/forgot-password req={"email":"naoexiste-qa-runbox@example.com"} res={"message":"Se o email estiver cadastrado, uma nova senha será enviada."}

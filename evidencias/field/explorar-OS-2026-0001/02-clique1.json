@@ -1,0 +1,14 @@
+{
+  "url": "https://field-dev.inspemax.com/tabs/inspections/3b9a7647-f40a-487d-a8df-9c534d789440",
+  "texto": "QA Runbox Prestadora Um Ltda\nUT · INS-2026-0001-1\nPlanejamento incompleto\nVocê pode preencher e salvar o relatório, mas as ações de avanço dependem das pendências abaixo.\n• Material · Planejamento da prestadora\n• Espessura · Planejamento da prestadora\n• Tipo de ensaio · Planejamento da prestadora\n• Norma de fabricação · Planejamento da prestadora\n• Procedimento · Planejamento da prestadora\n• Instrução de trabalho · Planejamento da prestadora\n• Equipamento da prestadora · Planejamento da prestadora\nETAPA 1 DE 8\nResumo\nSalvo neste aparelho\nUT\nUT · TAG-OS-02\n\nConfira os dados essenciais e preencha o relatório técnico completo.\n\nStatus\nEm planejamento\nPlanejamento\n56%\n7 informações pendentes\nDados da OS e da inspeção\n\nDados do planejamento. O preenchimento do relatório permanece editável.\n\nOrdem de serviço\nOS-2026-0001\nInspeção\nINS-2026-0001-1\nCliente\nQA Runbox Cliente Um Ltda\nCNPJ / Documento\n57390214000139\nContrato\n—\nObra / Projeto\nVaso de pressão OS-02\nLocal / Endereço\nPlanta QA Cliente 1, Planta QA Cliente 1, Planta QA Cliente 1, Belém, PA\nComponente\nÁrea de testes QA\nTAG\nTAG-OS-02\nDesenho\nISO-OS-02\nProcedimento / Revisão\n—\nInstrução de trabalho\n—\nNormas\nASME V Art. 4\nInspetor designado\nTestador Prestadora Um\nMapa / plano de varredura\n\nEnvie as imagens do plano nesta primeira tela. Elas ficam separadas das fotos de ensaio.\n\nAdicionar imagens\n0 de 20 imagens · máximo de 10 MB cada\nVoltar\nContinuar\nInício\nOSs\nInspeções\nRDOs\nSincronizar",
+  "campos": [
+    {
+      "type": "file",
+      "label": "Adicionar imagens\n0 de 20 imagens · máximo de 10 MB cada",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

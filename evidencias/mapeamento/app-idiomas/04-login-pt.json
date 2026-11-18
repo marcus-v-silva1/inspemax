@@ -1,0 +1,23 @@
+{
+  "url": "https://app-dev.inspemax.com/login",
+  "texto": "Ir para o conteúdo principal\nGESTÃO DE INSPEÇÕES\nSua operação técnica, conectada de ponta a ponta.\n\nCentralize equipes, ordens de serviço, inspeções e relatórios em uma plataforma criada para operações exigentes.\n\n✓\nVisão clara da operação em tempo real\n✓\nRastreabilidade em cada etapa do serviço\n✓\nRelatórios e evidências em um só lugar\nPORTAL DA PRESTADORA\nACESSO SEGURO\nRealizar login\n\nAcesse sua operação com suas credenciais corporativas.\n\nEndereço de E-mail\nSenha\nLembrar-me\nEsqueceu a senha?\nLogin\nSua empresa ainda não utiliza a Inspemax?\nCriar conta\n\n◆\nAmbiente protegido e dados transmitidos com segurança\n\nv0.1.320 · build 318\n16/11/2026",
+  "campos": [
+    {
+      "type": "email",
+      "name": "ion-input-0",
+      "label": null,
+      "placeholder": "nome@empresa.com",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "password",
+      "name": "ion-input-1",
+      "label": null,
+      "placeholder": "Digite sua senha",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

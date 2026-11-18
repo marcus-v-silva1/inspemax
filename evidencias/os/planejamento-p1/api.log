@@ -1,0 +1,57 @@
+POST 200 https://api-dev.inspemax.com/Auth/login req={"email":"marvmms+inspemax-p1@gmail.com","password":"***"} res={"tokens":{"token":"***
+PATCH 200 https://api-dev.inspemax.com/api/ServiceOrder/35ef2207-eb17-44d3-bf4d-8e586943a4fb/planning req=------WebKitFormBoundary8gQgeT06IIA76Iez
+Content-Disposition: form-data; name="clearFields"
+
+epiOtherDescription
+------WebKitFormBoundary8gQgeT06IIA76Iez
+Content-Disposition: form-data; name="clearFields"
+
+respiratoryMaskModel
+------WebKitFormBoundary8gQgeT06IIA76Iez
+Content-Disposition: form-data; name="clearFields"
+
+teamAssignedToId
+------WebKitFormBoundary8gQgeT06IIA76Iez
+Content-D res={"id":"35ef2207-eb17-44d3-bf4d-8e586943a4fb","companyId":"56a26379-e8c5-4eb5-98cb-d489c899f16e","dueDate":"2026-12-15T00:00:00Z","plannedStartDate":"2026-11-18T00:00:00Z","plannedEndDate":"2026-11-18T00:00:00Z","shift":"diurno","requireDailyWorkReports":false,"lodging":"sim","mobilization":"veiculo_proprio","component":"Área de testes QA","tagId":"TAG-OS-02","epi":"database.epi.safetyHelmet","epiO
+PATCH 200 https://api-dev.inspemax.com/api/ServiceOrder/f875ce36-71e4-4cde-bd6e-445b0a0ea217/planning req=------WebKitFormBoundaryFQjhkGTWlodnFHeA
+Content-Disposition: form-data; name="clearFields"
+
+epiOtherDescription
+------WebKitFormBoundaryFQjhkGTWlodnFHeA
+Content-Disposition: form-data; name="clearFields"
+
+respiratoryMaskModel
+------WebKitFormBoundaryFQjhkGTWlodnFHeA
+Content-Disposition: form-data; name="clearFields"
+
+teamAssignedToId
+------WebKitFormBoundaryFQjhkGTWlodnFHeA
+Content-D res={"id":"f875ce36-71e4-4cde-bd6e-445b0a0ea217","companyId":"56a26379-e8c5-4eb5-98cb-d489c899f16e","dueDate":"2026-12-15T00:00:00Z","plannedStartDate":"2026-11-18T00:00:00Z","plannedEndDate":"2026-11-18T00:00:00Z","shift":"diurno","requireDailyWorkReports":false,"lodging":"sim","mobilization":"veiculo_proprio","component":"Área de testes QA","tagId":"TAG-OS-03","epi":"database.epi.safetyHelmet","epiO
+PATCH 200 https://api-dev.inspemax.com/api/ServiceOrder/12234774-527d-401d-98ca-ffbe86a7967f/planning req=------WebKitFormBoundarySSbtElZcle8Gbn5x
+Content-Disposition: form-data; name="clearFields"
+
+epiOtherDescription
+------WebKitFormBoundarySSbtElZcle8Gbn5x
+Content-Disposition: form-data; name="clearFields"
+
+respiratoryMaskModel
+------WebKitFormBoundarySSbtElZcle8Gbn5x
+Content-Disposition: form-data; name="clearFields"
+
+teamAssignedToId
+------WebKitFormBoundarySSbtElZcle8Gbn5x
+Content-D res={"id":"12234774-527d-401d-98ca-ffbe86a7967f","companyId":"56a26379-e8c5-4eb5-98cb-d489c899f16e","dueDate":"2026-12-15T00:00:00Z","plannedStartDate":"2026-11-18T00:00:00Z","plannedEndDate":"2026-11-18T00:00:00Z","shift":"diurno","requireDailyWorkReports":false,"lodging":"sim","mobilization":"veiculo_proprio","component":"Área de testes QA","tagId":"TAG-OS-08","epi":"database.epi.safetyHelmet","epiO
+PATCH 200 https://api-dev.inspemax.com/api/ServiceOrder/2a01537e-bcb2-40e3-8000-984712f14151/planning req=------WebKitFormBoundaryds8pQK9Wlh5JXgJY
+Content-Disposition: form-data; name="clearFields"
+
+epiOtherDescription
+------WebKitFormBoundaryds8pQK9Wlh5JXgJY
+Content-Disposition: form-data; name="clearFields"
+
+respiratoryMaskModel
+------WebKitFormBoundaryds8pQK9Wlh5JXgJY
+Content-Disposition: form-data; name="clearFields"
+
+teamAssignedToId
+------WebKitFormBoundaryds8pQK9Wlh5JXgJY
+Content-D res={"id":"2a01537e-bcb2-40e3-8000-984712f14151","companyId":"56a26379-e8c5-4eb5-98cb-d489c899f16e","dueDate":"2026-12-15T00:00:00Z","plannedStartDate":"2026-11-18T00:00:00Z","plannedEndDate":"2026-11-18T00:00:00Z","shift":"diurno","requireDailyWorkReports":false,"lodging":"sim","mobilization":"veiculo_proprio","component":"Área de testes QA","tagId":"TAG-OS-09","epi":"database.epi.safetyHelmet","epiO

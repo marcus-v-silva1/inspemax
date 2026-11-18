@@ -1,0 +1,23 @@
+{
+  "url": "https://app-dev.inspemax.com/settings",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n12\nTestador Prestadora Dois\nVisão consolidada\nGeral\n\nConsulte as configurações vigentes da sua Prestadora.\n\nEstas configurações são administradas pela equipe Inspemax no Backoffice.\nPerfis\n\nSomente leitura\n\nAdministrador da Prestadora\n1 usuário(s) ativo(s)\nAtivo\nInspetor\n0 usuário(s) ativo(s)\nAtivo\nAuditor\n0 usuário(s) ativo(s)\nAtivo\nGerente\n0 usuário(s) ativo(s)\nAtivo\nResponsável Técnico\n0 usuário(s) ativo(s)\nAtivo\nAssistente Operacional\n0 usuário(s) ativo(s)\nAtivo\nPlano\n\nSomente leitura\n\nPLANO CONTRATADO\nPlano Gratuito\nSITUAÇÃO\nAtivo\nLIMITE DE USUÁRIOS\n1\nCONTRATO\n3\nTécnicas ativas\n\nSomente leitura\n\nMT\nPartículas magnéticas\nPT\nLíquido penetrante\nUT\nUltrassom\nIdiomas e sistemas de unidades\n\nSomente leitura\n\nIDIOMA DA PRESTADORA\nPortuguês (Brasil)\nIDIOMAS DE RELATÓRIO\nPortuguês (Brasil)\nIDIOMA PADRÃO\nPortuguês (Brasil)\nSISTEMAS DE UNIDADES\nSistema métrico\nSISTEMA PADRÃO\nSistema métrico\nApp de Campo\n\nSomente leitura\n\nSITUAÇÃO\nAtivo\nSINCRONIZAÇÃO\nHabilitado\nACESSO OFFLINE\n7 dia(s)\nSESSÃO LOCAL\nSessão persistente\nGEOLOCALIZAÇÃO\nHabilitado\nTimes\n\nSomente leitura\n\nMÓDULO\nDesabilitado\nLIDERANÇA\nDesabilitado\nPERFIS ELEGÍVEIS\nAdministrador da Prestadora, Inspetor, Gerente, Responsável Técnico\n0\nTimes ativos\n0\nMembros\n0\nLíderes\n0\nSem líder\nGeral\nProcedimentos\nInstruções de Trabalho\nMeu Perfil\nEmpresa",
+  "campos": [
+    {
+      "type": "text",
+      "name": "ion-input-0",
+      "label": null,
+      "placeholder": "equipment.search.placeholder",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-1",
+      "label": null,
+      "placeholder": "equipment.search.placeholder",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

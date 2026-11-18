@@ -1,0 +1,6 @@
+{
+  "url": "https://portal-dev.inspemax.com/reset-password",
+  "texto": "NOVA SENHA\nRedefinir senha\n\nCole o código recebido e escolha uma nova senha.\n\nSenha redefinida com sucesso. Você já pode entrar com a nova senha.\n\nIr para o login",
+  "campos": [],
+  "erros": []
+}

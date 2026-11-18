@@ -1,0 +1,43 @@
+{
+  "url": "https://portal-dev.inspemax.com/solicitar-os?edit=b30898bf-27a1-4e36-b07e-b1fdd1aed99b",
+  "texto": "Pular para o conteúdo\nPORTAL DO CLIENTE\n☰\nQR\nQA Runbox Cliente Dois Ltda\nTC\nTestador Cliente Dois\nAdministrador do Cliente\nPRINCIPAL\nDashboard\nSolicitar OS\n+\nMinhas Solicitações\nMinhas OS\nNotificações\nADMINISTRAÇÃO\nMinha empresa\nUsuários\nAuditoria\nUnidades / Plantas\nPrestadoras\nDOCUMENTOS\nRelatórios & RDO\nSUPORTE\nAlterar senha\nTickets de Suporte\nv0.0.287 · build 286\nSolicitar OS\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nSair\nNova OS\n1\nIdentificação\n2\nServiço NDT\n3\nDocumentos\n4\nRevisão\nServiço NDT desejado\nPasso 2 de 4\nTécnica(s) NDT *\nMT\nPT\nUT\nNorma / código de referência *\nExtensão da inspeção *\nSelecione\n100% das soldas\nRegião específica (ver descrição)\nAmostragem 10%\nAmostragem 25%\nIdioma do relatório *\nPortuguês (Brasil)\nInglês\nEspanhol\nSugerido conforme o idioma da sua organização.\nSistema de unidades *\nSistema métrico\nSugerido conforme a configuração regional da sua organização.\nRestrições de acesso / informações adicionais\n← Anterior\nPróximo →",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "text",
+      "label": null,
+      "placeholder": "Ex.: API 510",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": null,
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "name": "requestedReportLanguage",
+      "label": "Idioma do relatório *",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "name": "requestedMeasurementSystem",
+      "label": "Sistema de unidades *",
+      "required": false
+    },
+    {
+      "type": "textarea",
+      "label": null,
+      "placeholder": "Espaço confinado, necessidade de PTW, restrições de horário...",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

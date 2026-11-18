@@ -1,0 +1,19 @@
+{
+  "url": "https://portal-dev.inspemax.com/solicitar-os",
+  "texto": "Skip to content\nCUSTOMER PORTAL\n☰\nQR\nQA Runbox Cliente Um Ltda\nTC\nTestador Cliente Um\nCustomer administrator\nMAIN\nDashboard\nRequest work order\n+\nMy requests\nMy work orders\nNotifications\nADMINISTRATION\nMy company\nUsers\nAudit\nUnits / Plants\nProviders\nDOCUMENTS\nReports & Daily reports\nSUPPORT\nChange password\nSupport tickets\nv0.0.287 · build 286\nRequest work order\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Dois Ltda\nTC\nTestador Cliente Um\nmarvmms+inspemax-c1@gmail.com\nSign out\nNew work order\n1\nIdentification\n2\nNDT service\n3\nDocuments\n4\nReview\nReview and confirmation\nAlmost ready!\nASSET\nTAG-OS-05 — Vaso de pressão OS-05\nUNIT / PLANT\nPlanta QA Cliente 1\nWORK ORDER TYPE\nInspection / verification\nNDT TECHNIQUES\nUT\nSTANDARD / REFERENCE CODE\nASME V Art. 4\nPRIORITY\nNormal\nDESIRED DATE\n2026-12-15\nREPORT LANGUAGE\nPortuguese (Brazil)\nMEASUREMENT SYSTEM\nMetric system\nI confirm that the information provided is accurate and that I am authorized to request this service on behalf of QA Runbox Cliente Um Ltda.\n← Previous\nSend request",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "checkbox",
+      "label": "I confirm that the information provided is accurate and that I am authorized to request this service on behalf of QA Runbox Cliente Um Ltda.",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

@@ -1,0 +1,33 @@
+{
+  "url": "https://portal-dev.inspemax.com/auditoria",
+  "texto": "Pular para o conteúdo\nPORTAL DO CLIENTE\n☰\nQR\nQA Runbox Cliente Dois Ltda\nTC\nTestador Cliente Dois\nAdministrador do Cliente\nPRINCIPAL\nDashboard\nSolicitar OS\n+\nMinhas Solicitações\nMinhas OS\nNotificações\nADMINISTRAÇÃO\nMinha empresa\nUsuários\nAuditoria\nUnidades / Plantas\nPrestadoras\nDOCUMENTOS\nRelatórios & RDO\nSUPORTE\nAlterar senha\nTickets de Suporte\nv0.0.287 · build 286\nAuditoria\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nSair\nNova OS\nEventos na página\n21\nLog de Auditoria\nEventos registrados no contexto operacional do cliente.\nTodos\nAcessos\nAlterações\nSistema\nData inicial\nData final\nLimpar filtros\nDATA / HORA\tUSUÁRIO\tAÇÃO\tMÓDULO\tORIGEM\n18/11/2026 12:26\tSistema\tAtualizado\tService Request\t200.228.88.115\n17/11/2026 13:31\tSistema\tAtualizado\tInspeção\t200.228.88.115\n17/11/2026 13:31\tSistema\tAtualizado\tInspeção\t200.228.88.115\n17/11/2026 13:29\tSistema\tAtualizado\tInspeção\t200.228.88.115\n17/11/2026 13:29\tSistema\tAtualizado\tInspeção\t200.228.88.115\n17/11/2026 13:29\tSistema\tAtualizado\tInspeção\t200.228.88.115\n17/11/2026 13:29\tSistema\tAtualizado\tInspeção\t200.228.88.115\n17/11/2026 13:29\tSistema\tAtualizado\tInspeção\t200.228.88.115\n17/11/2026 13:05\tSistema\tAtualizado\tInspeção\t200.228.88.115\n17/11/2026 13:04\tSistema\tAtualizado\tInspeção\t200.228.88.115\n17/11/2026 12:52\tSistema\tAtualizado\tOrdem de serviço\t200.228.88.115\n17/11/2026 12:52\tSistema\tStatus da OS alterado\tOrdem de serviço\tAPI\n17/11/2026 12:52\tSistema\tAtualizado\tOrdem de serviço\t200.228.88.115\n17/11/2026 12:52\tSistema\tStatus da OS alterado\tOrdem de serviço\tAPI\n17/11/2026 12:35\tSistema\tAtualizado\tService Request\t200.228.88.115\nMostrando 1–15 de 21\n← Anterior\n1\n2\nPróximo →",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "search",
+      "label": "Buscar evento, usuário ou módulo...",
+      "placeholder": "Buscar evento, usuário ou módulo...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "Data inicial",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "Data final",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

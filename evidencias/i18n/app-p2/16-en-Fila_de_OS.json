@@ -1,0 +1,43 @@
+{
+  "url": "https://app-dev.inspemax.com/solicitacoes-os",
+  "texto": "Ir para o conteúdo principal\nDashboard\nService Orders Queue\nService Orders\nTasks\nCalendar\nClients\nUsers\nEquipment\nSupport Tickets\nAudit\nSettings\n🇺🇸\n12\nTestador Prestadora Dois\nService requests\n\nReview customer requests and convert the approved scope into a Service Order.\n\nRefresh\nCurrent queue\nProcessed\nAll statuses\nAwaiting review\nInformation requested\nAll customers\nQA Runbox Cliente Avulso P2 Ltda\nQA Runbox Cliente Dois Ltda\nQA Runbox Cliente Um Ltda\nApply\nRequests\n0 requests\nNo requests found\nWait for a new customer submission.\nSelect a request\nDetails, attachments and history will appear here.",
+  "campos": [
+    {
+      "type": "search",
+      "name": "requestSearch",
+      "label": null,
+      "placeholder": "Search protocol, customer, project or tag",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "requestStatus",
+      "label": "Filter by status",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "name": "requestCustomer",
+      "label": "Filter by customer",
+      "required": false
+    },
+    {
+      "type": "date",
+      "name": "submittedFrom",
+      "label": "Submitted from",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "submittedTo",
+      "label": "Submitted to",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

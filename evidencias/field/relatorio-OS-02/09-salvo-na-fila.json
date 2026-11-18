@@ -1,0 +1,6 @@
+{
+  "url": "https://field-dev.inspemax.com/tabs/orders/35ef2207-eb17-44d3-bf4d-8e586943a4fb",
+  "texto": "QA Runbox Prestadora Um Ltda\nOrdem de Serviço\n#OS-2026-0001\nEm execução\nQA Runbox Cliente Um Ltda\n\nPlanta QA Cliente 1 · Planta QA Cliente 1, Planta QA Cliente 1, Belém, PA\n\n18/11/2026 — 18/11/2026\nTestador Prestadora Um\nPendências para avançar o fluxo\n\nO backend mantém o estado atual até que as pendências abaixo sejam resolvidas.\n\n• Inspeção ainda está ativa · Gestão da prestadora\nJORNADA DA OS\nEm execução\n57%\nRESPONSÁVEL ATUAL\nTestador Prestadora Um\nPRAZO\n15/12/2026\nPRINCIPAL PENDÊNCIA\nInspeção ainda está ativa\nPRÓXIMA MELHOR AÇÃO\nResolver pendência\nServiço\n[QA Runbox] OS-02 · UT · Cliente 1 → Prestadora 1. Inspeção de solda circunferencial.\n100% planejado\n1 pendentes\nIdioma do relatório\nPortuguês (Brasil)\nSistema de unidades\nSistema métrico\nInspeções\n\n1 itens\n\nUT\nÁrea de testes QA\nTestador Prestadora Um\nEm planejamento\nRDOs\n\n0 itens\n\nDocumentos\n\n0 itens\n\nInício\nOSs\nInspeções\nRDOs\nSincronizar",
+  "campos": [],
+  "erros": []
+}

@@ -1,0 +1,31 @@
+{
+  "url": "https://portal-dev.inspemax.com/dashboard",
+  "texto": "Skip to content\nCUSTOMER PORTAL\n☰\nQR\nQA Runbox Cliente Um Ltda\nTC\nTestador Cliente Um\nCustomer administrator\nMAIN\nDashboard\nRequest work order\n+\nMy requests\nMy work orders\nNotifications\nADMINISTRATION\nMy company\nUsers\nAudit\nUnits / Plants\nProviders\nDOCUMENTS\nReports & Daily reports\nSUPPORT\nChange password\nSupport tickets\nv0.0.287 · build 286\nDashboard\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Um\nmarvmms+inspemax-c1@gmail.com\nSign out\nNew work order\nDashboard filters\n\nChoose a period and unit to refresh all indicators.\n\nUnit time zone: UTC\nFrom\nTo\nUnit\nAll\nClear\nRefresh\nALL CLEAR\nNo data to show for this period\n\nThere are no work orders, reports, or inspections for the selected filters yet. Expand the period, choose all units, or start a new request.\n\nReset period\nRequest a work order\nIndicators will appear automatically when the provider starts the service.",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "date",
+      "label": "From",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "label": "To",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "Unit\nAll",
+      "required": false
+    }
+  ],
+  "erros": []
+}

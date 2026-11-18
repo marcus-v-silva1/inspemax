@@ -1,0 +1,90 @@
+[
+ {
+  "sistema": "field",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Execução",
+  "tela": "Início",
+  "url": "https://field-dev.inspemax.com/tabs/home",
+  "linhasAvaliadas": 6,
+  "fora": 6,
+  "misto": 0,
+  "exemplos": [
+   "[es] INSPECCIONES EN CAMPO",
+   "[es] Órdenes de servicio",
+   "[es] Inspecciones pendientes",
+   "[es] Estado de sincronización",
+   "[es] 0 cambios pendientes",
+   "[es] Inspecciones"
+  ]
+ },
+ {
+  "sistema": "field",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Execução",
+  "tela": "OSs",
+  "url": "https://field-dev.inspemax.com/tabs/orders",
+  "linhasAvaliadas": 5,
+  "fora": 5,
+  "misto": 0,
+  "exemplos": [
+   "[es] Mis órdenes de trabajo",
+   "[es] Trabajos asignados a ti y a tus Equipos",
+   "[es] 1 inspecciones",
+   "[es] 1 pendientes",
+   "[es] Inspecciones"
+  ]
+ },
+ {
+  "sistema": "field",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Execução",
+  "tela": "Inspeções",
+  "url": "https://field-dev.inspemax.com/tabs/inspections",
+  "linhasAvaliadas": 6,
+  "fora": 5,
+  "misto": 0,
+  "exemplos": [
+   "[es] Inspecciones",
+   "[es] Planifica, ejecuta y registra evidencias",
+   "[es] 2 datos pendientes",
+   "[es] Continuar inspección",
+   "[es] 3 datos pendientes"
+  ]
+ },
+ {
+  "sistema": "field",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Execução",
+  "tela": "RDOs",
+  "url": "https://field-dev.inspemax.com/tabs/rdos",
+  "linhasAvaliadas": 1,
+  "fora": 1,
+  "misto": 0,
+  "exemplos": [
+   "[es] Inspecciones"
+  ]
+ },
+ {
+  "sistema": "field",
+  "papel": "p2",
+  "idioma": "pt",
+  "topico": "Execução",
+  "tela": "Sincronizar",
+  "url": "https://field-dev.inspemax.com/tabs/sync",
+  "linhasAvaliadas": 6,
+  "fora": 6,
+  "misto": 0,
+  "exemplos": [
+   "[es] CONTROL DE SUS DATOS",
+   "[es] Usted controla cuándo se envían los cambios",
+   "[es] 0 cambios pendientes",
+   "[es] Datos y formularios",
+   "[es] No hay cambios pendientes.",
+   "[es] Inspecciones"
+  ]
+ }
+]

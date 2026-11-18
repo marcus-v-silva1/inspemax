@@ -1,0 +1,23 @@
+{
+  "url": "https://field-dev.inspemax.com/tabs/inspections/2693b2d3-193f-4ae0-a140-6852e2b8c95f",
+  "texto": "QA Runbox Prestadora Dois Ltda\nUT · INS-2026-0001-1\nPlanejamento incompleto\nVocê pode preencher e salvar o relatório, mas as ações de avanço dependem das pendências abaixo.\n• Espessura · Planejamento da prestadora\n• Equipamento da prestadora · Planejamento da prestadora\nETAPA 7 DE 8\nRelatório\nSalvo neste aparelho\nRelatório técnico\n\nInforme responsáveis, conclusão e aprovação do relatório.\n\nSupervisor *\nInspetor do relatório\nQualificação do supervisor\nQualificação do inspetor\nVoltar\nContinuar\nInício\nOSs\nInspeções\nRDOs\nSincronizar",
+  "campos": [
+    {
+      "type": "text",
+      "name": "ion-input-2",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-3",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

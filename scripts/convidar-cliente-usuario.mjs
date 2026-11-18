@@ -1,0 +1,21 @@
+// Cliente administrador convida um usuário com outro perfil no portal. Uso: node scripts/convidar-cliente-usuario.mjs <cliente> <perfil> <alias>
+import { abrir, URLS } from './lib.mjs';
+import { loginPortal, escolherPrestadora } from './lib-portal.mjs';
+const [c, perfil, alias] = process.argv.slice(2);
+const { page, snap, fim } = await abrir(`evidencias/perfis/cliente${c}-convite-${alias}`);
+await loginPortal(page, snap, c);
+await escolherPrestadora(page, snap, 'QA Runbox Prestadora Um Ltda');
+await page.goto(`${URLS.portal}/usuarios`, { waitUntil: 'networkidle' }); await page.waitForTimeout(2000);
+const main = page.locator('main');
+await main.getByRole('button', { name: /Invite user|Convidar usuário/i }).first().click(); await page.waitForTimeout(1500);
+await main.getByRole('button', { name: /Send invitation|Enviar convite/i }).last().click(); await page.waitForTimeout(1000);
+await snap('envio-vazio');
+const dlg = main.locator('form, [role=dialog]').filter({ has: page.locator('select') }).last();
+await dlg.locator('input[type=text]').first().fill(`Testador ${perfil} Cliente ${c}`);
+await dlg.locator('input[type=email]').fill(`marvmms+inspemax-${alias}@gmail.com`);
+await dlg.locator('select').selectOption({ label: perfil });
+await snap('preenchido');
+await main.getByRole('button', { name: /Send invitation|Enviar convite/i }).last().click(); await page.getByText(/Sending|Enviando/).first().waitFor({ state: 'hidden', timeout: 60000 }).catch(() => console.log('AINDA ENVIANDO APOS 60s')); await page.waitForTimeout(2000);
+await snap('resultado');
+console.log('RESULTADO:', (await main.innerText()).replace(/\s+/g, ' ').slice(0, 700));
+await fim();

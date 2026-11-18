@@ -1,0 +1,13 @@
+Total notifications
+0
+Unread
+0
+Critical
+0
+Notification center
+Operational events and updates from your provider.
+All
+Unread
+Critical
+Mark all as read
+No notifications found.

@@ -1,0 +1,160 @@
+{
+  "url": "https://app-dev.inspemax.com/clientes/14ff675a-9598-4374-893f-50509a2d76ee?tab=summary",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n8\nTestador Prestadora Dois\nClientes\n/\nDetalhe\nQR\n\nCLIENTE\n\nQA Runbox Cliente Avulso P2 Ltda\n\n69120443000112\n\nVínculo ativo\nNão habilitado\nAtivo na operação\nPRÓXIMA AÇÃO\nAtivar Portal\nAtivar Portal\nResumo\nUnidades e contatos\nContrato e vínculo\nPortal\nOS e documentos\nHistórico e conflitos\nIDENTIDADE GLOBAL\n\nQA Runbox Cliente Avulso P2 Ltda\n\nIdentidade ativa\nVÍNCULO DA PRESTADORA\n\n200\n\nVínculo ativo\nOPERAÇÃO LOCAL\n\nAtivo na operação\n\n0 unidades\nPORTAL DA EMPRESA\n\nNão habilitado\n\n0 usuários ativos\n\nGOVERNANÇA DA PLATAFORMA\n\nIdentidade global\nRAZÃO SOCIAL\nQA Runbox Cliente Avulso P2 Ltda\nCNPJ\n69120443000112\nORIGEM\nCadastrado pela prestadora\n\nA prestadora pode solicitar uma correção, mas não altera estes dados diretamente.\n\nSUA PRESTADORA\n\nRelação e operação\nNOME INTERNO\nQA Runbox Cliente Avulso P2 Ltda\nNÚMERO DO CONTRATO\n200\nOPERAÇÃO LOCAL\nAtivo na operação\n\nContrato, nome interno e atividade valem apenas neste vínculo.",
+  "campos": [
+    {
+      "type": "search",
+      "label": "Buscar clientes",
+      "placeholder": "Nome, CNPJ, contato ou contrato",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "label": "Ordenar porNomeCNPJContratoStatus do PortalStatus do vínculoAtualização",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "PortalTodosNão habilitadoConvite pendenteAtivoSuspenso",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "VínculoTodosSolicitação pendenteVínculo ativoVínculo revogadoVínculo rejeitado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "ConviteTodosEnviadoAceitoExpiradoRevogado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OrigemTodosCadastrado pela prestadoraAutocadastradoConvidado pela plataformaImportadoOrigem não informada",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "OperaçãoTodosAtivo na operaçãoInativo na operação",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "UnidadesTodos Com unidades ativas  Sem unidades ativas ",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "label": "Itens por página2050100",
+      "required": false
+    },
+    {
+      "type": "text",
+      "name": "name",
+      "label": "Nome do administrador",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "email",
+      "name": "email",
+      "label": "E-mail",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "tel",
+      "name": "phone",
+      "label": "Celular",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "language",
+      "label": "IdiomaPortuguês (Brasil)InglêsEspanhol",
+      "required": false
+    },
+    {
+      "type": "text",
+      "name": "contractNumber",
+      "label": "Número do contrato",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "alias",
+      "label": "Nome interno",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "name": "notes",
+      "label": "Observações",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "operationalStatus",
+      "label": "Operação localAtivo na operaçãoInativo na operação",
+      "required": false
+    },
+    {
+      "type": "textarea",
+      "name": "reason",
+      "label": "MotivoInativar bloqueia novas operações desta prestadora, mas preserva histórico, Portal e outros vínculos.",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "field",
+      "label": "Campo Razão social  CNPJ  Idioma ",
+      "required": false
+    },
+    {
+      "type": "text",
+      "name": "proposedValue",
+      "label": "Valor proposto",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "name": "reason",
+      "label": "Motivo",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "name": "linkReason",
+      "label": "Motivo",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "name": "invitationReason",
+      "label": "Motivo",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

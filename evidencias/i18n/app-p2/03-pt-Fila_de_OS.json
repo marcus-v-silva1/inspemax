@@ -1,0 +1,43 @@
+{
+  "url": "https://app-dev.inspemax.com/solicitacoes-os",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n12\nTestador Prestadora Dois\nSolicitações de OS\n\nAnalise as solicitações dos clientes e converta o escopo aprovado em uma Ordem de Serviço.\n\nAtualizar\nFila atual\nProcessadas\nTodos os estados\nAguardando análise\nInformação solicitada\nTodos os clientes\nQA Runbox Cliente Avulso P2 Ltda\nQA Runbox Cliente Dois Ltda\nQA Runbox Cliente Um Ltda\nAplicar\nSolicitações\n0 solicitações\nNenhuma solicitação encontrada\nAguarde um novo envio do cliente.\nSelecione uma solicitação\nO detalhe, os anexos e o histórico serão exibidos aqui.",
+  "campos": [
+    {
+      "type": "search",
+      "name": "requestSearch",
+      "label": null,
+      "placeholder": "Buscar protocolo, cliente, projeto ou tag",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "select-one",
+      "name": "requestStatus",
+      "label": "Filtrar por estado",
+      "required": false
+    },
+    {
+      "type": "select-one",
+      "name": "requestCustomer",
+      "label": "Filtrar por cliente",
+      "required": false
+    },
+    {
+      "type": "date",
+      "name": "submittedFrom",
+      "label": "Enviada desde",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "submittedTo",
+      "label": "Enviada até",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

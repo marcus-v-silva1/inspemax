@@ -1,0 +1,19 @@
+{
+  "url": "https://portal-dev.inspemax.com/solicitar-os",
+  "texto": "Pular para o conteúdo\nPORTAL DO CLIENTE\n☰\nQR\nQA Runbox Cliente Dois Ltda\nTC\nTestador Cliente Dois\nAdministrador do Cliente\nPRINCIPAL\nDashboard\nSolicitar OS\n+\nMinhas Solicitações\nMinhas OS\nNotificações\nADMINISTRAÇÃO\nMinha empresa\nUsuários\nAuditoria\nUnidades / Plantas\nPrestadoras\nDOCUMENTOS\nRelatórios & RDO\nSUPORTE\nAlterar senha\nTickets de Suporte\nv0.0.287 · build 286\nSolicitar OS\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Dois\nmarvmms+inspemax-c2@gmail.com\nSair\nNova OS\n1\nIdentificação\n2\nServiço NDT\n3\nDocumentos\n4\nRevisão\nRevisão e confirmação\nQuase pronto!\nATIVO\nTAG-OS-08 — Vaso de pressão OS-08\nUNIDADE / PLANTA\nPlanta QA Cliente 2\nTIPO DE OS\nInspeção / verificação\nTÉCNICAS NDT\nUT\nNORMA / CÓDIGO DE REFERÊNCIA\nASME V Art. 4\nPRIORIDADE\nNormal\nDATA DESEJADA\n2026-12-15\nIDIOMA DO RELATÓRIO\nPortuguês (Brasil)\nSISTEMA DE UNIDADES\nSistema métrico\nConfirmo que as informações fornecidas são precisas e que tenho autorização para solicitar este serviço em nome de QA Runbox Cliente Dois Ltda.\n← Anterior\nEnviar solicitação",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "checkbox",
+      "label": "Confirmo que as informações fornecidas são precisas e que tenho autorização para solicitar este serviço em nome de QA Runbox Cliente Dois Ltda.",
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}
