@@ -1,0 +1,153 @@
+{
+ "selects": {
+  "Cliente": [
+   "QA Runbox Cliente Avulso P1 Ltda",
+   "QA Runbox Cliente Dois Ltda",
+   "QA Runbox Cliente Um Ltda"
+  ],
+  "Endereço / Filial": [
+   "QA Runbox Cliente Avulso P1 Ltda - Av. de Teste, 200 - Belém/PA"
+  ],
+  "Idioma do relatório": [
+   "Português (Brasil)",
+   "Inglês",
+   "Espanhol"
+  ],
+  "Sistema de unidades": [
+   "Sistema métrico"
+  ],
+  "EPI": [
+   "Capacete de Segurança",
+   "Óculos de Proteção",
+   "Protetor Auricular",
+   "Máscara Respiratória",
+   "Luvas de Segurança",
+   "Botina de Segurança",
+   "Outros",
+   "Não Aplicável"
+  ],
+  "Tipo": [
+   "Preventiva",
+   "Periódica",
+   "Corretiva",
+   "Corretiva Planejada",
+   "Melhoria",
+   "Inspeção / Verificação",
+   "Outros"
+  ],
+  "Turno": [
+   "Diurno",
+   "Noturno",
+   "Integral"
+  ],
+  "Hospedagem": [
+   "Sim",
+   "Não"
+  ],
+  "Mobilização": [
+   "Veículo próprio",
+   "Fretado",
+   "Aéreo",
+   "O Cliente fornece"
+  ],
+  "Prioridade": [
+   "Baixa",
+   "Normal",
+   "Alta",
+   "Urgente"
+  ],
+  "Responsável": [
+   "Testador Prestadora Um",
+   "Testador RT Prestadora 1"
+  ],
+  "Equipe": []
+ },
+ "inputs": [
+  {
+   "tag": "INPUT",
+   "type": "text",
+   "ph": "Nome do projeto",
+   "max": -1,
+   "min": "",
+   "rot": ""
+  },
+  {
+   "tag": "INPUT",
+   "type": "date",
+   "ph": "",
+   "max": -1,
+   "min": "",
+   "rot": ""
+  },
+  {
+   "tag": "INPUT",
+   "type": "date",
+   "ph": "",
+   "max": -1,
+   "min": "",
+   "rot": ""
+  },
+  {
+   "tag": "INPUT",
+   "type": "date",
+   "ph": "",
+   "max": -1,
+   "min": "",
+   "rot": ""
+  },
+  {
+   "tag": "INPUT",
+   "type": "checkbox",
+   "ph": "",
+   "max": -1,
+   "min": "",
+   "rot": ""
+  },
+  {
+   "tag": "INPUT",
+   "type": "text",
+   "ph": "Informe o TAG do equipamento",
+   "max": -1,
+   "min": "",
+   "rot": ""
+  },
+  {
+   "tag": "INPUT",
+   "type": "text",
+   "ph": "Informe o componente",
+   "max": -1,
+   "min": "",
+   "rot": ""
+  },
+  {
+   "tag": "INPUT",
+   "type": "text",
+   "ph": "Informe o número do desenho isométrico",
+   "max": -1,
+   "min": "",
+   "rot": ""
+  },
+  {
+   "tag": "INPUT",
+   "type": "text",
+   "ph": "Informe o número WPS/EPS",
+   "max": -1,
+   "min": "",
+   "rot": ""
+  },
+  {
+   "tag": "TEXTAREA",
+   "type": "textarea",
+   "ph": "Descreva os detalhes da ordem de serviço",
+   "max": -1,
+   "rot": ""
+  },
+  {
+   "tag": "TEXTAREA",
+   "type": "textarea",
+   "ph": "Revise ou complemente as informações enviadas pelo cliente",
+   "max": -1,
+   "rot": ""
+  }
+ ]
+}

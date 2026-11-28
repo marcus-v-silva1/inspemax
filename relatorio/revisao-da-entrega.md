@@ -202,3 +202,48 @@ Números atuais: 103 achados (30 bugs: 2 críticos, 7 altos, 18 médios, 3 baixo
 4. Apagar a pasta `C:\c\` criada por engano (2 prints de conferência). A remoção foi bloqueada pela trava de segurança e fica a seu cargo.
 
 Números atuais: 91 achados (27 bugs: 2 críticos, 7 altos, 15 médios, 3 baixos), 45 cenários, PDF com 43 páginas (inclui a seção 11, o fluxo por tela).
+
+## Reteste do BUG-15 e PDFs das 15 OS (28/11/2026)
+
+O cliente não reproduziu o BUG-15. Detalhes em `relatorio/avaliacao-bug15-e-pdfs.md` e na seção 15 do PDF.
+
+**BUG-15 reproduzido de novo, agora com a resposta da API:**
+- `GET /EquipmentType?contractId=…` devolve `[]` nas duas prestadoras;
+- os tipos são do Backoffice, por contrato;
+- contas com contrato configurado não mostram o problema.
+
+**Bloqueios oficiais (`/lifecycle`) das 10 inspeções:**
+- 8 inspeções têm só o equipamento;
+- OS-14 e OS-15 têm também a referência normativa, que não tem campo em nenhuma tela (novo **BUG-31**);
+- a espessura era falha do nosso script, mas o sistema aceita salvar o campo obrigatório vazio (BUG-16 reescrito);
+- a espessura foi preenchida nas 10 e deixou de bloquear.
+
+**PDFs:**
+
+| Documento | Resultado |
+|---|---|
+| PDF da Ordem de Serviço | Gerado em 10 de 15 OS e conferido campo a campo |
+| PDF do relatório de inspeção | 0 de 15: no portal fica desabilitado até o envio para análise, que o BUG-15 impede |
+
+**Achados novos:**
+- BUG-31, BUG-32 e BUG-33;
+- TRA-20 e DIG-10;
+- INC-38, INC-39 e INC-40.
+
+**Achados atualizados:** BUG-15, BUG-16, BUG-17 e BUG-10.
+
+**Totais:** 111 achados, 33 bugs e 61 cenários (CT-58 a CT-61). O PDF do relatório passou para 61 páginas.
+
+### Algum outro perfil faz o cadastro? (28/11)
+
+Não. Conferi os perfis da prestadora e o código do app e do portal:
+- o Administrador é o maior perfil da prestadora, e as contas de teste já são administradoras;
+- o Responsável Técnico vê Configurações "Somente leitura";
+- `POST /EquipmentType` não é chamado por nenhuma tela;
+- as técnicas são só lidas.
+
+Só o Backoffice (SUPER_ADMIN, `backoffice-dev.inspemax.com`) faz esses cadastros.
+
+O app-dev redireciona o usuário do Backoffice para `backoffice.inspemax.com`, que não existe (BUG-34, novo). Registrado como CT-62.
+
+**Totais:** 112 achados, 34 bugs e 62 cenários.

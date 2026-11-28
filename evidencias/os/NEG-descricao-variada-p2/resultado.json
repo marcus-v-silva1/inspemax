@@ -1,0 +1,50 @@
+{
+ "ref": "NEG-descricao",
+ "desc": "Sem descrição (campo sem asterisco)",
+ "digitado": {
+  "selects": {
+   "Cliente": "/Avulso/",
+   "Idioma": "/Português/",
+   "EPI": "/Capacete/",
+   "Tipo": "/Preventiva/",
+   "Turno": "/Diurno/",
+   "Hospedagem": "/Não/",
+   "Mobilização": "/Veículo/",
+   "Prioridade": "/Normal/",
+   "Responsável": "/./"
+  },
+  "datas": [
+   "2026-12-31",
+   "2026-12-30",
+   "2026-12-31"
+  ],
+  "textos": {
+   "Nome do projeto": "[QA Runbox] NEG sem descrição (não deve ser criada)"
+  }
+ },
+ "log": [],
+ "erros": [],
+ "invalidos": [],
+ "toast": [
+  "The Description field is required.",
+  "Erro ao criar ordem de serviço. Tente novamente."
+ ],
+ "post": {
+  "req": "------WebKitFormBoundaryCTAFClp9wprFiAma\r\nContent-Disposition: form-data; name=\"companyId\"\r\n\r\nb07b8fb0-f4fe-4fc7-bf22-7cb74ca9e6bb\r\n------WebKitFormBoundaryCTAFClp9wprFiAma\r\nContent-Disposition: form-data; name=\"customerId\"\r\n\r\n14ff675a-9598-4374-893f-50509a2d76ee\r\n------WebKitFormBoundaryCTAFClp9wprFiAma\r\nContent-Disposition: form-data; name=\"targetCustomerAddressId\"\r\n\r\n0e7e3bf3-e502-463e-838a-f68a7e7b4c0b\r\n------WebKitFormBoundaryCTAFClp9wprFiAma\r\nContent-Disposition: form-data; name=\"dueDate\"\r\n\r\n2026-12-31\r\n------WebKitFormBoundaryCTAFClp9wprFiAma\r\nContent-Disposition: form-data; name=\"plannedStartDate\"\r\n\r\n2026-12-30\r\n------WebKitFormBoundaryCTAFClp9wprFiAma\r\nContent-Disposition: form-data; name=\"plannedEndDate\"\r\n\r\n2026-12-31\r\n------WebKitFormBoundaryCTAFClp9wprFiAma\r\nContent-Disposition: form-data; name=\"shift\"\r\n\r\ndiurno\r\n------WebKitFormBoundaryCTAFClp9wprFiAma\r\nContent-Disposition: form-data; name=\"requireDailyWorkReports\"\r\n\r\nfalse\r\n------WebKitFormBoundaryCTAFClp9wprFiAma\r\nContent-Disposition: form-data; name=\"lodging\"\r\n\r\nnao\r\n------WebKitFormBoundaryCTAFClp9wprFiAma\r\nContent-Disposition: form-data; name=\"mobilization\"\r\n\r\nveiculo_proprio\r\n------WebKitFormBoundaryCTAFClp9wprFiAma\r\nContent-Disposition: form-data; name=\"type\"\r\n\r\nPREVENTIVE\r\n------WebKitFormBoundaryCTAFClp9wprFiAma\r\nContent-Disposition: form-data; name=\"userId\"\r\n\r\n7948a562-2b68-4706-b014-e3974019c637\r\n------WebKitFormBoundaryCTAFClp9wprFiAma\r\nContent-Disposition: form-data; name=\"priority\"\r\n\r\nNORMAL\r\n------WebKitFormBoundaryCTAFClp9wprFiAma\r\nContent-Disposition: form-data; name=\"project\"\r\n\r\n[QA Runbox] NEG sem descrição (não deve ser criada)\r\n------WebKitFormBoundaryCTAFClp9wprFiAma\r\nContent-Disposition: form-data; name=\"epi\"\r\n\r\ndatabase.epi.safetyHelmet\r\n------WebKitFormBoundaryCTAFClp9wprFiAma\r\nContent-Disposition: form-data; name=\"userAssignedToId\"\r\n\r\n7948a562-2b68-4706-b014-e3974019c637\r\n------WebKitFormBoundaryCTAFClp9wprFiAma\r\nContent-Disposition: form-data; name=\"reportLanguage\"\r\n\r\nPT_BR\r\n------WebKitFormBoundaryCTAFClp9wprFiAma\r\nContent-Disposition: form-data; name=\"measurementSystem\"\r\n\r\nMETRIC\r\n------WebKitFormBoundaryCTAFClp9wprFiAma\r\nContent-Disposition: form-data; name=\"providerOperationalContextVersion\"\r\n\r\n2\r\n------WebKitFormBoundaryCTAFClp9wprFiAma--\r\n",
+  "status": 400,
+  "res": {
+   "type": "https://httpstatuses.com/400",
+   "title": "Invalid request",
+   "status": 400,
+   "instance": "/api/ServiceOrder",
+   "errors": {
+    "Description": [
+     "The Description field is required.",
+     "A descrição é obrigatória."
+    ]
+   },
+   "traceId": "c0c2eededef04a618eb328e83cbdd5ad"
+  }
+ },
+ "pdf": null
+}

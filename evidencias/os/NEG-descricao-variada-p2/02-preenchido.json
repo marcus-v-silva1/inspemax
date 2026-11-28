@@ -1,0 +1,87 @@
+{
+  "url": "https://app-dev.inspemax.com/ordens-servico/consultar",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n14\nTestador Prestadora Dois\nNova Ordem\nFiltros e busca\nOrdens de serviços (7)\nQA Runbox Cliente Dois Ltda\n[QA Runbox] OS-17 · Ação & Reação \"Ñandú\" <b>negrito</b> 🔧\nOS-2026-0007\n19/12/2026\nEm planejamento\nAlta\n0 Inspeções\nPlanejamento incompleto\n0 informações pendentes\n16 de 16 informações preenchidas\nContinuar planejamento\nQA Runbox Cliente Avulso P2 Ltda\n[QA Runbox] OS-19 · mínimo\nOS-2026-0006\n30/12/2026\nEm planejamento\nMédia\n0 Inspeções\nPlanejamento incompleto\n2 informações pendentes\n14 de 16 informações preenchidas\nContinuar planejamento\nQA Runbox Cliente Avulso P2 Ltda\n[QA Runbox] OS-15 · MT · cliente não cadastrado\nOS-2026-0005\n14/12/2026\nEm planejamento\nMédia\n1 Inspeções\nPlanejamento incompleto\n0 informações pendentes\n15 de 15 informações preenchidas\nContinuar planejamento\nQA Runbox Cliente Dois Ltda\nVaso de pressão OS-12\nOS-2026-0004\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\nQA Runbox Cliente Dois Ltda\nVaso de pressão OS-11\nOS-2026-0003\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\nQA Runbox Cliente Um Ltda\nVaso de pressão OS-06\nOS-2026-0002\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\nQA Runbox Cliente Um Ltda\nVaso de pressão OS-05\nOS-2026-0001\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\n\nSelecione uma ordem de serviço para ver os detalhes\n\nNova Ordem de Serviço\nInformações Básicas\nCliente *\nEndereço / Filial\nProjeto *\nIdioma do relatório *\nSistema de unidades *\nO sistema de unidades define como os valores serão interpretados; os números não são convertidos.\nEPI *\nData Limite *\nTipo *\nData de Início Prevista\nData de Término Prevista\nTurno *\nHospedagem *\nMobilização *\nExigir RDOs publicados antes de concluir esta OS\n\nQuando ativo, a OS só poderá ser concluída após a publicação dos RDOs obrigatórios.\n\nTAG\nComponente\nNúmero do Desenho Isométrico\nNúmero WPS/EPS\nPrioridade *\nAtribuição\nResponsável *\nEquipe\nDescrição\nRestrições e observações da solicitação\nCancelar\nCriar Ordem de Serviço",
+  "campos": [
+    {
+      "type": "text",
+      "name": "ion-input-0",
+      "label": null,
+      "placeholder": "Nome do projeto",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "ion-input-1",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "ion-input-2",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "ion-input-3",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-4",
+      "label": null,
+      "placeholder": "Informe o TAG do equipamento",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-5",
+      "label": null,
+      "placeholder": "Informe o componente",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-6",
+      "label": null,
+      "placeholder": "Informe o número do desenho isométrico",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-7",
+      "label": null,
+      "placeholder": "Informe o número WPS/EPS",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "name": "ion-textarea-0",
+      "label": null,
+      "placeholder": "Descreva os detalhes da ordem de serviço",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "textarea",
+      "name": "ion-textarea-1",
+      "label": null,
+      "placeholder": "Revise ou complemente as informações enviadas pelo cliente",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

@@ -1,0 +1,116 @@
+[
+ {
+  "t": -4801,
+  "status": 200,
+  "url": "/Notification/unread-count",
+  "body": "{\"count\":15}"
+ },
+ {
+  "t": -4790,
+  "status": 200,
+  "url": "/company",
+  "body": "{\"id\":\"56a26379-e8c5-4eb5-98cb-d489c899f16e\",\"name\":\"QA Runbox Prestadora Um Ltda\",\"phone\":\"+55 91 99999-0000\",\"email\":\"marvmms+inspemax-p1@gmail.com\",\"document\":\"48213907000165\",\"createdAt\":\"2026-11-17T14:05:41.413692Z\",\"companyImage\":\"\",\"language\":\"pt-br\",\"permanentCode\":\"QAR001\"}"
+ },
+ {
+  "t": -4785,
+  "status": 200,
+  "url": "/User/me/language",
+  "body": "{\"providerLanguage\":\"pt-br\",\"uiLanguage\":\"pt-br\",\"effectiveUiLanguage\":\"pt-br\"}"
+ },
+ {
+  "t": -4762,
+  "status": 200,
+  "url": "/Team",
+  "body": "[]"
+ },
+ {
+  "t": -4746,
+  "status": 200,
+  "url": "/User",
+  "body": "[{\"companyId\":null,\"contractId\":null,\"isAdmin\":true,\"birthdate\":\"\",\"phone\":\"\",\"active\":true,\"mustChangePassword\":false,\"forceTotp\":false,\"uiLanguage\":\"pt-br\",\"providerLanguage\":\"pt-br\",\"effectiveUiLanguage\":\"pt-br\",\"contract\":null,\"profile\":null,\"roleCodes\":[\"ADMINISTRATOR\"],\"effectivePermissions\":[\"auditoria:approve\",\"auditoria:block\",\"auditoria:delete\",\"auditoria:export\",\"auditoria:read\",\"auditoria:update\",\"auditoria:write\",\"clientes:approve\",\"clientes:block\",\"clientes:delete\",\"clientes:export\",\"clientes:read\",\"clientes:update\",\"clientes:write\",\"company_settings:approve\",\"company_settings:block\",\"company_settings:delete\",\"company_settings:export\",\"company_settings:read\",\"company_settings:update\",\"company_settings:write\",\"customer_assets:approve\",\"customer_assets:block\",\"customer_assets:delete\",\"customer_assets:export\",\"customer_assets:read\",\"customer_assets:update\",\"customer_assets:write\",\"customer_portal_access:approve\",\"customer_portal_access:block\",\"customer_portal_access:delete\",\"customer_portal_access:export\",\"customer_portal_access:read\",\"customer_portal_access:update\",\"customer_portal_access:write\",\"equipes:approve\",\"equipes:block\",\"equipes:delete\",\"equipes:export\",\"equipes:read\",\"equipes:update\",\"equipes:write\",\"inspecao:approve\",\"inspecao:block\",\"inspecao:delete\",\"inspecao:export\",\"inspecao:read\",\"inspecao:update\",\"inspecao:write\",\"instrucoes_de_trabalho:approve\",\"instrucoes_de_trabalho:block\",\"instrucoes_de_trabalho:delete\",\"instrucoes_de_trabalho:export\",\"instruc"
+ },
+ {
+  "t": -4703,
+  "status": 200,
+  "url": "/Customer",
+  "body": "[{\"id\":\"8cef9ec2-084c-4af1-8e55-d4e21825d6ea\",\"name\":\"QA Runbox Cliente Avulso P1 Ltda\",\"identifier\":\"69120435000176\",\"language\":\"pt-BR\",\"defaultMeasurementSystem\":\"METRIC\",\"contractNumber\":\"200\",\"linkStatus\":\"ACTIVE\",\"addresses\":[{\"id\":\"cb9a8f27-a8d8-4c8d-b4df-5e8f5686f057\",\"code\":\"AV-P1-U1\",\"name\":\"Planta Avulso P1\",\"street\":\"Av. de Teste\",\"number\":\"200\",\"complement\":\"Galpão 1\",\"district\":\"Centro\",\"city\":\"Belém\",\"state\":\"PA\",\"zipCode\":\"66010000\",\"isPrincipal\":false,\"contactPortalUserId\":null,\"contact\":null,\"customerId\":\"8cef9ec2-084c-4af1-8e55-d4e21825d6ea\",\"timeZone\":\"America/Sao_Paulo\",\"active\":true,\"latitude\":0.00000000,\"longitude\":0.00000000}],\"isActive\":true},{\"id\":\"3800d42b-ac9d-4860-962f-9c38ce6b0ef4\",\"name\":\"QA Runbox Cliente Dois Ltda\",\"identifier\":\"57390222000185\",\"language\":\"pt-BR\",\"defaultMeasurementSystem\":\"METRIC\",\"contractNumber\":null,\"linkStatus\":\"ACTIVE\",\"addresses\":[{\"id\":\"96dd76f8-8ecc-4826-b311-5f312a419778\",\"code\":\"QA-C2-DUP\",\"name\":\"Planta Duplo Clique\",\"street\":\"Rua de Teste\",\"number\":\"200\",\"complement\":\"\",\"district\":\"Centro\",\"city\":\"Belém\",\"state\":\"PA\",\"zipCode\":\"66000-000\",\"isPrincipal\":false,\"contactPortalUserId\":null,\"contact\":null,\"customerId\":\"3800d42b-ac9d-4860-962f-9c38ce6b0ef4\",\"timeZone\":\"America/Sao_Paulo\",\"active\":true,\"latitude\":0.00000000,\"longitude\":0.00000000},{\"id\":\"d5ad9fb5-171f-405c-b510-9e0299a044bb\",\"code\":\"QA-C2-U1\",\"name\":\"Planta QA Cliente 2\",\"street\":\"Rua de Teste\",\"number\":\"100\",\"complement\":\"\",\"district\":\"Centro\",\"city\":\"Bel"
+ },
+ {
+  "t": -4665,
+  "status": 200,
+  "url": "/Team/settings",
+  "body": "{\"teamsModuleEnabled\":true,\"teamLeadershipEnabled\":true,\"eligibleLeaderRoleCodes\":[\"ADMINISTRATOR\",\"INSPECTOR\",\"MANAGER\",\"TECHNICAL_RESPONSIBLE\"],\"version\":2,\"impact\":{\"teams\":0,\"activeTeams\":0,\"activeMembers\":0,\"activeLeaders\":0,\"teamsWithoutLeader\":0,\"ineligibleLeaders\":0,\"activeServiceOrders\":0,\"activeInspections\":0,\"warnings\":[]},\"roleOptions\":[{\"code\":\"ADMINISTRATOR\",\"name\":\"Administrador da Prestadora\",\"active\":true,\"allowedForLeadership\":true},{\"code\":\"INSPECTOR\",\"name\":\"Inspetor\",\"active\":true,\"allowedForLeadership\":true},{\"code\":\"AUDITOR\",\"name\":\"Auditor\",\"active\":true,\"allowedForLeadership\":false},{\"code\":\"MANAGER\",\"name\":\"Gerente\",\"active\":true,\"allowedForLeadership\":true},{\"code\":\"TECHNICAL_RESPONSIBLE\",\"name\":\"Responsável Técnico\",\"active\":true,\"allowedForLeadership\":true},{\"code\":\"OPERATIONAL_ASSISTANT\",\"name\":\"Assistente Operacional\",\"active\":true,\"allowedForLeadership\":false}]}"
+ },
+ {
+  "t": -4629,
+  "status": 200,
+  "url": "/api/support/tickets/unread-count",
+  "body": "{\"count\":0}"
+ },
+ {
+  "t": -4263,
+  "status": 200,
+  "url": "/dashboard",
+  "body": "{\"periodStart\":\"2026-05-28T14:04:54.1441723Z\",\"periodEnd\":\"2026-11-28T14:04:54.1441723Z\",\"filters\":{\"customers\":[{\"id\":\"8cef9ec2-084c-4af1-8e55-d4e21825d6ea\",\"code\":\"\",\"name\":\"QA Runbox Cliente Avulso P1 Ltda\"},{\"id\":\"3800d42b-ac9d-4860-962f-9c38ce6b0ef4\",\"code\":\"\",\"name\":\"QA Runbox Cliente Dois Ltda\"},{\"id\":\"cc47296a-189b-4f5e-a28f-27c98161dc5d\",\"code\":\"\",\"name\":\"QA Runbox Cliente Um Ltda\"}],\"units\":[{\"id\":\"cb9a8f27-a8d8-4c8d-b4df-5e8f5686f057\",\"code\":\"AV-P1-U1\",\"name\":\"Planta Avulso P1\"},{\"id\":\"96dd76f8-8ecc-4826-b311-5f312a419778\",\"code\":\"QA-C2-DUP\",\"name\":\"Planta Duplo Clique\"},{\"id\":\"0f0517bb-aeda-452f-b72a-96fa1f562369\",\"code\":\"QA-C1-U1\",\"name\":\"Planta QA Cliente 1\"},{\"id\":\"d5ad9fb5-171f-405c-b510-9e0299a044bb\",\"code\":\"QA-C2-U1\",\"name\":\"Planta QA Cliente 2\"}],\"teams\":[],\"responsibles\":[{\"id\":\"d4aa7a1f-a8f4-43ee-a5b9-5c0e4b92c016\",\"code\":\"\",\"name\":\"Testador Prestadora Um\"},{\"id\":\"ee330f06-30a9-44c3-9eb9-7f3ff695ff1b\",\"code\":\"\",\"name\":\"Testador RT Prestadora 1\"}],\"techniques\":[{\"id\":null,\"code\":\"1\",\"name\":\"MagneticParticle\"},{\"id\":null,\"code\":\"2\",\"name\":\"Ultrasound\"},{\"id\":null,\"code\":\"3\",\"name\":\"Radiography\"},{\"id\":null,\"code\":\"4\",\"name\":\"LiquidPenetrant\"}]},\"serviceRequests\":{\"awaitingReview\":0,\"informationRequested\":0,\"overdue\":0},\"serviceOrderDeadlines\":{\"open\":5,\"dueSoon\":0,\"overdue\":0},\"inspectionOverview\":{\"pending\":5,\"inProgress\":0,\"underReview\":0,\"completed\":0,\"byTechnique\":[{\"name\":\"Ultrasound\",\"count\":3},{\"name\":\"MagneticParticle\",\"count\":2}]},\"documentWorkflow"
+ },
+ {
+  "t": 1040,
+  "status": 200,
+  "url": "/api/support/tickets/unread-count",
+  "body": "{\"count\":0}"
+ },
+ {
+  "t": 1040,
+  "status": 200,
+  "url": "/Team/settings",
+  "body": "{\"teamsModuleEnabled\":true,\"teamLeadershipEnabled\":true,\"eligibleLeaderRoleCodes\":[\"ADMINISTRATOR\",\"INSPECTOR\",\"MANAGER\",\"TECHNICAL_RESPONSIBLE\"],\"version\":2,\"impact\":{\"teams\":0,\"activeTeams\":0,\"activeMembers\":0,\"activeLeaders\":0,\"teamsWithoutLeader\":0,\"ineligibleLeaders\":0,\"activeServiceOrders\":0,\"activeInspections\":0,\"warnings\":[]},\"roleOptions\":[{\"code\":\"ADMINISTRATOR\",\"name\":\"Administrador da Prestadora\",\"active\":true,\"allowedForLeadership\":true},{\"code\":\"INSPECTOR\",\"name\":\"Inspetor\",\"active\":true,\"allowedForLeadership\":true},{\"code\":\"AUDITOR\",\"name\":\"Auditor\",\"active\":true,\"allowedForLeadership\":false},{\"code\":\"MANAGER\",\"name\":\"Gerente\",\"active\":true,\"allowedForLeadership\":true},{\"code\":\"TECHNICAL_RESPONSIBLE\",\"name\":\"Responsável Técnico\",\"active\":true,\"allowedForLeadership\":true},{\"code\":\"OPERATIONAL_ASSISTANT\",\"name\":\"Assistente Operacional\",\"active\":true,\"allowedForLeadership\":false}]}"
+ },
+ {
+  "t": 1040,
+  "status": 200,
+  "url": "/User",
+  "body": "[{\"companyId\":null,\"contractId\":null,\"isAdmin\":true,\"birthdate\":\"\",\"phone\":\"\",\"active\":true,\"mustChangePassword\":false,\"forceTotp\":false,\"uiLanguage\":\"pt-br\",\"providerLanguage\":\"pt-br\",\"effectiveUiLanguage\":\"pt-br\",\"contract\":null,\"profile\":null,\"roleCodes\":[\"ADMINISTRATOR\"],\"effectivePermissions\":[\"auditoria:approve\",\"auditoria:block\",\"auditoria:delete\",\"auditoria:export\",\"auditoria:read\",\"auditoria:update\",\"auditoria:write\",\"clientes:approve\",\"clientes:block\",\"clientes:delete\",\"clientes:export\",\"clientes:read\",\"clientes:update\",\"clientes:write\",\"company_settings:approve\",\"company_settings:block\",\"company_settings:delete\",\"company_settings:export\",\"company_settings:read\",\"company_settings:update\",\"company_settings:write\",\"customer_assets:approve\",\"customer_assets:block\",\"customer_assets:delete\",\"customer_assets:export\",\"customer_assets:read\",\"customer_assets:update\",\"customer_assets:write\",\"customer_portal_access:approve\",\"customer_portal_access:block\",\"customer_portal_access:delete\",\"customer_portal_access:export\",\"customer_portal_access:read\",\"customer_portal_access:update\",\"customer_portal_access:write\",\"equipes:approve\",\"equipes:block\",\"equipes:delete\",\"equipes:export\",\"equipes:read\",\"equipes:update\",\"equipes:write\",\"inspecao:approve\",\"inspecao:block\",\"inspecao:delete\",\"inspecao:export\",\"inspecao:read\",\"inspecao:update\",\"inspecao:write\",\"instrucoes_de_trabalho:approve\",\"instrucoes_de_trabalho:block\",\"instrucoes_de_trabalho:delete\",\"instrucoes_de_trabalho:export\",\"instruc"
+ },
+ {
+  "t": 1040,
+  "status": 200,
+  "url": "/Customer",
+  "body": "[{\"id\":\"8cef9ec2-084c-4af1-8e55-d4e21825d6ea\",\"name\":\"QA Runbox Cliente Avulso P1 Ltda\",\"identifier\":\"69120435000176\",\"language\":\"pt-BR\",\"defaultMeasurementSystem\":\"METRIC\",\"contractNumber\":\"200\",\"linkStatus\":\"ACTIVE\",\"addresses\":[{\"id\":\"cb9a8f27-a8d8-4c8d-b4df-5e8f5686f057\",\"code\":\"AV-P1-U1\",\"name\":\"Planta Avulso P1\",\"street\":\"Av. de Teste\",\"number\":\"200\",\"complement\":\"Galpão 1\",\"district\":\"Centro\",\"city\":\"Belém\",\"state\":\"PA\",\"zipCode\":\"66010000\",\"isPrincipal\":false,\"contactPortalUserId\":null,\"contact\":null,\"customerId\":\"8cef9ec2-084c-4af1-8e55-d4e21825d6ea\",\"timeZone\":\"America/Sao_Paulo\",\"active\":true,\"latitude\":0.00000000,\"longitude\":0.00000000}],\"isActive\":true},{\"id\":\"3800d42b-ac9d-4860-962f-9c38ce6b0ef4\",\"name\":\"QA Runbox Cliente Dois Ltda\",\"identifier\":\"57390222000185\",\"language\":\"pt-BR\",\"defaultMeasurementSystem\":\"METRIC\",\"contractNumber\":null,\"linkStatus\":\"ACTIVE\",\"addresses\":[{\"id\":\"96dd76f8-8ecc-4826-b311-5f312a419778\",\"code\":\"QA-C2-DUP\",\"name\":\"Planta Duplo Clique\",\"street\":\"Rua de Teste\",\"number\":\"200\",\"complement\":\"\",\"district\":\"Centro\",\"city\":\"Belém\",\"state\":\"PA\",\"zipCode\":\"66000-000\",\"isPrincipal\":false,\"contactPortalUserId\":null,\"contact\":null,\"customerId\":\"3800d42b-ac9d-4860-962f-9c38ce6b0ef4\",\"timeZone\":\"America/Sao_Paulo\",\"active\":true,\"latitude\":0.00000000,\"longitude\":0.00000000},{\"id\":\"d5ad9fb5-171f-405c-b510-9e0299a044bb\",\"code\":\"QA-C2-U1\",\"name\":\"Planta QA Cliente 2\",\"street\":\"Rua de Teste\",\"number\":\"100\",\"complement\":\"\",\"district\":\"Centro\",\"city\":\"Bel"
+ },
+ {
+  "t": 1100,
+  "status": 200,
+  "url": "/User/me/language",
+  "body": "{\"providerLanguage\":\"pt-br\",\"uiLanguage\":\"pt-br\",\"effectiveUiLanguage\":\"pt-br\"}"
+ },
+ {
+  "t": 1121,
+  "status": 200,
+  "url": "/Notification/unread-count",
+  "body": "{\"count\":15}"
+ },
+ {
+  "t": 1122,
+  "status": 200,
+  "url": "/Team",
+  "body": "[]"
+ },
+ {
+  "t": 1122,
+  "status": 200,
+  "url": "/company",
+  "body": "{\"id\":\"56a26379-e8c5-4eb5-98cb-d489c899f16e\",\"name\":\"QA Runbox Prestadora Um Ltda\",\"phone\":\"+55 91 99999-0000\",\"email\":\"marvmms+inspemax-p1@gmail.com\",\"document\":\"48213907000165\",\"createdAt\":\"2026-11-17T14:05:41.413692Z\",\"companyImage\":\"\",\"language\":\"pt-br\",\"permanentCode\":\"QAR001\"}"
+ },
+ {
+  "t": 1270,
+  "status": 200,
+  "url": "/Equipment?companyId=56a26379-e8c5-4eb5-98cb-d489c899f16e",
+  "body": "[]"
+ },
+ {
+  "t": 7039,
+  "status": 200,
+  "url": "/EquipmentType?contractId=03b51a85-77d1-46d7-8c2c-c480e132d91f",
+  "body": "[]"
+ }
+]

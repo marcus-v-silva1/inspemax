@@ -1,0 +1,19 @@
+{
+  "url": "https://portal-dev.inspemax.com/os",
+  "texto": "Skip to content\nCUSTOMER PORTAL\n☰\nQR\nQA Runbox Cliente Um Ltda\nTC\nTestador Cliente Um\nCustomer administrator\nMAIN\nDashboard\nRequest work order\n+\nMy requests\nMy work orders\nNotifications\nADMINISTRATION\nMy company\nUsers\nAudit\nUnits / Plants\nProviders\nDOCUMENTS\nReports & Daily reports\nSUPPORT\nChange password\nSupport tickets\nv0.0.287 · build 286\nMy work orders\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Dois Ltda\nTC\nTestador Cliente Um\nmarvmms+inspemax-c1@gmail.com\nSign out\nNew work order\nOPERATIONS AND TRACKING\nMy work orders\n\nTrack the planning, execution, and results of your work orders.\n\nRefresh\nIn progress\n0\nCompleted\n0\nPlanned\n2\nTotal work orders\n2\nAll\n2\nPending/planned\n2\nIn progress\n0\nCompleted\n0\n2 work order(s) found\nWORK ORDER\nWO-2026-0002\nPlanned\nTAG-OS-06\nVaso de pressão OS-06\nUnit\nPlanta QA Cliente 1\nTechniques\nÁrea de testes QA\nPlanned start\n2026-11-18T00:00:00Z\nView details\nWORK ORDER\nWO-2026-0001\nPlanned\nTAG-OS-05\nVaso de pressão OS-05\nUnit\nPlanta QA Cliente 1\nTechniques\nÁrea de testes QA\nPlanned start\n2026-11-18T00:00:00Z\nView details",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "search",
+      "label": "Search work order, asset or unit...",
+      "placeholder": "Search work order, asset or unit...",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

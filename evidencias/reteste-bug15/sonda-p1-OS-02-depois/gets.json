@@ -1,0 +1,27 @@
+[
+ {
+  "status": 200,
+  "url": "/api/v2/inspections/3b9a7647-f40a-487d-a8df-9c534d789440/lifecycle",
+  "body": "{\"entity\":\"INSPECTION\",\"id\":\"3b9a7647-f40a-487d-a8df-9c534d789440\",\"status\":\"PLANNING\",\"version\":1,\"stage\":\"PLANNING\",\"isOverdue\":false,\"completeness\":{\"complete\":false,\"completed\":14,\"required\":15},\"blockers\":[{\"code\":\"MISSING_PLANNING_FIELD\",\"labelKey\":\"planning.fields.providerEquipment\",\"field\":\"providerEquipment\",\"responsibleRole\":\"PROVIDER_PLANNER\"}],\"allowedActions\":[{\"code\":\"CANCEL\",\"labelKey\":\"lifecycle.actions.cancel\",\"group\":\"DESTRUCTIVE\",\"order\":50,\"requiresReason\":true,\"requiredFields\":[]}],\"blockedActions\":[],\"relations\":[]}"
+ },
+ {
+  "status": 200,
+  "url": "/Equipment?companyId=56a26379-e8c5-4eb5-98cb-d489c899f16e",
+  "body": "[]"
+ },
+ {
+  "status": 200,
+  "url": "/Inspection/types/manufacturing-standards",
+  "body": "[{\"value\":1,\"name\":\"ASME_VIII_Div1\",\"description\":\"ASME Seção VIII, Divisão 1\"},{\"value\":2,\"name\":\"ASME_VIII_Div2\",\"description\":\"ASME Seção VIII, Divisão 2\"},{\"value\":3,\"name\":\"ASME_IX\",\"description\":\"ASME Seção IX\"},{\"value\":4,\"name\":\"AWS_D1_1\",\"description\":\"AWS D1.1 (Structural Welding Code - Steel)\"},{\"value\":5,\"name\":\"ASME_B31_1\",\"description\":\"ASME B31.1 (Power Piping)\"},{\"value\":6,\"name\":\"ASME_B31_3\",\"description\":\"ASME B31.3 (Process Piping)\"},{\"value\":7,\"name\":\"API_1104\",\"description\":\"API 1104 (Welding of Pipelines and Related Facilities)\"}]"
+ },
+ {
+  "status": 200,
+  "url": "/InspectionProcedure",
+  "body": "[]"
+ },
+ {
+  "status": 200,
+  "url": "/Inspection/3b9a7647-f40a-487d-a8df-9c534d789440",
+  "body": "{\"ultrasoundReport\":{\"defaults\":{\"contractVersion\":\"1.0.0\",\"pieceIdentifier\":\"Área de testes QA\",\"tag\":\"TAG-OS-02\",\"joint\":null,\"drawingNumber\":\"ISO-OS-02\",\"drawingRevision\":null,\"material\":\"CARBON_STEEL\",\"otherMaterialType\":null,\"manufacturingProcess\":\"WELDED\",\"otherManufacturingProcess\":null,\"surfaceFinish\":null,\"otherSurfaceFinish\":null,\"couplant\":null,\"otherCouplant\":null,\"nominalThickness\":12.7,\"externalDiameter\":null,\"pieceTemperature\":null,\"procedureId\":null,\"procedureNumber\":null,\"procedureRevision\":null,\"applicableStandards\":[\"ASME V Art. 4\"],\"observations\":null,\"supervisorId\":null,\"inspectorId\":\"d4aa7a1f-a8f4-43ee-a5b9-5c0e4b92c016\",\"qualificationSupervisor\":null,\"qualificationInspector\":null,\"equipment\":null,\"transducers\":null,\"wedges\":null,\"discontinuities\":null,\"attachments\":null,\"blocks\":null,\"testDate\":null},\"context\":{\"serviceOrder\":\"OS-2026-0001\",\"inspection\":\"INS-2026-0001-1\",\"customer\":\"QA Runbox Cliente Um Ltda\",\"customerDocument\":\"57390214000139\",\"contractNumber\":null,\"project\":\"Vaso de pressão OS-02\",\"address\":\"Planta QA Cliente 1, Planta QA Cliente 1, Planta QA Cliente 1, Belém, PA\",\"component\":\"Área de testes QA\",\"tag\":\"TAG-OS-02\",\"drawingNumber\":\"ISO-OS-02\",\"procedure\":null,\"workInstruction\":null,\"standards\":\"ASME V Art. 4\",\"inspector\":\"Testador Prestadora Um\"}},\"id\":\"3b9a7647-f40a-487d-a8df-9c534d789440\",\"isDeleted\":false,\"createdAt\":\"2026-11-17T15:29:11.029638Z\",\"updatedAt\":\"2026-11-28T14:09:45.51064Z\",\"companyId\":\"56a26379-e8c5-4eb5-98cb-d489c899f16e\",\"title\":\"Área de testes QA\",\"description\":null,\"status\":\"PLANNING\",\"situation\":0,\"priority\":2,\"dueDate\":\"2026-12-15T00:00:00Z\",\"userAssignedToId\":\"d4aa7a1f-a8f4-43ee-a5b9-5c0e4b92c016\",\"inspectorId\":\"d4aa7a1f-a8f4-43ee-a5b9-5c0e4b92c016\",\"inspectorName\":\"Testador Prestadora Um\",\"planning\":{\"completedFields\":14,\"requiredFields\":15,\"pendingCount\":1,\"progressPercent\":93,\"isComplete\":false,\"pendingFields\":[{\"code\":\"providerEquipment\",\"translationKey\":\"planning.fields.providerEquipment\"}]},\"teamAssignedToId\":null,\"createdByUserId\":\"d4aa7a1f-a8f4-43ee-a5b9-5c0e4b92c016\",\"serviceOrderId\":\"35ef2207-eb17-44d3-bf4d-8e586943a4fb\",\"reportLanguage\":\"PT_BR\",\"measurementSystem\":\"METRIC\",\"operationalContextVersion\":2,\"type\":1,\"finder\":\"INS-2026-0001-1\",\"scheduledDate\":\"2026-11-18T00:00:00Z\",\"method\":2,\"completedDate\":null,\"providerEquipmentId\":null,\"providerEquipment\":null,\"surfaceType\":null,\"surfaceCondition\":null,\"surfaceTemperature\":null,\"accepted\":null,\"result\":null,\"procedureSnapshot\":null,\"w"
+ }
+]

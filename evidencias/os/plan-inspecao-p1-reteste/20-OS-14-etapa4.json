@@ -1,0 +1,55 @@
+{
+  "url": "https://app-dev.inspemax.com/ordens-servico/consultar",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipe\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n15\nTestador Prestadora Um\nNova Ordem\nFiltros e busca\nOrdens de serviços (5)\nQA Runbox Cliente Avulso P1 Ltda\n[QA Runbox] OS-14 · UT · cliente não cadastrado\nOS-2026-0005\n14/12/2026\nEm planejamento\nMédia\n1 Inspeções\nPlanejamento incompleto\n0 informações pendentes\n15 de 15 informações preenchidas\nContinuar planejamento\nQA Runbox Cliente Dois Ltda\nVaso de pressão OS-09\nOS-2026-0004\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\nQA Runbox Cliente Dois Ltda\nVaso de pressão OS-08\nOS-2026-0003\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\nQA Runbox Cliente Um Ltda\nVaso de pressão OS-03\nOS-2026-0002\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\nQA Runbox Cliente Um Ltda\nVaso de pressão OS-02\nOS-2026-0001\n14/12/2026\nEm andamento\nMédia\n1 Inspeções\nOS-2026-0005\nJORNADA DA OS\nEm planejamento\n29%\nRESPONSÁVEL ATUAL\nTestador Prestadora Um\nPRAZO\n14/12/2026\nPRINCIPAL PENDÊNCIA\nInspeção ainda está ativa\nPRÓXIMA MELHOR AÇÃO\nCompletar planejamento\nPendências para avançar o fluxo\nInspeção ainda está ativa\nHistórico do ciclo de vida\nCriação → Em planejamento\nCriação\n11/17/26, 1:51 PM\nmarvmms+inspemax-p1@gmail.com · API\nCliente\nQA Runbox Cliente Avulso P1 Ltda\nIdioma do relatório\nPortuguês (Brasil)\nSistema de unidades\nSistema métrico\nData Limite\n14/12/2026 21:00\nData Início Prevista\n18/11/2026\nData Término Prevista\n18/11/2026\nTurno\nDiurno\nHospedagem\nSim\nMobilização\nVeículo próprio\nTipo\nInspeção / Verificação\nNúmero de Inspeção\n1\nProjeto\n[QA Runbox] OS-14 · UT · cliente não cadastrado\nResponsável\nResponsável (ID: Testador Prestadora Um)\n\nCargo não disponível\n\nStatus\nEm planejamento\nPrioridade\nDescrição\n\n[QA Runbox] OS-14 · UT aberta pela Prestadora 1 para cliente não cadastrado.\n\nInformações Técnicas\nNúmero do Desenho Isométrico\n\nISO-OS-14\n\nNúmero WPS/EPS\n\nWPS-QA-OS-14\n\nTAG\n\nTAG-OS-14\n\nComponente\n\nTubulação OS-14\n\nInspeção (1)\nNova Inspeção\nRDO (0)\nNovo RDO\nQA Runbox Cliente Avulso P1 Ltda\nOS-2026-0005\n3\n\nPreencha as etapas abaixo para cadastrar a inspeção.\n\n1\nTipo de Ensaio\n2\nEquipamento\n3\nTipo de Teste e Escopo\n4\nInstruções de Trabalho\nTipos de Ensaio\nUltrassom (UT)\nPartículas Magnéticas (MT)\nLíquido Penetrante (PT)\nComponente / Material\nData de início *\nComponente *\nTAG/ID\nTipo de Material *\nEspessura (mm) *\nEquipamentos\nNovo Equipamento\nNenhum equipamento encontrado\nTipo de Teste\nEscopo\nDetalhes Técnicos\nNúmero do Desenho Isométrico\nNúmero WPS/EPS\nInstruções de Trabalho\nProcedimento Normativo\nNorma de Fabricação\nVoltar\nSalvar E Continuar Depois",
+  "campos": [
+    {
+      "type": "date",
+      "name": "ion-input-0",
+      "label": null,
+      "placeholder": "",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-1",
+      "label": null,
+      "placeholder": "Ex: Tubo de aço inoxidável",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-2",
+      "label": null,
+      "placeholder": "Ex: TAG-001",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-3",
+      "label": null,
+      "placeholder": "Ex: 12.7 mm",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-4",
+      "label": null,
+      "placeholder": "Ex: ISO-2023-005",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-5",
+      "label": null,
+      "placeholder": "Ex: WPS-UT-001",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

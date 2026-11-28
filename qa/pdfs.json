@@ -1,0 +1,189 @@
+{
+ "resumo": {
+  "pdfOsGerados": 10,
+  "pdfRelatorioGerados": 0,
+  "total": 15
+ },
+ "linhas": [
+  {
+   "os": "OS-01",
+   "origem": "Cliente 1 → Prestadora 1",
+   "metodo": "RT",
+   "pdfOs": "— (OS não pôde ser aberta)",
+   "conferencia": "—",
+   "pdfRelatorio": "Não existe: técnica RT não habilitada no contrato",
+   "bloqueios": "BUG-11 (Backoffice: habilitar RT)",
+   "evidencias": [
+    "evidencias/os/solicitacoes-c1-p1/04-OS-01-sem-RT.png"
+   ]
+  },
+  {
+   "os": "OS-02",
+   "origem": "Cliente 1 → Prestadora 1",
+   "metodo": "UT",
+   "pdfOs": "Gerado (OS-OS-2026-0001.pdf)",
+   "conferencia": "6/6 campos iguais à tela; datas iguais à API (tela −1 dia, BUG-17); 11 textos de modelo (BUG-32); método em inglês (TRA-20); endereço com os dados inválidos da unidade (BUG-10)",
+   "pdfRelatorio": "Não liberado: portal \"The PDF will be available when the report is submitted for review.\"",
+   "bloqueios": "Inspeção 14/15: equipamento (BUG-15)",
+   "evidencias": [
+    "evidencias/pdf/os-p1/OS-02-OS-OS-2026-0001.pdf"
+   ]
+  },
+  {
+   "os": "OS-03",
+   "origem": "Cliente 1 → Prestadora 1",
+   "metodo": "MT",
+   "pdfOs": "Gerado (OS-OS-2026-0002.pdf)",
+   "conferencia": "6/6 campos iguais à tela; datas iguais à API (tela −1 dia, BUG-17); 11 textos de modelo (BUG-32); método em inglês (TRA-20); endereço com os dados inválidos da unidade (BUG-10)",
+   "pdfRelatorio": "Não liberado: portal \"The PDF will be available when the report is submitted for review.\"",
+   "bloqueios": "Inspeção 14/15: equipamento (BUG-15)",
+   "evidencias": [
+    "evidencias/pdf/os-p1/OS-03-OS-OS-2026-0002.pdf"
+   ]
+  },
+  {
+   "os": "OS-04",
+   "origem": "Cliente 1 → Prestadora 2",
+   "metodo": "RT",
+   "pdfOs": "— (OS não pôde ser aberta)",
+   "conferencia": "—",
+   "pdfRelatorio": "Não existe: técnica RT não habilitada no contrato",
+   "bloqueios": "BUG-11 (Backoffice: habilitar RT)",
+   "evidencias": [
+    "evidencias/os/solicitacoes-c1-p2/04-OS-04-sem-RT.png"
+   ]
+  },
+  {
+   "os": "OS-05",
+   "origem": "Cliente 1 → Prestadora 2",
+   "metodo": "UT",
+   "pdfOs": "Gerado (OS-OS-2026-0001.pdf)",
+   "conferencia": "6/6 campos iguais à tela; datas iguais à API (tela −1 dia, BUG-17); 11 textos de modelo (BUG-32); método em inglês (TRA-20); endereço com os dados inválidos da unidade (BUG-10)",
+   "pdfRelatorio": "Não liberado: portal \"The PDF will be available when the report is submitted for review.\"",
+   "bloqueios": "Inspeção 14/15: equipamento (BUG-15)",
+   "evidencias": [
+    "evidencias/pdf/os-p2/OS-05-OS-OS-2026-0001.pdf"
+   ]
+  },
+  {
+   "os": "OS-06",
+   "origem": "Cliente 1 → Prestadora 2",
+   "metodo": "MT",
+   "pdfOs": "Gerado (OS-OS-2026-0002.pdf)",
+   "conferencia": "6/6 campos iguais à tela; datas iguais à API (tela −1 dia, BUG-17); 11 textos de modelo (BUG-32); método em inglês (TRA-20); endereço com os dados inválidos da unidade (BUG-10)",
+   "pdfRelatorio": "Não liberado: portal \"The PDF will be available when the report is submitted for review.\"",
+   "bloqueios": "Inspeção 14/15: equipamento (BUG-15)",
+   "evidencias": [
+    "evidencias/pdf/os-p2/OS-06-OS-OS-2026-0002.pdf"
+   ]
+  },
+  {
+   "os": "OS-07",
+   "origem": "Cliente 2 → Prestadora 1",
+   "metodo": "RT",
+   "pdfOs": "— (OS não pôde ser aberta)",
+   "conferencia": "—",
+   "pdfRelatorio": "Não existe: técnica RT não habilitada no contrato",
+   "bloqueios": "BUG-11 (Backoffice: habilitar RT)",
+   "evidencias": [
+    "evidencias/os/solicitacoes-c2-p1/04-OS-07-sem-RT.png"
+   ]
+  },
+  {
+   "os": "OS-08",
+   "origem": "Cliente 2 → Prestadora 1",
+   "metodo": "UT",
+   "pdfOs": "Gerado (OS-OS-2026-0003.pdf)",
+   "conferencia": "6/6 campos iguais à tela; datas iguais à API (tela −1 dia, BUG-17); 11 textos de modelo (BUG-32); método em inglês (TRA-20)",
+   "pdfRelatorio": "Não liberado: portal \"O PDF estará disponível quando o relatório for enviado para análise.\"",
+   "bloqueios": "Inspeção 14/15: equipamento (BUG-15)",
+   "evidencias": [
+    "evidencias/pdf/os-p1/OS-08-OS-OS-2026-0003.pdf"
+   ]
+  },
+  {
+   "os": "OS-09",
+   "origem": "Cliente 2 → Prestadora 1",
+   "metodo": "MT",
+   "pdfOs": "Gerado (OS-OS-2026-0004.pdf)",
+   "conferencia": "6/6 campos iguais à tela; datas iguais à API (tela −1 dia, BUG-17); 11 textos de modelo (BUG-32); método em inglês (TRA-20)",
+   "pdfRelatorio": "Não liberado: portal \"O PDF estará disponível quando o relatório for enviado para análise.\"",
+   "bloqueios": "Inspeção 14/15: equipamento (BUG-15)",
+   "evidencias": [
+    "evidencias/pdf/os-p1/OS-09-OS-OS-2026-0004.pdf"
+   ]
+  },
+  {
+   "os": "OS-10",
+   "origem": "Cliente 2 → Prestadora 2",
+   "metodo": "RT",
+   "pdfOs": "— (OS não pôde ser aberta)",
+   "conferencia": "—",
+   "pdfRelatorio": "Não existe: técnica RT não habilitada no contrato",
+   "bloqueios": "BUG-11 (Backoffice: habilitar RT)",
+   "evidencias": [
+    "evidencias/os/solicitacoes-c2-p2/04-OS-10-sem-RT.png"
+   ]
+  },
+  {
+   "os": "OS-11",
+   "origem": "Cliente 2 → Prestadora 2",
+   "metodo": "UT",
+   "pdfOs": "Gerado (OS-OS-2026-0003.pdf)",
+   "conferencia": "6/6 campos iguais à tela; datas iguais à API (tela −1 dia, BUG-17); 11 textos de modelo (BUG-32); método em inglês (TRA-20)",
+   "pdfRelatorio": "Não liberado: portal \"O PDF estará disponível quando o relatório for enviado para análise.\"",
+   "bloqueios": "Inspeção 14/15: equipamento (BUG-15)",
+   "evidencias": [
+    "evidencias/pdf/os-p2/OS-11-OS-OS-2026-0003.pdf"
+   ]
+  },
+  {
+   "os": "OS-12",
+   "origem": "Cliente 2 → Prestadora 2",
+   "metodo": "MT",
+   "pdfOs": "Gerado (OS-OS-2026-0004.pdf)",
+   "conferencia": "6/6 campos iguais à tela; datas iguais à API (tela −1 dia, BUG-17); 11 textos de modelo (BUG-32); método em inglês (TRA-20)",
+   "pdfRelatorio": "Não liberado: portal \"O PDF estará disponível quando o relatório for enviado para análise.\"",
+   "bloqueios": "Inspeção 14/15: equipamento (BUG-15)",
+   "evidencias": [
+    "evidencias/pdf/os-p2/OS-12-OS-OS-2026-0004.pdf"
+   ]
+  },
+  {
+   "os": "OS-13",
+   "origem": "Prestadora 1 → não cadastrado",
+   "metodo": "RT",
+   "pdfOs": "— (OS não pôde ser aberta)",
+   "conferencia": "—",
+   "pdfRelatorio": "Não existe: técnica RT não habilitada no contrato",
+   "bloqueios": "BUG-11 (Backoffice: habilitar RT)",
+   "evidencias": [
+    "evidencias/mapeamento/inspecao-OS-2026-0001-p1/02-form.png"
+   ]
+  },
+  {
+   "os": "OS-14",
+   "origem": "Prestadora 1 → não cadastrado",
+   "metodo": "UT",
+   "pdfOs": "Gerado (OS-OS-2026-0005.pdf)",
+   "conferencia": "6/6 campos iguais à tela; datas iguais à API (tela −1 dia, BUG-17); 11 textos de modelo (BUG-32); método em inglês (TRA-20)",
+   "pdfRelatorio": "Não liberado: inspeção não sai do planejamento (cliente sem portal)",
+   "bloqueios": "Inspeção 13/15: referência normativa (BUG-31) + equipamento (BUG-15)",
+   "evidencias": [
+    "evidencias/pdf/os-p1/OS-14-OS-OS-2026-0005.pdf"
+   ]
+  },
+  {
+   "os": "OS-15",
+   "origem": "Prestadora 2 → não cadastrado",
+   "metodo": "MT",
+   "pdfOs": "Gerado (OS-OS-2026-0005.pdf)",
+   "conferencia": "6/6 campos iguais à tela; datas iguais à API (tela −1 dia, BUG-17); 11 textos de modelo (BUG-32); método em inglês (TRA-20)",
+   "pdfRelatorio": "Não liberado: inspeção não sai do planejamento (cliente sem portal)",
+   "bloqueios": "Inspeção 13/15: referência normativa (BUG-31) + equipamento (BUG-15)",
+   "evidencias": [
+    "evidencias/pdf/os-p2/OS-15-OS-OS-2026-0005.pdf"
+   ]
+  }
+ ]
+}

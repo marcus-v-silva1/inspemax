@@ -1,0 +1,36 @@
+{
+ "ref": "NEG-mascara",
+ "desc": "Máscara Respiratória sem modelo",
+ "digitado": {
+  "selects": {
+   "Cliente": "/Avulso/",
+   "Idioma": "/Português/",
+   "EPI": "/Máscara/",
+   "Tipo": "/Preventiva/",
+   "Turno": "/Diurno/",
+   "Hospedagem": "/Não/",
+   "Mobilização": "/Veículo/",
+   "Prioridade": "/Normal/",
+   "Responsável": "/./"
+  },
+  "datas": [
+   "2026-12-31",
+   "2026-12-30",
+   "2026-12-31"
+  ],
+  "textos": {
+   "Nome do projeto": "[QA Runbox] NEG máscara sem modelo (não deve ser criada)",
+   "Descreva os detalhes": "NEG"
+  }
+ },
+ "log": [],
+ "erros": [],
+ "invalidos": [
+  "respiratoryMaskModel"
+ ],
+ "toast": [
+  "serviceOrder.modal.validation.respiratoryMaskModel.required"
+ ],
+ "post": null,
+ "pdf": null
+}

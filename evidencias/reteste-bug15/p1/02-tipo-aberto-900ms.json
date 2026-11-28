@@ -1,0 +1,71 @@
+{
+  "url": "https://app-dev.inspemax.com/equipamentos",
+  "texto": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipe\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n15\nTestador Prestadora Um\nEquipamentos\nNovo Equipamento\nNome\tTipo\tModelo\tNúmero de Série\tFabricante\tValidade da Calibração\tTransdutor\tAções\n\nNenhum equipamento encontrado\n\nMostrando 0–0 de 0 itens\n\nNovo Equipamento\nIdentificação *\nTipo *\nModelo *\nNúmero de Série *\nFabricante *\nNúmero de Referência\nNúmero de Patrimônio\nValidade da calibração\nCancelar\nCriar Equipamento",
+  "campos": [
+    {
+      "type": "text",
+      "name": "ion-input-0",
+      "label": null,
+      "placeholder": "Pesquisar...",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-1",
+      "label": null,
+      "placeholder": "Identificação do equipamento",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-2",
+      "label": null,
+      "placeholder": "Modelo do equipamento",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-3",
+      "label": null,
+      "placeholder": "Número de série do equipamento",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-4",
+      "label": null,
+      "placeholder": "Nome do fabricante",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-5",
+      "label": null,
+      "placeholder": "Número de referência (opcional)",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "text",
+      "name": "ion-input-6",
+      "label": null,
+      "placeholder": "Número de patrimônio (opcional)",
+      "required": false,
+      "maxlength": -1
+    },
+    {
+      "type": "date",
+      "name": "ion-input-7",
+      "label": null,
+      "placeholder": "Selecione a data de validade (opcional)",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

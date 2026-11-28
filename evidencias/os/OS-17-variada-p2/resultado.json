@@ -1,0 +1,114 @@
+{
+ "ref": "OS-17",
+ "desc": "P2 → Cliente 2 cadastrado · Espanhol · caracteres especiais/HTML/emoji",
+ "digitado": {
+  "selects": {
+   "Cliente": "/Cliente Dois/",
+   "Idioma": "/Português/",
+   "EPI": "/Máscara/",
+   "Tipo": "/^Corretiva$/",
+   "Turno": "/Integral/",
+   "Hospedagem": "/Sim/",
+   "Mobilização": "/Fretado/",
+   "Prioridade": "/Alta/",
+   "Responsável": "/./"
+  },
+  "datas": [
+   "2026-12-20",
+   "2026-12-10",
+   "2026-12-12"
+  ],
+  "textos": {
+   "Informe o modelo da máscara": "PFF2 <3M> 8822 “ç”",
+   "Nome do projeto": "[QA Runbox] OS-17 · Ação & Reação \"Ñandú\" <b>negrito</b> 🔧",
+   "TAG do equipamento": "TAG/Ç-17#ñ",
+   "componente": "Junta 'soldada' Ø 6\" — 90°",
+   "isométrico": "ISO_17\\A",
+   "WPS": "WPS-17 (rev. ß)",
+   "Descreva os detalhes": "[QA Runbox] OS-17 <script>alert(\"xss\")</script> <img src=x onerror=alert(1)> Linha com acentos: ação, coração, pão, ü, €, ±, ≤, µm, ºC.",
+   "Revise ou complemente": "<i>itálico?</i> & 50% → ok ✔"
+  }
+ },
+ "log": [],
+ "erros": [],
+ "invalidos": [],
+ "toast": [
+  "Ordem de serviço criada com sucesso!"
+ ],
+ "post": {
+  "req": "------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"companyId\"\r\n\r\nb07b8fb0-f4fe-4fc7-bf22-7cb74ca9e6bb\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"customerId\"\r\n\r\n3800d42b-ac9d-4860-962f-9c38ce6b0ef4\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"targetCustomerAddressId\"\r\n\r\n96dd76f8-8ecc-4826-b311-5f312a419778\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"dueDate\"\r\n\r\n2026-12-20\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"plannedStartDate\"\r\n\r\n2026-12-10\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"plannedEndDate\"\r\n\r\n2026-12-12\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"shift\"\r\n\r\nintegral\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"requireDailyWorkReports\"\r\n\r\nfalse\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"lodging\"\r\n\r\nsim\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"mobilization\"\r\n\r\nfretado\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"type\"\r\n\r\nCORRECTIVE\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"userId\"\r\n\r\n7948a562-2b68-4706-b014-e3974019c637\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"priority\"\r\n\r\nHIGH\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"description\"\r\n\r\n[QA Runbox] OS-17 <script>alert(\"xss\")</script> <img src=x onerror=alert(1)> Linha com acentos: ação, coração, pão, ü, €, ±, ≤, µm, ºC.\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"notes\"\r\n\r\n<i>itálico?</i> & 50% → ok ✔\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"project\"\r\n\r\n[QA Runbox] OS-17 · Ação & Reação \"Ñandú\" <b>negrito</b> 🔧\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"epi\"\r\n\r\ndatabase.epi.respiratoryMask\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"respiratoryMaskModel\"\r\n\r\nPFF2 <3M> 8822 “ç”\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"tagId\"\r\n\r\nTAG/Ç-17#ñ\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"component\"\r\n\r\nJunta 'soldada' Ø 6\" — 90°\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"isometricDrawingNumber\"\r\n\r\nISO_17\\A\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"wpsEpsNumber\"\r\n\r\nWPS-17 (rev. ß)\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"userAssignedToId\"\r\n\r\n7948a562-2b68-4706-b014-e3974019c637\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"reportLanguage\"\r\n\r\nPT_BR\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"measurementSystem\"\r\n\r\nMETRIC\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT\r\nContent-Disposition: form-data; name=\"providerOperationalContextVersion\"\r\n\r\n2\r\n------WebKitFormBoundaryxUgw3GAa9GYy6wxT--\r\n",
+  "status": 201,
+  "res": {
+   "id": "88dd6dc6-2297-4b5f-9449-c0ba74f4094c",
+   "companyId": "b07b8fb0-f4fe-4fc7-bf22-7cb74ca9e6bb",
+   "dueDate": "2026-12-20T00:00:00Z",
+   "plannedStartDate": "2026-12-10T00:00:00Z",
+   "plannedEndDate": "2026-12-12T00:00:00Z",
+   "shift": "integral",
+   "requireDailyWorkReports": false,
+   "lodging": "sim",
+   "mobilization": "fretado",
+   "component": "Junta 'soldada' Ø 6\" — 90°",
+   "tagId": "TAG/Ç-17#ñ",
+   "epi": "database.epi.respiratoryMask",
+   "epiOtherDescription": null,
+   "respiratoryMaskModel": "PFF2 <3M> 8822 “ç”",
+   "status": "PLANNING",
+   "origin": "MANUAL",
+   "type": "CORRECTIVE",
+   "numberOfInspections": 0,
+   "customerName": "QA Runbox Cliente Dois Ltda",
+   "customerId": "3800d42b-ac9d-4860-962f-9c38ce6b0ef4",
+   "targetCustomerAddressId": "96dd76f8-8ecc-4826-b311-5f312a419778",
+   "customerImageUrl": null,
+   "usersIdsInvolved": [
+    "7948a562-2b68-4706-b014-e3974019c637"
+   ],
+   "usersInvolved": [
+    {
+     "id": "7948a562-2b68-4706-b014-e3974019c637",
+     "name": "Testador Prestadora Dois",
+     "email": "marvmms+inspemax-p2@gmail.com",
+     "userImage": ""
+    }
+   ],
+   "teamsIdsInvolved": [],
+   "teamsInvolved": [],
+   "userId": "7948a562-2b68-4706-b014-e3974019c637",
+   "teamId": null,
+   "priority": "HIGH",
+   "reportLanguage": "PT_BR",
+   "measurementSystem": "METRIC",
+   "operationalContextVersion": 1,
+   "operationalContextLockedAtUtc": null,
+   "canChangeOperationalContext": true,
+   "hasMeasurementValues": false,
+   "description": "[QA Runbox] OS-17 <script>alert(\"xss\")</script> <img src=x onerror=alert(1)> Linha com acentos: ação, coração, pão, ü, €, ±, ≤, µm, ºC.",
+   "notes": "<i>itálico?</i> & 50% → ok ✔",
+   "project": "[QA Runbox] OS-17 · Ação & Reação \"Ñandú\" <b>negrito</b> 🔧",
+   "isometricDrawingNumber": "ISO_17\\A",
+   "wpsEpsNumber": "WPS-17 (rev. ß)",
+   "userAssignedToId": "7948a562-2b68-4706-b014-e3974019c637",
+   "inspectorId": "7948a562-2b68-4706-b014-e3974019c637",
+   "inspectorName": "Testador Prestadora Dois",
+   "planning": {
+    "completedFields": 16,
+    "requiredFields": 16,
+    "pendingCount": 0,
+    "progressPercent": 100,
+    "isComplete": true,
+    "pendingFields": []
+   },
+   "finder": "OS-2026-0007",
+   "files": [],
+   "inspections": [],
+   "rdos": [],
+   "requestOrigin": null,
+   "correctsServiceOrder": null,
+   "correctiveOrders": []
+  }
+ },
+ "numero": "OS-2026-0007",
+ "pdf": "evidencias/pdf/PDFs-das-OS/P2-OS-17_OS-2026-0007.pdf",
+ "tela": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n14\nTestador Prestadora Dois\nNova Ordem\nFiltros e busca\nOrdens de serviços (7)\nQA Runbox Cliente Dois Ltda\n[QA Runbox] OS-17 · Ação & Reação \"Ñandú\" <b>negrito</b> 🔧\nOS-2026-0007\n19/12/2026\nEm planejamento\nAlta\n0 Inspeções\nPlanejamento incompleto\n0 informações pendentes\n16 de 16 informações preenchidas\nContinuar planejamento\nQA Runbox Cliente Avulso P2 Ltda\n[QA Runbox] OS-19 · mínimo\nOS-2026-0006\n30/12/2026\nEm planejamento\nMédia\n0 Inspeções\nPlanejamento incompleto\n2 informações pendentes\n14 de 16 informações preenchidas\nContinuar planejamento\nQA Runbox Cliente Avulso P2 Ltda\n[QA Runbox] OS-15 · MT · cliente não cadastrado\nOS-2026-0005\n14/12/2026\nEm planejamento\nMédia\n1 Inspeções\nPlanejamento incompleto\n0 informações pendentes\n15 de 15 informações preenchidas\nContinuar planejamento\nQA Runbox Cliente Dois Ltda\nVaso de pressão OS-12\nOS-2026-0004\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\nQA Runbox Cliente Dois Ltda\nVaso de pressão OS-11\nOS-2026-0003\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\nQA Runbox Cliente Um Ltda\nVaso de pressão OS-06\nOS-2026-0002\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\nQA Runbox Cliente Um Ltda\nVaso de pressão OS-05\nOS-2026-0001\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\nOS-2026-0007\nJORNADA DA OS\nEm planejamento\n29%\nRESPONSÁVEL ATUAL\nTestador Prestadora Dois\nPRAZO\n19/12/2026\nPRINCIPAL PENDÊNCIA\nNenhuma inspeção ativa\nPRÓXIMA MELHOR AÇÃO\nCompletar planejamento\nPendências para avançar o fluxo\nNenhuma inspeção ativa\nHistórico do ciclo de vida\nCriação → Em planejamento\nCriação\n11/28/26, 7:14 PM\nmarvmms+inspemax-p2@gmail.com · API\nCliente\nQA Runbox Cliente Dois Ltda\nIdioma do relatório\nPortuguês (Brasil)\nSistema de unidades\nSistema métrico\nData Limite\n19/12/2026 21:00\nData Início Prevista\n09/12/2026\nData Término Prevista\n11/12/2026\nTurno\nIntegral\nHospedagem\nSim\nMobilização\nFretado\nTipo\nCorretiva\nNúmero de Inspeção\n0\nProjeto\n[QA Runbox] OS-17 · Ação & Reação \"Ñandú\" <b>negrito</b> 🔧\nResponsável\nResponsável (ID: Testador Prestadora Dois)\n\nCargo não disponível\n\nStatus\nEm planejamento\nPrioridade\nDescrição\n\n[QA Runbox] OS-17 <script>alert(\"xss\")</script> <img src=x onerror=alert(1)> Linha com acentos: ação, coração, pão, ü, €, ±, ≤, µm, ºC.\n\nInformações Técnicas\nNúmero do Desenho Isométrico\n\nISO_17\\A\n\nNúmero WPS/EPS\n\nWPS-17 (rev. ß)\n\nTAG\n\nTAG/Ç-17#ñ\n\nComponente\n\nJunta 'soldada' Ø 6\" — 90°\n\nInspeção (0)\nNova Inspeção\nRDO (0)\nNovo RDO"
+}

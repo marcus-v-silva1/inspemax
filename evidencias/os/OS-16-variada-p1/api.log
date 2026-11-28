@@ -1,0 +1,13 @@
+POST 200 https://api-dev.inspemax.com/Auth/login req={"email":"marvmms+inspemax-p1@gmail.com","password":"***"} res={"tokens":{"token":"***
+POST 201 https://api-dev.inspemax.com/api/ServiceOrder req=------WebKitFormBoundaryoS8WQbyIF7kirHki
+Content-Disposition: form-data; name="companyId"
+
+56a26379-e8c5-4eb5-98cb-d489c899f16e
+------WebKitFormBoundaryoS8WQbyIF7kirHki
+Content-Disposition: form-data; name="customerId"
+
+cc47296a-189b-4f5e-a28f-27c98161dc5d
+------WebKitFormBoundaryoS8WQbyIF7kirHki
+Content-Disposition: form-data; name="targetCustomerAddressId"
+
+0f0517bb-aeda-452f-b72a-96f res={"id":"2642f862-bde6-4412-9996-098aa9de8fc1","companyId":"56a26379-e8c5-4eb5-98cb-d489c899f16e","dueDate":"2026-12-01T00:00:00Z","plannedStartDate":"2026-12-01T00:00:00Z","plannedEndDate":"2026-12-01T00:00:00Z","shift":"noturno","requireDailyWorkReports":false,"lodging":"nao","mobilization":"aereo","component":"Vaso de pressão V-101","tagId":"TAG-16-V101","epi":"database.epi.safetyHelmet,database.

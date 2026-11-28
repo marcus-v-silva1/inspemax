@@ -10,7 +10,7 @@ export const URLS = {
 
 export async function abrir(dir, { mobile = false, state } = {}) {
   fs.mkdirSync(dir, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ channel: 'chrome' }); // Chrome instalado: o headless_shell do Playwright some desta máquina (antivírus?)
   const opts = mobile ? devices['Pixel 7'] : { viewport: { width: 1366, height: 800 } };
   const ctx = await browser.newContext({
     ...opts, locale: 'pt-BR', recordVideo: { dir: `${dir}/video` },

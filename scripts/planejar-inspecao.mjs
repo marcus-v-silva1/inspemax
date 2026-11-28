@@ -3,8 +3,10 @@ import { abrir, URLS } from './lib.mjs';
 import { loginApp } from './lib-app.mjs';
 import fs from 'node:fs';
 const [n, ...pares] = process.argv.slice(2);
-const dir = `evidencias/os/plan-inspecao-p${n}`;
+const dir = `evidencias/os/plan-inspecao-p${n}${process.env.SUF || ''}`;
 const { page, snap, fim } = await abrir(dir);
+let ciclo = null; // último /lifecycle lido: bloqueios oficiais da API
+page.on('response', async r => { if (/\/lifecycle$/.test(r.url()) && r.request().method() === 'GET') ciclo = await r.json().catch(() => null); });
 await loginApp(page, snap, n);
 const out = [];
 async function escolher(m, rot, re) {
@@ -41,8 +43,9 @@ for (const par of pares) {
   // etapa 1
   const data = m.locator('input[type=date], input[type=datetime-local]').first(); if (await data.count()) await data.fill('2026-11-18');
   await escolher(m, 'Tipo de Material', /Aço Carbono/);
-  const esp = m.locator('[formcontrolname=thickness] input, input[formcontrolname=thickness]').first();
-  if (await esp.count()) await esp.fill('12.7'); else console.log('sem espessura');
+  // o campo não tem formcontrolname no DOM; o placeholder "Ex: 12.7 mm" é o identificador estável
+  const esp = m.locator('input[placeholder*="12.7"]:not([disabled])').first();
+  if (await esp.count()) { await esp.fill('12.7'); console.log('ESPESSURA preenchida:', await esp.inputValue()); } else console.log('sem espessura');
   await snap(`${ref}-etapa1`);
   let r = { os, ref, tec };
   if (!(await proximo(m, 'etapa 1'))) { r.status = 'Parou na etapa 1'; out.push(r); continue; }
@@ -59,7 +62,13 @@ for (const par of pares) {
   await snap(`${ref}-etapa4`);
   await m.locator('ion-button').filter({ hasText: /Salvar|Concluir|Finalizar|Cadastrar/i }).last().click(); await page.waitForTimeout(4000);
   const d = await snap(`${ref}-salvo`);
-  r.status = 'Salvo'; r.erros = d.erros; out.push(r);
+  r.status = 'Salvo'; r.erros = d.erros;
+  ciclo = null; await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000);
+  await page.getByText(os).first().click().catch(() => {}); await page.waitForTimeout(5000);
+  r.bloqueios = ciclo ? ciclo.blockers.map(b => b.field) : 'lifecycle não lido';
+  r.acoes = ciclo ? ciclo.allowedActions.map(a => a.code) : null;
+  console.log('APÓS SALVAR', ref, JSON.stringify(r));
+  out.push(r);
 }
 console.log('RESULTADO', JSON.stringify(out));
 fs.writeFileSync(`${dir}/resultado.json`, JSON.stringify(out, null, 1));

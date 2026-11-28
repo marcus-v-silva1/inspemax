@@ -641,12 +641,13 @@
         "Save unit"
       ],
       "esperado": "Validação: número numérico/‘S/N’, CEP 00000-000, fuso de uma lista",
-      "obtido": "API devolve 201 e a unidade QA-C1-U1 fica ativa com dados inválidos (não pode ser excluída, só desativada)",
+      "obtido": "API devolve 201 e a unidade QA-C1-U1 fica ativa com dados inválidos (não pode ser excluída, só desativada). Impacto confirmado em 28/11: o PDF da OS do Cliente 1 sai com 'Planta QA Cliente 1, Planta QA Cliente 1 - Planta QA Cliente 1 - Belém/PA - CEP: QA-C1-U1' e o portal mostra 'Unit time zone: Planta QA Cliente 1'",
       "frequencia": "1 de 1",
       "evidencias": [
         "evidencias/cadastros/unidade-cliente1/05-preenchido.png",
         "evidencias/cadastros/unidade-cliente1/06-resultado.png",
-        "evidencias/cadastros/unidade-cliente1/api.log"
+        "evidencias/cadastros/unidade-cliente1/api.log",
+        "evidencias/pdf/os-p1/OS-02-OS-OS-2026-0001.pdf"
       ]
     },
     {
@@ -740,11 +741,12 @@
         "Ver 'NDT technique(s)' na etapa 2"
       ],
       "esperado": "RT disponível (a prestadora lista 'Radiografia' no próprio Dashboard)",
-      "obtido": "Só MT, PT e UT, com as duas prestadoras. As 4 OS de RT abertas por cliente ficam impedidas. Causa provável: em Configurações a prestadora só tem MT/PT/UT como técnicas ativas (RT não contratada no plano) — depende do Backoffice",
+      "obtido": "Só MT, PT e UT, com as duas prestadoras. As 4 OS de RT abertas por cliente ficam impedidas. Causa provável: em Configurações a prestadora só tem MT/PT/UT como técnicas ativas (RT não contratada no plano) — depende do Backoffice. Confirmado no código (28/11): o app só lê as técnicas (GET /NdtTechnique) e Configurações é somente leitura para todos os perfis; habilitar RT é do Backoffice",
       "frequencia": "Sempre",
       "evidencias": [
         "evidencias/os/solicitacoes-c1-p1/04-OS-01-sem-RT.png",
-        "evidencias/mapeamento/app-prestadora1/02-Dashboard.png"
+        "evidencias/mapeamento/app-prestadora1/02-Dashboard.png",
+        "evidencias/perfis-backoffice/analise-codigo.txt"
       ]
     },
     {
@@ -1068,21 +1070,32 @@
       "area": "App de campo",
       "perfil": "Prestadora 1 / 2",
       "os": "OS-02, 03, 05, 06, 08, 09, 11, 12",
-      "ambiente": "app-dev v0.1.320 · /equipamentos",
-      "titulo": "Não há tipos de equipamento: prestadora não cadastra equipamento e nenhuma inspeção pode avançar",
+      "ambiente": "app-dev v0.1.320 · /equipamentos · contratos 03b51a85-77d1-46d7-8c2c-c480e132d91f (Prestadora 1) e 302f845b-060a-4408-8e22-c738156e2c65 (Prestadora 2) · reteste 28/11/2026",
+      "titulo": "Prestadora criada pelo cadastro público não tem tipos de equipamento: não cadastra equipamento e nenhuma inspeção sai do planejamento",
       "passos": [
-        "Equipamentos → Novo Equipamento",
-        "Abrir o campo 'Tipo *'",
-        "Tentar planejar a inspeção (etapa 2 Equipamento) e executar no app de campo"
+        "Usar uma prestadora criada pelo cadastro público do app (Plano Gratuito). Com um contrato configurado no Backoffice com tipos de equipamento o problema NÃO aparece: é o que explica não reproduzir",
+        "Equipamentos → Novo Equipamento → abrir \"Tipo *\" e esperar 8 s",
+        "No DevTools (Rede), ver a chamada GET /EquipmentType?contractId=<contrato da prestadora>",
+        "Configurações → Geral: \"Estas configurações são administradas pela equipe Inspemax no Backoffice\" (a prestadora não tem onde cadastrar tipos)",
+        "Abrir a inspeção: GET /api/v2/inspections/<id>/lifecycle"
       ],
-      "esperado": "Lista de tipos (ex.: aparelho de UT, yoke de MT) para cadastrar o equipamento e vinculá-lo à inspeção",
-      "obtido": "Lista 'Tipo *' vazia nas duas prestadoras (sem erro de API). Inspeção fica com pendência 'Equipamento da prestadora'; o relatório de campo é salvo e sincronizado, mas a inspeção continua 'Em planejamento' e a OS para em 'Em execução 57% · Inspeção ainda está ativa'. Nenhuma OS chega à revisão/entrega ao cliente",
-      "frequencia": "Sempre",
+      "esperado": "Contrato novo já vem com os tipos de equipamento das técnicas ativas (UT, MT, PT), ou a prestadora consegue cadastrá-los; a inspeção sai do planejamento",
+      "obtido": "GET /EquipmentType?contractId=… devolve 200 com [] nas duas prestadoras (lista vazia em 0,9 s, 3 s e 8 s). Sem tipo não há equipamento (GET /Equipment → []) e o /lifecycle de cada inspeção fica 'PLANNING' com o único bloqueio providerEquipment (14 de 15 itens) e a única ação CANCEL. Por isso nenhuma inspeção vai para análise e o PDF do relatório nunca é liberado ao cliente (botão 'Baixar PDF' desabilitado). Nenhum perfil da prestadora resolve: o maior é o Administrador (que as contas de teste já têm), o Responsável Técnico vê a mesma tela, e no código do app o cadastro de tipo (POST /EquipmentType) existe no serviço mas nenhuma tela o chama. Só o Backoffice (usuário SUPER_ADMIN da Inspemax) configura tipos e técnicas",
+      "frequencia": "Sempre: 2 de 2 prestadoras, 10 de 10 inspeções (reteste 28/11 com a resposta da API registrada)",
       "evidencias": [
-        "evidencias/cadastros/equipamentos-p1/03-UT-QA-P1-tipo-aberto.png",
-        "evidencias/cadastros/equipamentos-p2/03-UT-QA-P2-tipo-aberto.png",
-        "evidencias/os/OS-02-app-apos-campo/02-os.png"
-      ]
+        "evidencias/reteste-bug15/p1/04-tipo-aberto-8000ms.png",
+        "evidencias/reteste-bug15/p1/gets.json",
+        "evidencias/reteste-bug15/p2/04-tipo-aberto-8000ms.png",
+        "evidencias/reteste-bug15/p2/gets.json",
+        "evidencias/mapeamento/app-prestadora1/13-Configurac_o_es.png",
+        "evidencias/reteste-bug15/sonda-p1-OS-02-depois/gets.json",
+        "evidencias/reteste-bug15/bloqueios-p1/resultado.json",
+        "evidencias/reteste-bug15/bloqueios-p2/resultado.json",
+        "evidencias/perfis-backoffice/analise-codigo.txt",
+        "evidencias/mapeamento/app-prestadora1rt/10-Equipamentos.png",
+        "evidencias/mapeamento/app-prestadora1rt/13-Configurac_o_es.png"
+      ],
+      "sugestao": "Popular os tipos de equipamento ao criar o contrato (ou ao ativar a técnica) e permitir que a prestadora cadastre tipos; no mínimo, avisar na tela de equipamentos que não há tipos configurados"
     },
     {
       "id": "BUG-16",
@@ -1092,18 +1105,20 @@
       "perfil": "Prestadora 1",
       "os": "OS-02, OS-03",
       "ambiente": "app-dev v0.1.320",
-      "titulo": "Campo obrigatório 'Espessura (mm) *' do planejamento da inspeção não é exigido (API recebe clearFields: thickness)",
+      "titulo": "Planejamento da inspeção salva com 'Espessura (mm) *' vazia: o obrigatório não é exigido",
       "passos": [
         "OS → inspeção → Continuar planejamento",
         "Deixar 'Espessura (mm) *' vazio e salvar"
       ],
       "esperado": "Bloquear o salvamento até informar a espessura",
-      "obtido": "Salva com PATCH 200 e clearFields ['providerEquipmentId','thickness']; a pendência só aparece depois no app de campo",
+      "obtido": "Na 1ª rodada o nosso script não preencheu a espessura (procurava o campo pelo seletor errado) e o sistema deixou avançar e salvar mesmo assim: PATCH 200 com clearFields ['providerEquipmentId','thickness']. A pendência só aparece depois, no app de campo e no /lifecycle (thickness). Reteste 28/11: com 12.7 preenchido, o PATCH não limpa mais thickness e o bloqueio some nas 10 inspeções",
       "evidencias": [
         "evidencias/os/plan-inspecao-p1/api.log",
-        "evidencias/field/relatorio-OS-03-offline/01-etapa-1.png"
+        "evidencias/field/relatorio-OS-03-offline/01-etapa-1.png",
+        "evidencias/reteste-bug15/sonda-p1-OS-02/gets.json",
+        "evidencias/reteste-bug15/sonda-p1-OS-02-depois/gets.json"
       ],
-      "frequencia": "10 de 10 planejamentos de inspeção"
+      "frequencia": "10 de 10 na 1ª rodada; corrigido nos dados em 28/11"
     },
     {
       "id": "BUG-17",
@@ -1120,10 +1135,13 @@
         "Comparar app web e app de campo"
       ],
       "esperado": "Mesmas datas nos dois sistemas",
-      "obtido": "App web: Data Limite 14/12/2026 21:00 e Início Previsto 17/11/2026. App de campo: prazo 15/12/2026 e período 18/11/2026",
+      "obtido": "App web: Data Limite 14/12/2026 21:00 e Início Previsto 17/11/2026. App de campo: prazo 15/12/2026 e período 18/11/2026. Reteste 28/11: o PDF da OS imprime o valor gravado (18/11, igual à API '2026-11-18T00:00:00Z' e ao que foi digitado), mas a tela da OS no app mostra 17/11 e o portal '17/11/2026, 21:00' — o mesmo documento diverge da tela nas 10 OS",
       "evidencias": [
         "evidencias/os/OS-02-app-apos-campo/02-os.png",
-        "evidencias/field/OS-02-iniciar/01-os.png"
+        "evidencias/field/OS-02-iniciar/01-os.png",
+        "evidencias/pdf/os-p2/OS-06-OS-OS-2026-0002.pdf",
+        "evidencias/pdf/os-p2/02-OS-05-tela.png",
+        "evidencias/pdf/portal-c2-p1/04-OS-2026-0003-rodape.png"
       ],
       "frequencia": "1 de 1 (OS-02 comparada nos dois apps)"
     },
@@ -1979,6 +1997,358 @@
         "evidencias/i18n/field-p2-es/02-atual-OSs.png",
         "evidencias/i18n/field-p2-es/05-atual-Sincronizar.png"
       ]
+    },
+    {
+      "id": "BUG-31",
+      "tipo": "Bug",
+      "severidade": "ALTA",
+      "area": "Planejamento",
+      "perfil": "Prestadora 1 / 2",
+      "os": "OS-14, OS-15",
+      "ambiente": "app-dev v0.1.320 · Nova Ordem, Editar OS, planejamento da inspeção · field-dev",
+      "titulo": "OS aberta pela prestadora (Nova Ordem) exige 'Referência normativa', mas nenhuma tela permite informá-la",
+      "passos": [
+        "Nova Ordem para cliente não cadastrado → criar inspeção UT/MT → planejar as 4 etapas",
+        "Procurar o campo de norma em Nova Ordem, OS ⋮ → Editar e nas 4 etapas do planejamento",
+        "No app de campo, preencher \"Normas aplicáveis (uma por linha) *\" e sincronizar",
+        "Ler GET /api/v2/inspections/<id>/lifecycle"
+      ],
+      "esperado": "Campo de referência normativa na Nova Ordem ou no planejamento (nas OS que vêm de solicitação ela vem do campo \"Norma\" do cliente)",
+      "obtido": "Nenhuma das telas tem o campo. O /lifecycle das 2 inspeções fica com os bloqueios standardReference e providerEquipment (13 de 15). Preencher as normas no app de campo não resolve: a pendência 'Referência normativa · Planejamento da prestadora' continua. Mesmo com equipamento, OS-14 e OS-15 nunca chegariam ao PDF",
+      "frequencia": "2 de 2 OS abertas pela prestadora",
+      "evidencias": [
+        "evidencias/pdf/os-p1-OS-14/03-editar.png",
+        "evidencias/reteste-bug15/bloqueios-p1/06-OS-14.png",
+        "evidencias/reteste-bug15/bloqueios-p1/resultado.json",
+        "evidencias/reteste-bug15/bloqueios-p2/resultado.json",
+        "evidencias/field/relatorio-OS-14/04-etapa-4.png"
+      ]
+    },
+    {
+      "id": "BUG-32",
+      "tipo": "Bug",
+      "severidade": "MÉDIA",
+      "area": "Documentos (PDF)",
+      "perfil": "Prestadora 1 / 2",
+      "os": "OS-02, 03, 05, 06, 08, 09, 11, 12, 14, 15",
+      "ambiente": "app-dev · OS ⋮ → Imprimir / PDF (GET /api/ServiceOrder/<id>/pdf)",
+      "titulo": "PDF da Ordem de Serviço sai com textos de modelo não preenchidos",
+      "passos": [
+        "Abrir a OS → ⋮ → Imprimir / PDF",
+        "Ler cabeçalho, item 5.1 e assinaturas"
+      ],
+      "esperado": "Documento pronto para assinatura: logotipo da prestadora, equipamentos reais, hash e data/hora da assinatura digital (ou campos em branco)",
+      "obtido": "11 trechos de modelo em todos os 10 PDFs: '[ personalizável · Documento técnico e operacional · Uso interno · Confidencial ]', caixa 'Logotipo / Logo da empresa', 'EQUIPAMENTOS A MOBILIZAR: [Aparelho UT / projetor Ir-192 / kit LP / kit RX — listar principais]' e, nas 3 assinaturas, 'Hash: [código automático] · Data/Hora: [DD/MM/AAAA HH:MM:SS]'. O rodapé diz que o documento 'deve ser assinado pelo Gestor e pelo Cliente'",
+      "frequencia": "10 de 10 PDFs",
+      "evidencias": [
+        "evidencias/pdf/os-p1/OS-02-OS-OS-2026-0001.pdf",
+        "evidencias/pdf/os-p2/OS-06-OS-OS-2026-0002.pdf",
+        "evidencias/pdf/comparacao-os.json"
+      ]
+    },
+    {
+      "id": "BUG-33",
+      "tipo": "Bug",
+      "severidade": "BAIXA",
+      "area": "Documentos (PDF)",
+      "perfil": "Prestadora 1 / 2",
+      "ambiente": "app-dev · PDF da OS",
+      "titulo": "Caixas de seleção do PDF da OS: a marcada sai como caractere inválido e o status 'Planejada' não marca nenhuma opção",
+      "passos": [
+        "Baixar o PDF de uma OS Planejada e de uma Em andamento",
+        "Ver PRIORIDADE e STATUS"
+      ],
+      "esperado": "Caixa marcada legível e o status real da OS refletido (ou a lista de status do sistema)",
+      "obtido": "A opção marcada aparece como '▯?' (o caractere não existe na fonte; no texto extraído vira \\u0000). O PDF só tem Aberta / Em andamento / Concluída: nas 8 OS 'Planejada' nenhuma caixa é marcada; 'Em planejamento' vira 'Aberta'",
+      "frequencia": "10 de 10 (glifo); 8 de 10 (status)",
+      "evidencias": [
+        "evidencias/pdf/os-p2/OS-06-OS-OS-2026-0002.pdf",
+        "evidencias/pdf/os-p1/OS-14-OS-OS-2026-0005.pdf"
+      ]
+    },
+    {
+      "id": "TRA-20",
+      "tipo": "Tradução",
+      "prioridade": "MÉDIA",
+      "area": "Documentos (PDF)",
+      "perfil": "Prestadora / Cliente",
+      "ambiente": "PDF da OS e portal (detalhe da OS)",
+      "titulo": "Método END sai como nome interno em inglês: 'Ultrasound' e 'MagneticParticle'",
+      "passos": [
+        "Baixar o PDF de uma OS UT e de uma MT (idioma do relatório: Português)",
+        "Portal → Minhas OS → detalhe → Inspeções"
+      ],
+      "esperado": "'Ultrassom (UT)' / 'Partículas Magnéticas (MT)', como no app",
+      "obtido": "PDF: '01 Ultrasound' e '01 MagneticParticle' (sem espaço, nome do enum). Portal: 'Área de testes QA (Ultrasound)'",
+      "evidencias": [
+        "evidencias/pdf/os-p2/OS-06-OS-OS-2026-0002.pdf",
+        "evidencias/pdf/portal-c2-p1/04-OS-2026-0003-rodape.png"
+      ]
+    },
+    {
+      "id": "DIG-10",
+      "tipo": "Digitação",
+      "prioridade": "BAIXA",
+      "area": "Documentos (PDF)",
+      "perfil": "Prestadora",
+      "ambiente": "app-dev · Imprimir / PDF",
+      "titulo": "Nome do arquivo do PDF repete o prefixo: 'OS-OS-2026-0001.pdf'",
+      "passos": [
+        "OS ⋮ → Imprimir / PDF"
+      ],
+      "esperado": "'OS-2026-0001.pdf'",
+      "obtido": "'OS-OS-2026-0001.pdf' nos 10 downloads (no rodapé também: 'OS OS-2026-0005')",
+      "evidencias": [
+        "evidencias/pdf/os-p1/resultado.json",
+        "evidencias/pdf/os-p2/resultado.json"
+      ]
+    },
+    {
+      "id": "INC-38",
+      "tipo": "Inconsistência",
+      "prioridade": "MÉDIA",
+      "area": "Documentos (PDF)",
+      "perfil": "Prestadora 1 / 2",
+      "ambiente": "app-dev · PDF da OS",
+      "titulo": "PDF da OS: cargos inventados, numeração quebrada, seção vazia e campos trocados",
+      "passos": [
+        "Baixar o PDF de qualquer OS",
+        "Comparar com a tela da OS"
+      ],
+      "esperado": "Cargos reais (ou em branco), seções na ordem, sem blocos vazios, descrição do serviço = descrição da OS",
+      "obtido": "Inspetor sai como 'Gestor / Coordenador · Inspemax' e o mesmo usuário como 'Engenheiro Responsável' na aprovação; o REGISTRO é o e-mail. '5.1 Mobilização e Logística' fica dentro da seção 04; a seção 05 é só um título e a página 2 abre com um bloco cinza vazio. 'DESCRIÇÃO DO SERVIÇO / ATIVIDADE' repete o componente ('Área de testes QA'). CNPJ sem máscara (57390214000139). Telefone e contato na obra em branco (não há onde informar)",
+      "frequencia": "10 de 10",
+      "evidencias": [
+        "evidencias/pdf/os-p2/OS-06-OS-OS-2026-0002.pdf",
+        "evidencias/pdf/os-p1/OS-14-OS-OS-2026-0005.pdf"
+      ]
+    },
+    {
+      "id": "INC-39",
+      "tipo": "Inconsistência",
+      "prioridade": "MÉDIA",
+      "area": "Portal",
+      "perfil": "Cliente 1 (portal em inglês)",
+      "ambiente": "portal-dev v0.0.287 · My work orders",
+      "titulo": "Portal em inglês troca o número do documento: OS-2026-0001 vira 'WO-2026-0001'",
+      "passos": [
+        "Portal em English → My work orders"
+      ],
+      "esperado": "O número do documento é o mesmo em qualquer idioma (é a chave que cliente e prestadora usam para conversar)",
+      "obtido": "Lista e detalhe mostram WO-2026-0001 / WO-2026-0002; a prestadora, o PDF e os e-mails usam OS-2026-0001. Na mesma lista: 'Technique: Área de testes QA' (o componente no lugar da técnica) e 'Planned start 2026-11-18T00:00:00Z'",
+      "evidencias": [
+        "evidencias/pdf/portal-c1-p1/03-OS-2026-0001-lista.png",
+        "evidencias/pdf/portal-c1-p1/04-OS-2026-0001-detalhe.png"
+      ]
+    },
+    {
+      "id": "INC-40",
+      "tipo": "Inconsistência",
+      "prioridade": "MÉDIA",
+      "area": "Portal",
+      "perfil": "Cliente 1 / 2",
+      "ambiente": "portal-dev · Minhas OS → detalhe",
+      "titulo": "Cliente vê 'Pronta para executar · Nenhuma pendência' enquanto a inspeção está travada, e não tem acesso ao PDF da OS que deveria assinar",
+      "passos": [
+        "Portal → Minhas OS → abrir OS-2026-0003 (Cliente 2 → Prestadora 1)",
+        "Comparar com o /lifecycle da inspeção no app"
+      ],
+      "esperado": "Jornada coerente com a inspeção (ou \"aguardando planejamento da prestadora\") e o PDF da OS disponível ao cliente, já que o documento diz que precisa da assinatura dele",
+      "obtido": "Jornada 'Pronta para executar 43% · Principal pendência: Nenhuma pendência neste estágio' com a inspeção 'Em planejamento' bloqueada por equipamento. As únicas ações são 'Baixar PDF' (do relatório, desabilitado) e 'Aprovar e assinar' (desabilitado); o PDF da Ordem de Serviço só existe no app da prestadora",
+      "frequencia": "8 de 8 OS no portal",
+      "evidencias": [
+        "evidencias/pdf/portal-c2-p1/03-OS-2026-0003-detalhe.png",
+        "evidencias/pdf/portal-c2-p1/04-OS-2026-0003-rodape.png"
+      ]
+    },
+    {
+      "id": "BUG-34",
+      "tipo": "Bug",
+      "severidade": "MÉDIA",
+      "area": "Acesso",
+      "perfil": "Usuário do Backoffice (SUPER_ADMIN)",
+      "ambiente": "app-dev v0.1.320 · login",
+      "titulo": "Login de usuário do Backoffice no app-dev redireciona para backoffice.inspemax.com, endereço que não existe",
+      "passos": [
+        "Entrar em app-dev.inspemax.com/login com um usuário do Backoffice (token platform_access, papel SUPER_ADMIN)",
+        "Ver para onde o navegador é levado"
+      ],
+      "esperado": "Ir para o Backoffice do mesmo ambiente: https://backoffice-dev.inspemax.com (responde 200)",
+      "obtido": "O código do app-dev tem backofficeUrl fixo 'https://backoffice.inspemax.com' (window.location.assign após o login). Esse host não resolve no DNS. Mesmo problema de configuração por ambiente do BUG-19 (links dos e-mails para produção). Verificado pelo código e pela resposta dos dois hosts; não houve login com usuário do Backoffice (não temos esse acesso)",
+      "frequencia": "Sempre (configuração do build de dev)",
+      "evidencias": [
+        "evidencias/perfis-backoffice/analise-codigo.txt"
+      ]
+    },
+    {
+      "id": "BUG-35",
+      "tipo": "Bug",
+      "severidade": "MÉDIA",
+      "area": "Documentos (PDF)",
+      "perfil": "Prestadora 1 / 2",
+      "os": "OS-16, 17, 18, 19, 20",
+      "ambiente": "app-dev v0.1.320 · Ordens de Serviço → Nova Ordem · PDF da OS · lista de OS",
+      "titulo": "Prioridade muda de nível entre o formulário, a lista e o PDF da OS (Urgente vira \"Alta\" na lista e \"Emergência\" no PDF)",
+      "passos": [
+        "Criar uma OS com cada prioridade: Baixa (OS-18), Normal (OS-19), Alta (OS-17, OS-20) e Urgente (OS-16)",
+        "Ver a lista de Ordens de Serviço",
+        "OS ⋮ → Imprimir / PDF e ver o campo PRIORIDADE"
+      ],
+      "esperado": "A mesma prioridade escolhida em todo lugar. O PDF deveria ter as mesmas 4 opções do formulário (Baixa / Normal / Alta / Urgente)",
+      "obtido": "A API grava certo (LOW, NORMAL, HIGH, URGENT). A lista mostra Urgente como \"Alta\" e Normal como \"Média\" (INC-17). O PDF só tem 3 caixas (Normal / Urgente / Emergência) e desloca: Baixa → Normal, Normal → Normal, Alta → Urgente, Urgente → Emergência. Baixa e Normal ficam iguais no documento que vai para o cliente",
+      "frequencia": "Sempre (5/5)",
+      "evidencias": [
+        "evidencias/pdf/PDFs-das-OS/P1-OS-16_OS-2026-0006.pdf",
+        "evidencias/pdf/PDFs-das-OS/P2-OS-17_OS-2026-0007.pdf",
+        "evidencias/pdf/PDFs-das-OS/P1-OS-18_OS-2026-0008.pdf",
+        "evidencias/pdf/PDFs-das-OS/P2-OS-19_OS-2026-0006.pdf",
+        "evidencias/os/OS-16-variada-p1/04-lista.png",
+        "evidencias/os/OS-16-variada-p1/resultado.json"
+      ]
+    },
+    {
+      "id": "BUG-36",
+      "tipo": "Bug",
+      "severidade": "MÉDIA",
+      "area": "Solicitações e OS",
+      "perfil": "Prestadora 2",
+      "ambiente": "app-dev v0.1.320 · Ordens de Serviço → Nova Ordem",
+      "titulo": "Descrição é obrigatória na API, mas o formulário Nova Ordem não marca o campo e deixa enviar; a mensagem sai em inglês",
+      "passos": [
+        "Nova Ordem → preencher todos os campos com * e deixar \"Descrição\" vazia",
+        "Clicar em Criar Ordem de Serviço"
+      ],
+      "esperado": "Campo \"Descrição *\" marcado como obrigatório e validado na tela antes do envio, como os outros",
+      "obtido": "O campo aparece sem asterisco. O envio vai para a API e volta 400 (\"The Description field is required.\" / \"A descrição é obrigatória.\"). O aviso na tela mostra a frase em inglês, com a interface em português, seguida de \"Erro ao criar ordem de serviço. Tente novamente.\"",
+      "frequencia": "Sempre (2/2)",
+      "evidencias": [
+        "evidencias/os/NEG-descricao-variada-p2/02-preenchido.png",
+        "evidencias/os/NEG-descricao-variada-p2/03-apos-salvar.png",
+        "evidencias/os/NEG-descricao-variada-p2/resultado.json"
+      ]
+    },
+    {
+      "id": "BUG-37",
+      "tipo": "Bug",
+      "severidade": "BAIXA",
+      "area": "Solicitações e OS",
+      "perfil": "Prestadora 1",
+      "ambiente": "app-dev v0.1.320 · Ordens de Serviço → Nova Ordem",
+      "titulo": "Limites de tamanho diferentes entre a tela e a API: projeto 252 × 200; TAG (100) e descrição (2000) só validados no servidor, um erro por vez",
+      "passos": [
+        "Nova Ordem → nome do projeto com 252 caracteres, TAG com 120 e descrição com 3000",
+        "Criar Ordem de Serviço",
+        "Corrigir o erro mostrado e enviar de novo"
+      ],
+      "esperado": "Mesmos limites na tela e na API, com maxlength/contador nos campos e todos os erros mostrados de uma vez",
+      "obtido": "Nenhum campo tem maxlength. A tela barra o projeto acima de 252 caracteres (\"não pode ter mais de 252\"), mas a API aceita só 200 (\"não pode ultrapassar 200\"). TAG > 100 e descrição > 2000 passam pela tela e a API devolve 400 com os 3 erros; o aviso mostra só o primeiro, então o usuário corrige e erra de novo (3 tentativas até salvar). Na OS-18 tudo no limite exato (200/100/2000) foi aceito e o PDF quebrou as linhas certo (2 páginas)",
+      "frequencia": "Sempre",
+      "evidencias": [
+        "evidencias/os/NEG-limites-variada-p1/02-preenchido.png",
+        "evidencias/os/NEG-limites-variada-p1/03-apos-salvar.png",
+        "evidencias/os/NEG-limites-variada-p1/resultado.json",
+        "evidencias/pdf/PDFs-das-OS/P1-OS-18_OS-2026-0008.pdf"
+      ]
+    },
+    {
+      "id": "TRA-21",
+      "tipo": "Tradução",
+      "prioridade": "MÉDIA",
+      "area": "Solicitações e OS",
+      "perfil": "Prestadora 2",
+      "ambiente": "app-dev v0.1.320 · Ordens de Serviço → Nova Ordem",
+      "titulo": "Validação do modelo da máscara mostra a chave interna: \"serviceOrder.modal.validation.respiratoryMaskModel.required\"",
+      "passos": [
+        "Nova Ordem → EPI: Máscara Respiratória",
+        "Deixar \"modelo da máscara\" vazio e clicar em Criar Ordem de Serviço"
+      ],
+      "esperado": "Mensagem em português, ex.: \"Informe o modelo da máscara\"",
+      "obtido": "O aviso mostra a chave de tradução crua",
+      "evidencias": [
+        "evidencias/os/NEG-mascara-variada-p2/03-apos-salvar.png",
+        "evidencias/os/NEG-mascara-variada-p2/resultado.json"
+      ]
+    },
+    {
+      "id": "TRA-22",
+      "tipo": "Tradução",
+      "prioridade": "BAIXA",
+      "area": "Documentos (PDF)",
+      "perfil": "Prestadora 1",
+      "os": "OS-16",
+      "ambiente": "PDF da OS com idioma do relatório = Inglês",
+      "titulo": "PDF da OS em inglês mantém textos em português: \"[Aparelho UT / projetor Ir-192 / kit LP / kit RX — listar principais]\" e \"CEP:\" no endereço",
+      "passos": [
+        "Criar OS com Idioma do relatório = Inglês (OS-16)",
+        "OS ⋮ → Imprimir / PDF"
+      ],
+      "esperado": "Documento inteiro em inglês (ZIP code)",
+      "obtido": "Títulos e rótulos em inglês, mas o texto de modelo de equipamentos e o \"CEP:\" do endereço ficam em português",
+      "evidencias": [
+        "evidencias/pdf/PDFs-das-OS/P1-OS-16_OS-2026-0006.pdf"
+      ]
+    },
+    {
+      "id": "INC-41",
+      "tipo": "Inconsistência",
+      "prioridade": "MÉDIA",
+      "area": "Documentos (PDF)",
+      "perfil": "Prestadora 1 / 2",
+      "os": "OS-16 a OS-20",
+      "ambiente": "app-dev v0.1.320 · Ordens de Serviço → Nova Ordem · PDF da OS",
+      "titulo": "TAG, componente, desenho isométrico e WPS digitados na Nova Ordem não aparecem no PDF da OS",
+      "passos": [
+        "Nova Ordem → preencher TAG, Componente, Nº do desenho isométrico e Nº WPS/EPS (OS-16, 17, 18, 20)",
+        "Antes de criar inspeção: OS ⋮ → Imprimir / PDF"
+      ],
+      "esperado": "Os dados técnicos informados na OS impressos no escopo (seção 03)",
+      "obtido": "A API guarda os 4 campos, mas a seção 03 sai vazia: o PDF só lista o escopo das inspeções. Desenho isométrico e WPS não aparecem em nenhum PDF",
+      "evidencias": [
+        "evidencias/pdf/PDFs-das-OS/P2-OS-17_OS-2026-0007.pdf",
+        "evidencias/os/OS-17-variada-p2/resultado.json"
+      ]
+    },
+    {
+      "id": "INC-42",
+      "tipo": "Inconsistência",
+      "prioridade": "MÉDIA",
+      "area": "Documentos (PDF)",
+      "perfil": "Prestadora 1",
+      "os": "OS-16, OS-17",
+      "ambiente": "PDF da OS",
+      "titulo": "No PDF, o \"Contato responsável\" do CLIENTE é o usuário responsável da prestadora",
+      "passos": [
+        "Nova Ordem para o Cliente 1 com Responsável = Testador RT Prestadora 1 (OS-16)",
+        "Imprimir / PDF → seção 01 Dados do cliente"
+      ],
+      "esperado": "Contato do cliente (cadastro do cliente) ou campo vazio",
+      "obtido": "Seção 01 traz \"Testador RT Prestadora 1\" e o e-mail dele como contato do cliente; na OS-17 é o \"Testador Prestadora Dois\". Mesmo padrão dos cargos inventados do INC-38",
+      "evidencias": [
+        "evidencias/pdf/PDFs-das-OS/P1-OS-16_OS-2026-0006.pdf",
+        "evidencias/pdf/PDFs-das-OS/P2-OS-17_OS-2026-0007.pdf"
+      ]
+    },
+    {
+      "id": "INC-43",
+      "tipo": "Inconsistência",
+      "prioridade": "BAIXA",
+      "area": "Solicitações e OS",
+      "perfil": "Prestadora 1",
+      "os": "OS-20",
+      "ambiente": "app-dev v0.1.320 · Ordens de Serviço → Nova Ordem",
+      "titulo": "Espaços no início e no fim dos campos são gravados (projeto e TAG); emoji e \"✔\" somem no PDF",
+      "passos": [
+        "Nova Ordem com projeto \"   [QA Runbox] OS-20 …   \" e TAG \"  TAG-20  \"",
+        "Ver resposta da API e o PDF",
+        "OS-17: projeto com 🔧 e observação com ✔"
+      ],
+      "esperado": "Texto aparado (trim) antes de gravar; caracteres mantidos no PDF",
+      "obtido": "A API grava \"   [QA Runbox] OS-20 · espaços nas pontas   \" e \"  TAG-20  \" e o PDF imprime o recuo. No PDF da OS-17 o emoji e o ✔ não aparecem no texto extraído do PDF (acentos, €, ±, ≤, µ e → aparecem); conferir visualmente",
+      "evidencias": [
+        "evidencias/os/OS-20-variada-p1/resultado.json",
+        "evidencias/pdf/PDFs-das-OS/P1-OS-20_OS-2026-0007.pdf",
+        "evidencias/pdf/PDFs-das-OS/P2-OS-17_OS-2026-0007.pdf"
+      ]
     }
   ],
   "os": [
@@ -1987,7 +2357,7 @@
       "origem": "Cliente 1 → Prestadora 1",
       "metodo": "RT",
       "status": "Bloqueada",
-      "etapas": "Acesso ✓ · Abertura ✗",
+      "etapas": "Acesso ✓ · Abertura ✗ · PDF ✗",
       "impedimento": "RT não existe no sistema (formulário do cliente e assistente de inspeção só têm UT/MT/PT) — BUG-11",
       "evidencias": [
         "evidencias/os/solicitacoes-c1-p1/04-OS-01-sem-RT.png"
@@ -1997,28 +2367,30 @@
       "id": "OS-02",
       "origem": "Cliente 1 → Prestadora 1",
       "metodo": "UT",
-      "status": "Em execução (campo) · OS-2026-0001 (P1) · SOL-2026-0001 (P1)",
-      "etapas": "Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · Entrega ✗",
-      "impedimento": "Inspeção não avança: sem tipos de equipamento (BUG-15); OS para em \"Em execução 57%\"",
+      "status": "OS Em andamento · inspeção Em planejamento (14/15) · OS-2026-0001 (P1) · SOL-2026-0001 (P1)",
+      "etapas": "Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · PDF da OS ✓ · PDF do relatório ✗ · Entrega ✗",
+      "impedimento": "Único bloqueio oficial da inspeção: equipamento (BUG-15). PDF do relatório só é liberado após envio para análise",
       "evidencias": [
         "evidencias/os/solicitacoes-c1-p1/08-OS-02-etapa4-revisao.png",
         "evidencias/os/solicitacoes-c1-p1/09-OS-02-enviada.png",
         "evidencias/os/aceite-p1-OS-02/03-OS-02-apos-aceite.png",
-        "evidencias/field/relatorio-OS-02/11-sincronizado.png"
+        "evidencias/field/relatorio-OS-02/11-sincronizado.png",
+        "evidencias/pdf/os-p1/OS-02-OS-OS-2026-0001.pdf"
       ]
     },
     {
       "id": "OS-03",
       "origem": "Cliente 1 → Prestadora 1",
       "metodo": "MT",
-      "status": "Em execução (campo) · OS-2026-0002 (P1) · SOL-2026-0002 (P1)",
-      "etapas": "Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado (teste sem sinal OK) · Entrega ✗",
-      "impedimento": "Inspeção não avança: sem tipos de equipamento (BUG-15); OS para em \"Em execução 57%\"",
+      "status": "OS Planejada · inspeção Em planejamento (14/15) · OS-2026-0002 (P1) · SOL-2026-0002 (P1)",
+      "etapas": "Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado (teste sem sinal OK) · PDF da OS ✓ · PDF do relatório ✗ · Entrega ✗",
+      "impedimento": "Único bloqueio oficial da inspeção: equipamento (BUG-15). PDF do relatório só é liberado após envio para análise",
       "evidencias": [
         "evidencias/os/solicitacoes-c1-p1/13-OS-03-etapa4-revisao.png",
         "evidencias/os/solicitacoes-c1-p1/14-OS-03-enviada.png",
         "evidencias/os/aceite-p1-OS-03-08/03-OS-03-apos-aceite.png",
-        "evidencias/field/relatorio-OS-03-offline/15-sincronizado.png"
+        "evidencias/field/relatorio-OS-03-offline/15-sincronizado.png",
+        "evidencias/pdf/os-p1/OS-03-OS-OS-2026-0002.pdf"
       ]
     },
     {
@@ -2026,7 +2398,7 @@
       "origem": "Cliente 1 → Prestadora 2",
       "metodo": "RT",
       "status": "Bloqueada",
-      "etapas": "Acesso ✓ · Abertura ✗",
+      "etapas": "Acesso ✓ · Abertura ✗ · PDF ✗",
       "impedimento": "RT não existe no sistema (formulário do cliente e assistente de inspeção só têm UT/MT/PT) — BUG-11",
       "evidencias": [
         "evidencias/os/solicitacoes-c1-p2/04-OS-04-sem-RT.png"
@@ -2036,28 +2408,30 @@
       "id": "OS-05",
       "origem": "Cliente 1 → Prestadora 2",
       "metodo": "UT",
-      "status": "Em execução (campo) · OS-2026-0001 (P2) · SOL-2026-0001 (P2)",
-      "etapas": "Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · Entrega ✗",
-      "impedimento": "Inspeção não avança: sem tipos de equipamento (BUG-15); OS para em \"Em execução 57%\"",
+      "status": "OS Planejada · inspeção Em planejamento (14/15) · OS-2026-0001 (P2) · SOL-2026-0001 (P2)",
+      "etapas": "Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · PDF da OS ✓ · PDF do relatório ✗ · Entrega ✗",
+      "impedimento": "Único bloqueio oficial da inspeção: equipamento (BUG-15). PDF do relatório só é liberado após envio para análise",
       "evidencias": [
         "evidencias/os/solicitacoes-c1-p2/08-OS-05-etapa4-revisao.png",
         "evidencias/os/solicitacoes-c1-p2/09-OS-05-enviada.png",
         "evidencias/os/aceite-p2/03-OS-05-apos-aceite.png",
-        "evidencias/field/relatorio-OS-05/11-sincronizado.png"
+        "evidencias/field/relatorio-OS-05/11-sincronizado.png",
+        "evidencias/pdf/os-p2/OS-05-OS-OS-2026-0001.pdf"
       ]
     },
     {
       "id": "OS-06",
       "origem": "Cliente 1 → Prestadora 2",
       "metodo": "MT",
-      "status": "Em execução (campo) · OS-2026-0002 (P2) · SOL-2026-0002 (P2)",
-      "etapas": "Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · Entrega ✗",
-      "impedimento": "Inspeção não avança: sem tipos de equipamento (BUG-15); OS para em \"Em execução 57%\"",
+      "status": "OS Planejada · inspeção Em planejamento (14/15) · OS-2026-0002 (P2) · SOL-2026-0002 (P2)",
+      "etapas": "Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · PDF da OS ✓ · PDF do relatório ✗ · Entrega ✗",
+      "impedimento": "Único bloqueio oficial da inspeção: equipamento (BUG-15). PDF do relatório só é liberado após envio para análise",
       "evidencias": [
         "evidencias/os/solicitacoes-c1-p2/13-OS-06-etapa4-revisao.png",
         "evidencias/os/solicitacoes-c1-p2/14-OS-06-enviada.png",
         "evidencias/os/aceite-p2/05-OS-06-apos-aceite.png",
-        "evidencias/field/relatorio-OS-06/11-sincronizado.png"
+        "evidencias/field/relatorio-OS-06/11-sincronizado.png",
+        "evidencias/pdf/os-p2/OS-06-OS-OS-2026-0002.pdf"
       ]
     },
     {
@@ -2065,7 +2439,7 @@
       "origem": "Cliente 2 → Prestadora 1",
       "metodo": "RT",
       "status": "Bloqueada",
-      "etapas": "Acesso ✓ · Abertura ✗",
+      "etapas": "Acesso ✓ · Abertura ✗ · PDF ✗",
       "impedimento": "RT não existe no sistema (formulário do cliente e assistente de inspeção só têm UT/MT/PT) — BUG-11",
       "evidencias": [
         "evidencias/os/solicitacoes-c2-p1/04-OS-07-sem-RT.png"
@@ -2075,28 +2449,30 @@
       "id": "OS-08",
       "origem": "Cliente 2 → Prestadora 1",
       "metodo": "UT",
-      "status": "Em execução (campo) · OS-2026-0003 (P1) · SOL-2026-0003 (P1)",
-      "etapas": "Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · Entrega ✗",
-      "impedimento": "Inspeção não avança: sem tipos de equipamento (BUG-15); OS para em \"Em execução 57%\"",
+      "status": "OS Planejada · inspeção Em planejamento (14/15) · OS-2026-0003 (P1) · SOL-2026-0003 (P1)",
+      "etapas": "Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · PDF da OS ✓ · PDF do relatório ✗ · Entrega ✗",
+      "impedimento": "Único bloqueio oficial da inspeção: equipamento (BUG-15). PDF do relatório só é liberado após envio para análise",
       "evidencias": [
         "evidencias/os/solicitacoes-c2-p1/08-OS-08-etapa4-revisao.png",
         "evidencias/os/solicitacoes-c2-p1/09-OS-08-enviada.png",
         "evidencias/os/aceite-p1-OS-03-08/05-OS-08-apos-aceite.png",
-        "evidencias/field/relatorio-OS-08/11-sincronizado.png"
+        "evidencias/field/relatorio-OS-08/11-sincronizado.png",
+        "evidencias/pdf/os-p1/OS-08-OS-OS-2026-0003.pdf"
       ]
     },
     {
       "id": "OS-09",
       "origem": "Cliente 2 → Prestadora 1",
       "metodo": "MT",
-      "status": "Em execução (campo) · OS-2026-0004 (P1) · SOL-2026-0004 (P1)",
-      "etapas": "Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · Entrega ✗",
-      "impedimento": "Inspeção não avança: sem tipos de equipamento (BUG-15); OS para em \"Em execução 57%\"",
+      "status": "OS Planejada · inspeção Em planejamento (14/15) · OS-2026-0004 (P1) · SOL-2026-0004 (P1)",
+      "etapas": "Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · PDF da OS ✓ · PDF do relatório ✗ · Entrega ✗",
+      "impedimento": "Único bloqueio oficial da inspeção: equipamento (BUG-15). PDF do relatório só é liberado após envio para análise",
       "evidencias": [
         "evidencias/os/solicitacoes-c2-p1/13-OS-09-etapa4-revisao.png",
         "evidencias/os/solicitacoes-c2-p1/14-OS-09-enviada.png",
         "evidencias/os/aceite-p1-OS-09/03-OS-09-apos-aceite.png",
-        "evidencias/field/relatorio-OS-09/11-sincronizado.png"
+        "evidencias/field/relatorio-OS-09/11-sincronizado.png",
+        "evidencias/pdf/os-p1/OS-09-OS-OS-2026-0004.pdf"
       ]
     },
     {
@@ -2104,7 +2480,7 @@
       "origem": "Cliente 2 → Prestadora 2",
       "metodo": "RT",
       "status": "Bloqueada",
-      "etapas": "Acesso ✓ · Abertura ✗",
+      "etapas": "Acesso ✓ · Abertura ✗ · PDF ✗",
       "impedimento": "RT não existe no sistema (formulário do cliente e assistente de inspeção só têm UT/MT/PT) — BUG-11",
       "evidencias": [
         "evidencias/os/solicitacoes-c2-p2/04-OS-10-sem-RT.png"
@@ -2114,28 +2490,30 @@
       "id": "OS-11",
       "origem": "Cliente 2 → Prestadora 2",
       "metodo": "UT",
-      "status": "Em execução (campo) · OS-2026-0003 (P2) · SOL-2026-0003 (P2)",
-      "etapas": "Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · Entrega ✗",
-      "impedimento": "Inspeção não avança: sem tipos de equipamento (BUG-15); OS para em \"Em execução 57%\"",
+      "status": "OS Planejada · inspeção Em planejamento (14/15) · OS-2026-0003 (P2) · SOL-2026-0003 (P2)",
+      "etapas": "Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · PDF da OS ✓ · PDF do relatório ✗ · Entrega ✗",
+      "impedimento": "Único bloqueio oficial da inspeção: equipamento (BUG-15). PDF do relatório só é liberado após envio para análise",
       "evidencias": [
         "evidencias/os/solicitacoes-c2-p2/08-OS-11-etapa4-revisao.png",
         "evidencias/os/solicitacoes-c2-p2/09-OS-11-enviada.png",
         "evidencias/os/aceite-p2/07-OS-11-apos-aceite.png",
-        "evidencias/field/relatorio-OS-11/11-sincronizado.png"
+        "evidencias/field/relatorio-OS-11/11-sincronizado.png",
+        "evidencias/pdf/os-p2/OS-11-OS-OS-2026-0003.pdf"
       ]
     },
     {
       "id": "OS-12",
       "origem": "Cliente 2 → Prestadora 2",
       "metodo": "MT",
-      "status": "Em execução (campo) · OS-2026-0004 (P2) · SOL-2026-0004 (P2)",
-      "etapas": "Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · Entrega ✗",
-      "impedimento": "Inspeção não avança: sem tipos de equipamento (BUG-15); OS para em \"Em execução 57%\"",
+      "status": "OS Planejada · inspeção Em planejamento (14/15) · OS-2026-0004 (P2) · SOL-2026-0004 (P2)",
+      "etapas": "Acesso ✓ · Abertura ✓ · Tratamento ✓ · Planejamento ✓ · Inspeção: relatório preenchido no app de campo e sincronizado · PDF da OS ✓ · PDF do relatório ✗ · Entrega ✗",
+      "impedimento": "Único bloqueio oficial da inspeção: equipamento (BUG-15). PDF do relatório só é liberado após envio para análise",
       "evidencias": [
         "evidencias/os/solicitacoes-c2-p2/13-OS-12-etapa4-revisao.png",
         "evidencias/os/solicitacoes-c2-p2/14-OS-12-enviada.png",
         "evidencias/os/aceite-p2/09-OS-12-apos-aceite.png",
-        "evidencias/field/relatorio-OS-12/11-sincronizado.png"
+        "evidencias/field/relatorio-OS-12/11-sincronizado.png",
+        "evidencias/pdf/os-p2/OS-12-OS-OS-2026-0004.pdf"
       ]
     },
     {
@@ -2143,7 +2521,7 @@
       "origem": "Prestadora 1 → não cadastrado",
       "metodo": "RT",
       "status": "Bloqueada",
-      "etapas": "Acesso ✓ · Cliente avulso P1 criado + unidade ✓ · Abertura ✗",
+      "etapas": "Acesso ✓ · Cliente avulso P1 criado + unidade ✓ · Abertura ✗ · PDF ✗",
       "impedimento": "RT não existe no sistema (formulário do cliente e assistente de inspeção só têm UT/MT/PT) — BUG-11",
       "evidencias": [
         "evidencias/mapeamento/inspecao-OS-2026-0001-p1/02-form.png"
@@ -2153,24 +2531,91 @@
       "id": "OS-14",
       "origem": "Prestadora 1 → não cadastrado",
       "metodo": "UT",
-      "status": "Em execução (campo) · OS-2026-0005 (P1)",
-      "etapas": "Cliente avulso + unidade ✓ · Nova Ordem ✓ · Inspeção UT ✓ · Relatório de campo sincronizado · Entrega ✗",
-      "impedimento": "Inspeção não avança: sem tipos de equipamento (BUG-15)",
+      "status": "OS Em planejamento · inspeção Em planejamento (13/15) · OS-2026-0005 (P1)",
+      "etapas": "Cliente avulso + unidade ✓ · Nova Ordem ✓ · Inspeção UT ✓ · Relatório de campo sincronizado · PDF da OS ✓ · PDF do relatório ✗ · Entrega ✗",
+      "impedimento": "Bloqueios oficiais da inspeção: equipamento (BUG-15) e referência normativa sem campo para preencher (BUG-31). PDF do relatório não é gerado",
       "evidencias": [
         "evidencias/os/OS-14-nova-ordem-p1/04-resultado.png",
-        "evidencias/field/relatorio-OS-14/11-sincronizado.png"
+        "evidencias/field/relatorio-OS-14/11-sincronizado.png",
+        "evidencias/pdf/os-p1/OS-14-OS-OS-2026-0005.pdf"
       ]
     },
     {
       "id": "OS-15",
       "origem": "Prestadora 2 → não cadastrado",
       "metodo": "MT",
-      "status": "Em execução (campo) · OS-2026-0005 (P2)",
-      "etapas": "Cliente avulso + unidade ✓ · Nova Ordem ✓ · Inspeção MT ✓ · Relatório de campo sincronizado · Entrega ✗",
-      "impedimento": "Inspeção não avança: sem tipos de equipamento (BUG-15)",
+      "status": "OS Em planejamento · inspeção Em planejamento (13/15) · OS-2026-0005 (P2)",
+      "etapas": "Cliente avulso + unidade ✓ · Nova Ordem ✓ · Inspeção MT ✓ · Relatório de campo sincronizado · PDF da OS ✓ · PDF do relatório ✗ · Entrega ✗",
+      "impedimento": "Bloqueios oficiais da inspeção: equipamento (BUG-15) e referência normativa sem campo para preencher (BUG-31). PDF do relatório não é gerado",
       "evidencias": [
         "evidencias/os/OS-15-nova-ordem-p2/04-resultado.png",
-        "evidencias/field/relatorio-OS-15/11-sincronizado.png"
+        "evidencias/field/relatorio-OS-15/11-sincronizado.png",
+        "evidencias/pdf/os-p2/OS-15-OS-OS-2026-0005.pdf"
+      ]
+    },
+    {
+      "id": "OS-16",
+      "origem": "Prestadora 1 → Cliente 1 (cadastrado)",
+      "metodo": "— (sem inspeção)",
+      "status": "OS Em planejamento · OS-2026-0006 (P1)",
+      "etapas": "Nova Ordem ✓ (Inglês · prazo = início = término (01/12) · Urgente · 3 EPIs · Noturno · Aéreo · Responsável = RT) · PDF da OS ✓ · Inspeção ✗ · PDF do relatório ✗",
+      "impedimento": "Criada para teste de campos da OS. Sem inspeção: criar uma inspeção cai no mesmo bloqueio de equipamento (BUG-15)",
+      "evidencias": [
+        "evidencias/os/OS-16-variada-p1/02-preenchido.png",
+        "evidencias/os/OS-16-variada-p1/05-detalhe.png",
+        "evidencias/pdf/PDFs-das-OS/P1-OS-16_OS-2026-0006.pdf"
+      ]
+    },
+    {
+      "id": "OS-17",
+      "origem": "Prestadora 2 → Cliente 2 (cadastrado)",
+      "metodo": "— (sem inspeção)",
+      "status": "OS Em planejamento · OS-2026-0007 (P2)",
+      "etapas": "Nova Ordem ✓ (Caracteres especiais, HTML/script, emoji, aspas · Máscara com modelo · Alta · Integral · Fretado) · PDF da OS ✓ · Inspeção ✗ · PDF do relatório ✗",
+      "impedimento": "Criada para teste de campos da OS. Sem inspeção: criar uma inspeção cai no mesmo bloqueio de equipamento (BUG-15)",
+      "evidencias": [
+        "evidencias/os/OS-17-variada-p2/02-preenchido.png",
+        "evidencias/os/OS-17-variada-p2/05-detalhe.png",
+        "evidencias/pdf/PDFs-das-OS/P2-OS-17_OS-2026-0007.pdf"
+      ]
+    },
+    {
+      "id": "OS-18",
+      "origem": "Prestadora 1 → não cadastrado",
+      "metodo": "— (sem inspeção)",
+      "status": "OS Em planejamento · OS-2026-0008 (P1)",
+      "etapas": "Nova Ordem ✓ (Textos no limite (projeto 200, TAG 100, descrição 2000, observação 1500) · Baixa · Melhoria · EPI Não Aplicável · jan/2027) · PDF da OS ✓ · Inspeção ✗ · PDF do relatório ✗",
+      "impedimento": "Criada para teste de campos da OS. Sem inspeção: criar uma inspeção cai no mesmo bloqueio de equipamento (BUG-15)",
+      "evidencias": [
+        "evidencias/os/OS-18-variada-p1/02-preenchido.png",
+        "evidencias/os/OS-18-variada-p1/05-detalhe.png",
+        "evidencias/pdf/PDFs-das-OS/P1-OS-18_OS-2026-0008.pdf"
+      ]
+    },
+    {
+      "id": "OS-19",
+      "origem": "Prestadora 2 → não cadastrado",
+      "metodo": "— (sem inspeção)",
+      "status": "OS Em planejamento · OS-2026-0006 (P2)",
+      "etapas": "Nova Ordem ✓ (Só obrigatórios · EPI Outros (Cinto paraquedista) · Tipo Outros · Normal) · PDF da OS ✓ · Inspeção ✗ · PDF do relatório ✗",
+      "impedimento": "Criada para teste de campos da OS. Sem inspeção: criar uma inspeção cai no mesmo bloqueio de equipamento (BUG-15)",
+      "evidencias": [
+        "evidencias/os/OS-19-variada-p2/02-preenchido.png",
+        "evidencias/os/OS-19-variada-p2/05-detalhe.png",
+        "evidencias/pdf/PDFs-das-OS/P2-OS-19_OS-2026-0006.pdf"
+      ]
+    },
+    {
+      "id": "OS-20",
+      "origem": "Prestadora 1 → Cliente 2 (cadastrado)",
+      "metodo": "— (sem inspeção)",
+      "status": "OS Em planejamento · OS-2026-0007 (P1)",
+      "etapas": "Nova Ordem ✓ (Espaços nas pontas · descrição em várias linhas · virada de ano (28/12 → 03/01) · Periódica · Alta) · PDF da OS ✓ · Inspeção ✗ · PDF do relatório ✗",
+      "impedimento": "Criada para teste de campos da OS. Sem inspeção: criar uma inspeção cai no mesmo bloqueio de equipamento (BUG-15)",
+      "evidencias": [
+        "evidencias/os/OS-20-variada-p1/02-preenchido.png",
+        "evidencias/os/OS-20-variada-p1/05-detalhe.png",
+        "evidencias/pdf/PDFs-das-OS/P1-OS-20_OS-2026-0007.pdf"
       ]
     }
   ],
@@ -3010,6 +3455,133 @@
       "evidencias": [
         "evidencias/i18n/field-p2-en/01-atual-In_cio.png",
         "evidencias/i18n/field-p2-es/01-atual-In_cio.png"
+      ]
+    },
+    {
+      "id": "CT-58",
+      "area": "Cadastros",
+      "titulo": "Reteste do BUG-15 com a resposta da API (2 prestadoras, lista de tipos aberta por 8 s)",
+      "perfil": "Prestadora (admin)",
+      "resultado": "Reproduzido: GET /EquipmentType?contractId=… → [] nas duas; Configurações diz que é administrado no Backoffice",
+      "achados": [
+        "BUG-15"
+      ],
+      "evidencias": [
+        "evidencias/reteste-bug15/p1/04-tipo-aberto-8000ms.png",
+        "evidencias/reteste-bug15/p2/gets.json"
+      ]
+    },
+    {
+      "id": "CT-59",
+      "area": "Planejamento",
+      "titulo": "Bloqueios oficiais (/lifecycle) das 10 inspeções depois de completar a espessura",
+      "perfil": "Prestadora 1 / 2",
+      "resultado": "8 inspeções: só providerEquipment (14/15). OS-14 e OS-15: providerEquipment + standardReference (13/15). Ação permitida: só CANCEL",
+      "achados": [
+        "BUG-15",
+        "BUG-16",
+        "BUG-31"
+      ],
+      "evidencias": [
+        "evidencias/reteste-bug15/bloqueios-p1/resultado.json",
+        "evidencias/reteste-bug15/bloqueios-p2/resultado.json",
+        "evidencias/reteste-bug15/sonda-p1-OS-02-depois/03-planejamento-etapa1.png"
+      ]
+    },
+    {
+      "id": "CT-60",
+      "area": "Documentos (PDF)",
+      "titulo": "PDF da Ordem de Serviço das 10 OS: baixado e comparado campo a campo com a tela",
+      "perfil": "Prestadora 1 / 2",
+      "resultado": "10 de 10 baixados. Cliente, projeto, turno, mobilização, hospedagem, TAG, norma e contrato batem; datas batem com a API e divergem da tela (BUG-17); textos de modelo, método em inglês, caixas e cargos com problema",
+      "achados": [
+        "BUG-32",
+        "BUG-33",
+        "TRA-20",
+        "DIG-10",
+        "INC-38",
+        "BUG-17",
+        "BUG-10"
+      ],
+      "evidencias": [
+        "evidencias/pdf/os-p1/OS-02-OS-OS-2026-0001.pdf",
+        "evidencias/pdf/os-p2/OS-06-OS-OS-2026-0002.pdf",
+        "evidencias/pdf/comparacao-os.json"
+      ]
+    },
+    {
+      "id": "CT-61",
+      "area": "Documentos (PDF)",
+      "titulo": "PDF do relatório de inspeção: app (menu da inspeção) e portal (8 OS, PT e EN)",
+      "perfil": "Prestadora / Cliente",
+      "resultado": "Não gerado: no app o menu da inspeção só tem 'Cancelar'; no portal 'Baixar PDF' fica desabilitado ('disponível quando o relatório for enviado para análise') e 'Aprovar e assinar' também. Depende do BUG-15 (e do BUG-31 nas OS-14/15, do BUG-11 nas 5 de RT)",
+      "achados": [
+        "BUG-15",
+        "BUG-31",
+        "BUG-11",
+        "INC-40",
+        "INC-39"
+      ],
+      "evidencias": [
+        "evidencias/pdf/inspecao-p1-OS-02/03-menu-inspecao.png",
+        "evidencias/pdf/portal-c2-p1/04-OS-2026-0003-rodape.png",
+        "evidencias/pdf/portal-c1-p1/05-OS-2026-0001-rodape.png"
+      ]
+    },
+    {
+      "id": "CT-62",
+      "area": "Perfis e permissões",
+      "titulo": "Algum perfil consegue cadastrar tipos de equipamento ou habilitar RT? (código do app e do portal + perfis Administrador e Responsável Técnico)",
+      "perfil": "Todos os perfis da prestadora e do cliente",
+      "resultado": "Não. Administrador (maior perfil da prestadora) e Responsável Técnico veem Configurações \"Somente leitura\"; POST /EquipmentType não é chamado por nenhuma tela; técnicas só GET; portal sem tela. Só o Backoffice (SUPER_ADMIN, backoffice-dev.inspemax.com) configura — e o app-dev redireciona esse usuário para um host inexistente",
+      "achados": [
+        "BUG-15",
+        "BUG-11",
+        "BUG-34"
+      ],
+      "evidencias": [
+        "evidencias/perfis-backoffice/analise-codigo.txt",
+        "evidencias/mapeamento/app-prestadora1rt/13-Configurac_o_es.png",
+        "evidencias/mapeamento/app-prestadora1/13-Configurac_o_es.png"
+      ]
+    },
+    {
+      "id": "CT-63",
+      "area": "Solicitações e OS",
+      "titulo": "Nova Ordem: 5 OS com combinações de campos diferentes das OS-01..15 (cliente cadastrado, idioma, prioridades, EPIs, limites, caracteres especiais, só obrigatórios, datas)",
+      "perfil": "Prestadora 1 / 2",
+      "resultado": "5/5 criadas (OS-16..20) e PDF gerado. HTML/script digitado sai como texto (sem execução) na tela e no PDF; textos no limite quebram certo no PDF; datas no mesmo dia (1 dia) e na virada de ano (7 dias) calculadas certo. Achados: prioridade deslocada (BUG-35), dados técnicos fora do PDF (INC-41), contato do cliente errado (INC-42), sem trim (INC-43), textos em PT no PDF inglês (TRA-22)",
+      "achados": [
+        "BUG-35",
+        "INC-41",
+        "INC-42",
+        "INC-43",
+        "TRA-22",
+        "BUG-17"
+      ],
+      "evidencias": [
+        "evidencias/pdf/PDFs-das-OS/P1-OS-16_OS-2026-0006.pdf",
+        "evidencias/pdf/PDFs-das-OS/P2-OS-17_OS-2026-0007.pdf",
+        "evidencias/pdf/PDFs-das-OS/P1-OS-18_OS-2026-0008.pdf",
+        "evidencias/pdf/PDFs-das-OS/P2-OS-19_OS-2026-0006.pdf",
+        "evidencias/pdf/PDFs-das-OS/P1-OS-20_OS-2026-0007.pdf"
+      ]
+    },
+    {
+      "id": "CT-64",
+      "area": "Solicitações e OS",
+      "titulo": "Nova Ordem: validações recusadas (sem descrição, acima dos limites, máscara sem modelo)",
+      "perfil": "Prestadora 1 / 2",
+      "resultado": "As 3 recusadas, nenhuma OS criada. Descrição obrigatória só na API, com aviso em inglês (BUG-36); limites diferentes entre tela e API e um erro por vez (BUG-37); chave de tradução crua na máscara (TRA-21)",
+      "achados": [
+        "BUG-36",
+        "BUG-37",
+        "TRA-21"
+      ],
+      "evidencias": [
+        "evidencias/os/NEG-descricao-variada-p2/03-apos-salvar.png",
+        "evidencias/os/NEG-limites-variada-p1/03-apos-salvar.png",
+        "evidencias/os/NEG-mascara-variada-p2/03-apos-salvar.png"
       ]
     }
   ],

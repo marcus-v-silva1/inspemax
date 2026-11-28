@@ -1,0 +1,28 @@
+POST 200 https://api-dev.inspemax.com/Auth/login req={"email":"marvmms+inspemax-p2@gmail.com","password":"***"} res={"tokens":{"token":"***
+POST 200 https://api-dev.inspemax.com/Auth/login req={"email":"marvmms+inspemax-p2@gmail.com","password":"***"} res={"tokens":{"token":"***
+POST 200 https://api-dev.inspemax.com/Auth/login req={"email":"marvmms+inspemax-p2@gmail.com","password":"***"} res={"tokens":{"token":"***
+POST 400 https://api-dev.inspemax.com/api/ServiceOrder req=------WebKitFormBoundary7WuYyAkAAD18iWcQ
+Content-Disposition: form-data; name="companyId"
+
+b07b8fb0-f4fe-4fc7-bf22-7cb74ca9e6bb
+------WebKitFormBoundary7WuYyAkAAD18iWcQ
+Content-Disposition: form-data; name="customerId"
+
+14ff675a-9598-4374-893f-50509a2d76ee
+------WebKitFormBoundary7WuYyAkAAD18iWcQ
+Content-Disposition: form-data; name="targetCustomerAddressId"
+
+0e7e3bf3-e502-463e-838a-f68 res={"type":"https://httpstatuses.com/400","title":"Invalid request","status":400,"instance":"/api/ServiceOrder","errors":{"Description":["The Description field is required.","A descrição é obrigatória."]},"traceId":"03df297e38aa4187a7a8cdb531e02368"}
+POST 200 https://api-dev.inspemax.com/Auth/login req={"email":"marvmms+inspemax-p2@gmail.com","password":"***"} res={"tokens":{"token":"***
+POST 201 https://api-dev.inspemax.com/api/ServiceOrder req=------WebKitFormBoundaryj3u3lgeDDd1rojaq
+Content-Disposition: form-data; name="companyId"
+
+b07b8fb0-f4fe-4fc7-bf22-7cb74ca9e6bb
+------WebKitFormBoundaryj3u3lgeDDd1rojaq
+Content-Disposition: form-data; name="customerId"
+
+14ff675a-9598-4374-893f-50509a2d76ee
+------WebKitFormBoundaryj3u3lgeDDd1rojaq
+Content-Disposition: form-data; name="targetCustomerAddressId"
+
+0e7e3bf3-e502-463e-838a-f68 res={"id":"f6c3babf-8712-4e6d-93c5-5c1514296f1e","companyId":"b07b8fb0-f4fe-4fc7-bf22-7cb74ca9e6bb","dueDate":"2026-12-31T00:00:00Z","plannedStartDate":"2026-12-30T00:00:00Z","plannedEndDate":"2026-12-31T00:00:00Z","shift":"diurno","requireDailyWorkReports":false,"lodging":"nao","mobilization":"veiculo_proprio","component":null,"tagId":null,"epi":"database.epi.other","epiOtherDescription":"Cinto paraq

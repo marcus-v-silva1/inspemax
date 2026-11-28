@@ -1,0 +1,13 @@
+POST 200 https://api-dev.inspemax.com/Auth/login req={"email":"marvmms+inspemax-p1@gmail.com","password":"***"} res={"tokens":{"token":"***
+POST 400 https://api-dev.inspemax.com/api/ServiceOrder req=------WebKitFormBoundaryEAkQ8rLji6Ah5M7o
+Content-Disposition: form-data; name="companyId"
+
+56a26379-e8c5-4eb5-98cb-d489c899f16e
+------WebKitFormBoundaryEAkQ8rLji6Ah5M7o
+Content-Disposition: form-data; name="customerId"
+
+8cef9ec2-084c-4af1-8e55-d4e21825d6ea
+------WebKitFormBoundaryEAkQ8rLji6Ah5M7o
+Content-Disposition: form-data; name="targetCustomerAddressId"
+
+cb9a8f27-a8d8-4c8d-b4df-5e8 res={"type":"https://httpstatuses.com/400","title":"Invalid request","status":400,"instance":"/api/ServiceOrder","errors":{"TagId":["O TAG/ID não pode ultrapassar 100 caracteres."],"Project":["O nome do projeto não pode ultrapassar 200 caracteres."],"Description":["A descrição não pode ultrapassar 2000 caracteres."]},"traceId":"b031e1ccffbd4457947843ba855d58b0"}

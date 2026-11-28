@@ -1,0 +1,38 @@
+Análise do código público do app-dev (main-FQCENOKO.js + 209 chunks) e do portal-dev (67 arquivos) em 28/11/2026
+
+1) Serviço de tipos de equipamento (app):
+getEquipmentTypesByContract(t){return this.http.get(`${this.apiUrl}?contractId=${t}`)}createEquipmentType(t){return this.http.post(`${this.apiUrl}`,t)}updateEquipmentType(t,n){return this.http.put(`${this.apiUrl}/${t}`,n)}deleteEquipmentType(t){return this.http.delete(`${this.apiUrl}/${t}`)}};e.\u0275fac=function(n){return new(n||e)(v(M))},e.\u0275prov=A({tok
+
+   Ocorrências de createEquipmentType/updateEquipmentType/deleteEquipmentType no app inteiro (só a definição, nenhuma tela chama):
+      1 createEquipmentType
+      1 deleteEquipmentType
+      1 updateEquipmentType
+
+2) Serviço de técnicas END (app): só leitura (chunk-HM6GKW72.js)
+   this.url=`${s.apiUrl}/NdtTechnique`}list(){return this.http.get(this.url)}};t.\u0275fac=function(a){retu
+
+3) Perfis da prestadora: o maior é ADMINISTRATOR (isAdmin), que P1 e P2 já têm:
+=this.currentUser)==null?void 0:e.roleCodes)==null?void 0:i.includes("ADMINISTRATOR"))||((r=this.currentUser)==null?void 0:r.isAdmin)===!0}bulkEd
+EditLinkCode=((n=e==null?void 0:e.roleCodes)==null?void 0:n.includes("ADMINISTRATOR"))||(e==null?void 0:e.isAdmin)===!0})}ngOnInit(){Z({calendarO
+
+4) Quem é usuário do Backoffice (checagem do token no login):
+function w(o){try{if(!o)return!1;let r=o.split(".")[1];if(!r)return!1;let i=JSON.parse(atob(r.replace(/-/g,"+").replace(/_/g,"/"))),s=Array.isArray(i.role)?i.role:[i.role],e=Array.isArray(i.aud)?i.aud:[i.aud];return i.token_type==="platform_access"&&s.includes("SUPER_ADMIN")&&e.includes("inspemax.platform")}catch{return!1}}export{M as a,w as b};
+
+5) Para onde o login redireciona esse usuário:
+backofficeUrl:"https://backoffice.inspemax.com"
+if(De(d.tokens.token)){window.location.assign(Te.backofficeUrl);return}
+
+6) Escritas de configuração no app (nenhuma para técnica, plano, contrato ou procedimento):
+this.http.patch(`${this.apiUrlV2}/${i}/planning`
+this.http.patch(`${this.apiUrl}/${t}/planning`
+this.http.post(`${this.apiUrlV2}/${i}/return-to-planning`
+this.http.post(`${this.apiUrl}/${e}/approve-technically`
+this.http.post(`${this.apiUrl}/${e}/technical-review`
+this.http.post(`${this.apiUrl}/${t}/return-to-planning`
+
+7) Portal: só rótulos de auditoria (audit.module.ProviderNdtTechnique), sem tela de equipamento/técnica
+
+8) Hosts do Backoffice:
+   backoffice-dev.inspemax.com -> HTTP 200
+   backoffice.inspemax.com -> HTTP 000
+não resolve (DNS)

@@ -1,0 +1,120 @@
+{
+ "ref": "OS-16",
+ "desc": "P1 → Cliente 1 cadastrado · Inglês · mesmo dia · Urgente · EPI múltiplo · Responsável RT",
+ "digitado": {
+  "selects": {
+   "Cliente": "/Cliente Um/",
+   "Idioma": "/Inglês/",
+   "EPI": "/Capacete/,/Óculos/,/Luvas/",
+   "Tipo": "/^Preventiva/",
+   "Turno": "/Noturno/",
+   "Hospedagem": "/Não/",
+   "Mobilização": "/Aéreo/",
+   "Prioridade": "/Urgente/",
+   "Responsável": "/RT/"
+  },
+  "datas": [
+   "2026-12-01",
+   "2026-12-01",
+   "2026-12-01"
+  ],
+  "textos": {
+   "Nome do projeto": "[QA Runbox] OS-16 · Parada geral 2026 – Unidade 3",
+   "TAG do equipamento": "TAG-16-V101",
+   "componente": "Vaso de pressão V-101",
+   "isométrico": "ISO-16-0001-R2",
+   "WPS": "WPS-16/EPS-04",
+   "Descreva os detalhes": "[QA Runbox] OS-16: prestadora abrindo OS para cliente já cadastrado, relatório em inglês, tudo no mesmo dia.",
+   "Revise ou complemente": "Observação OS-16: acesso pela portaria 2."
+  }
+ },
+ "log": [],
+ "erros": [],
+ "invalidos": [],
+ "toast": [
+  "Ordem de serviço criada com sucesso!"
+ ],
+ "post": {
+  "req": "------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"companyId\"\r\n\r\n56a26379-e8c5-4eb5-98cb-d489c899f16e\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"customerId\"\r\n\r\ncc47296a-189b-4f5e-a28f-27c98161dc5d\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"targetCustomerAddressId\"\r\n\r\n0f0517bb-aeda-452f-b72a-96fa1f562369\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"dueDate\"\r\n\r\n2026-12-01\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"plannedStartDate\"\r\n\r\n2026-12-01\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"plannedEndDate\"\r\n\r\n2026-12-01\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"shift\"\r\n\r\nnoturno\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"requireDailyWorkReports\"\r\n\r\nfalse\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"lodging\"\r\n\r\nnao\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"mobilization\"\r\n\r\naereo\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"type\"\r\n\r\nPREVENTIVE\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"userId\"\r\n\r\nd4aa7a1f-a8f4-43ee-a5b9-5c0e4b92c016\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"priority\"\r\n\r\nURGENT\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"description\"\r\n\r\n[QA Runbox] OS-16: prestadora abrindo OS para cliente já cadastrado, relatório em inglês, tudo no mesmo dia.\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"notes\"\r\n\r\nObservação OS-16: acesso pela portaria 2.\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"project\"\r\n\r\n[QA Runbox] OS-16 · Parada geral 2026 – Unidade 3\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"epi\"\r\n\r\ndatabase.epi.safetyHelmet,database.epi.protectiveGlasses,database.epi.safetyGloves\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"tagId\"\r\n\r\nTAG-16-V101\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"component\"\r\n\r\nVaso de pressão V-101\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"isometricDrawingNumber\"\r\n\r\nISO-16-0001-R2\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"wpsEpsNumber\"\r\n\r\nWPS-16/EPS-04\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"userAssignedToId\"\r\n\r\nee330f06-30a9-44c3-9eb9-7f3ff695ff1b\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"reportLanguage\"\r\n\r\nEN\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"measurementSystem\"\r\n\r\nMETRIC\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki\r\nContent-Disposition: form-data; name=\"providerOperationalContextVersion\"\r\n\r\n2\r\n------WebKitFormBoundaryoS8WQbyIF7kirHki--\r\n",
+  "status": 201,
+  "res": {
+   "id": "2642f862-bde6-4412-9996-098aa9de8fc1",
+   "companyId": "56a26379-e8c5-4eb5-98cb-d489c899f16e",
+   "dueDate": "2026-12-01T00:00:00Z",
+   "plannedStartDate": "2026-12-01T00:00:00Z",
+   "plannedEndDate": "2026-12-01T00:00:00Z",
+   "shift": "noturno",
+   "requireDailyWorkReports": false,
+   "lodging": "nao",
+   "mobilization": "aereo",
+   "component": "Vaso de pressão V-101",
+   "tagId": "TAG-16-V101",
+   "epi": "database.epi.safetyHelmet,database.epi.protectiveGlasses,database.epi.safetyGloves",
+   "epiOtherDescription": null,
+   "respiratoryMaskModel": null,
+   "status": "PLANNING",
+   "origin": "MANUAL",
+   "type": "PREVENTIVE",
+   "numberOfInspections": 0,
+   "customerName": "QA Runbox Cliente Um Ltda",
+   "customerId": "cc47296a-189b-4f5e-a28f-27c98161dc5d",
+   "targetCustomerAddressId": "0f0517bb-aeda-452f-b72a-96fa1f562369",
+   "customerImageUrl": null,
+   "usersIdsInvolved": [
+    "ee330f06-30a9-44c3-9eb9-7f3ff695ff1b",
+    "d4aa7a1f-a8f4-43ee-a5b9-5c0e4b92c016"
+   ],
+   "usersInvolved": [
+    {
+     "id": "ee330f06-30a9-44c3-9eb9-7f3ff695ff1b",
+     "name": "Testador RT Prestadora 1",
+     "email": "marvmms+inspemax-p1rt@gmail.com",
+     "userImage": ""
+    },
+    {
+     "id": "d4aa7a1f-a8f4-43ee-a5b9-5c0e4b92c016",
+     "name": "Testador Prestadora Um",
+     "email": "marvmms+inspemax-p1@gmail.com",
+     "userImage": ""
+    }
+   ],
+   "teamsIdsInvolved": [],
+   "teamsInvolved": [],
+   "userId": "ee330f06-30a9-44c3-9eb9-7f3ff695ff1b",
+   "teamId": null,
+   "priority": "URGENT",
+   "reportLanguage": "EN",
+   "measurementSystem": "METRIC",
+   "operationalContextVersion": 1,
+   "operationalContextLockedAtUtc": null,
+   "canChangeOperationalContext": true,
+   "hasMeasurementValues": false,
+   "description": "[QA Runbox] OS-16: prestadora abrindo OS para cliente já cadastrado, relatório em inglês, tudo no mesmo dia.",
+   "notes": "Observação OS-16: acesso pela portaria 2.",
+   "project": "[QA Runbox] OS-16 · Parada geral 2026 – Unidade 3",
+   "isometricDrawingNumber": "ISO-16-0001-R2",
+   "wpsEpsNumber": "WPS-16/EPS-04",
+   "userAssignedToId": "ee330f06-30a9-44c3-9eb9-7f3ff695ff1b",
+   "inspectorId": "ee330f06-30a9-44c3-9eb9-7f3ff695ff1b",
+   "inspectorName": "Testador RT Prestadora 1",
+   "planning": {
+    "completedFields": 15,
+    "requiredFields": 15,
+    "pendingCount": 0,
+    "progressPercent": 100,
+    "isComplete": true,
+    "pendingFields": []
+   },
+   "finder": "OS-2026-0006",
+   "files": [],
+   "inspections": [],
+   "rdos": [],
+   "requestOrigin": null,
+   "correctsServiceOrder": null,
+   "correctiveOrders": []
+  }
+ },
+ "numero": "OS-2026-0006",
+ "pdf": "evidencias/pdf/PDFs-das-OS/P1-OS-16_OS-2026-0006.pdf",
+ "tela": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipe\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n15\nTestador Prestadora Um\nNova Ordem\nFiltros e busca\nOrdens de serviços (6)\nQA Runbox Cliente Um Ltda\n[QA Runbox] OS-16 · Parada geral 2026 – Unidade 3\nOS-2026-0006\n30/11/2026\nEm planejamento\nAlta\n0 Inspeções\nPlanejamento incompleto\n0 informações pendentes\n15 de 15 informações preenchidas\nContinuar planejamento\nQA Runbox Cliente Avulso P1 Ltda\n[QA Runbox] OS-14 · UT · cliente não cadastrado\nOS-2026-0005\n14/12/2026\nEm planejamento\nMédia\n1 Inspeções\nPlanejamento incompleto\n0 informações pendentes\n15 de 15 informações preenchidas\nContinuar planejamento\nQA Runbox Cliente Dois Ltda\nVaso de pressão OS-09\nOS-2026-0004\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\nQA Runbox Cliente Dois Ltda\nVaso de pressão OS-08\nOS-2026-0003\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\nQA Runbox Cliente Um Ltda\nVaso de pressão OS-03\nOS-2026-0002\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\nQA Runbox Cliente Um Ltda\nVaso de pressão OS-02\nOS-2026-0001\n14/12/2026\nEm andamento\nMédia\n1 Inspeções\nOS-2026-0006\nJORNADA DA OS\nEm planejamento\n29%\nRESPONSÁVEL ATUAL\nTestador RT Prestadora 1\nPRAZO\n30/11/2026\nPRINCIPAL PENDÊNCIA\nNenhuma inspeção ativa\nPRÓXIMA MELHOR AÇÃO\nCompletar planejamento\nPendências para avançar o fluxo\nNenhuma inspeção ativa\nHistórico do ciclo de vida\nCriação → Em planejamento\nCriação\n11/28/26, 7:09 PM\nmarvmms+inspemax-p1@gmail.com · API\nCliente\nQA Runbox Cliente Um Ltda\nIdioma do relatório\nInglês\nSistema de unidades\nSistema métrico\nData Limite\n30/11/2026 21:00\nData Início Prevista\n30/11/2026\nData Término Prevista\n30/11/2026\nTurno\nNoturno\nHospedagem\nNão\nMobilização\nAéreo\nTipo\nPreventiva\nNúmero de Inspeção\n0\nProjeto\n[QA Runbox] OS-16 · Parada geral 2026 – Unidade 3\nResponsável\nResponsável (ID: Testador RT Prestadora 1)\n\nCargo não disponível\n\nStatus\nEm planejamento\nPrioridade\nDescrição\n\n[QA Runbox] OS-16: prestadora abrindo OS para cliente já cadastrado, relatório em inglês, tudo no mesmo dia.\n\nInformações Técnicas\nNúmero do Desenho Isométrico\n\nISO-16-0001-R2\n\nNúmero WPS/EPS\n\nWPS-16/EPS-04\n\nTAG\n\nTAG-16-V101\n\nComponente\n\nVaso de pressão V-101\n\nInspeção (0)\nNova Inspeção\nRDO (0)\nNovo RDO"
+}

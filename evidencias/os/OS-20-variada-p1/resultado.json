@@ -1,0 +1,118 @@
+{
+ "ref": "OS-20",
+ "desc": "P1 → Cliente 2 cadastrado · espaços nas pontas · multilinha · virada de ano · Periódica",
+ "digitado": {
+  "selects": {
+   "Cliente": "/Cliente Dois/",
+   "Idioma": "/Português/",
+   "EPI": "/Botina/,/Protetor/",
+   "Tipo": "/Periódica/",
+   "Turno": "/Integral/",
+   "Hospedagem": "/Sim/",
+   "Mobilização": "/Veículo/",
+   "Prioridade": "/Alta/",
+   "Responsável": "/Um/"
+  },
+  "datas": [
+   "2027-01-01",
+   "2026-12-28",
+   "2027-01-03"
+  ],
+  "textos": {
+   "Nome do projeto": "   [QA Runbox] OS-20 · espaços nas pontas   ",
+   "TAG do equipamento": "  TAG-20  ",
+   "componente": "Linha 20\"-P-1001",
+   "isométrico": "ISO 20 0001",
+   "WPS": "WPS-20",
+   "Descreva os detalhes": "[QA Runbox] OS-20\nItem 1: inspecionar soldas\nItem 2: medir espessura\n\n- marcador\n- outro marcador",
+   "Revise ou complemente": "Linha A\nLinha B"
+  }
+ },
+ "log": [],
+ "erros": [],
+ "invalidos": [],
+ "toast": [
+  "Ordem de serviço criada com sucesso!"
+ ],
+ "post": {
+  "req": "------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"companyId\"\r\n\r\n56a26379-e8c5-4eb5-98cb-d489c899f16e\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"customerId\"\r\n\r\n3800d42b-ac9d-4860-962f-9c38ce6b0ef4\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"targetCustomerAddressId\"\r\n\r\n96dd76f8-8ecc-4826-b311-5f312a419778\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"dueDate\"\r\n\r\n2027-01-01\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"plannedStartDate\"\r\n\r\n2026-12-28\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"plannedEndDate\"\r\n\r\n2027-01-03\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"shift\"\r\n\r\nintegral\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"requireDailyWorkReports\"\r\n\r\nfalse\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"lodging\"\r\n\r\nsim\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"mobilization\"\r\n\r\nveiculo_proprio\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"type\"\r\n\r\nPERIODIC\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"userId\"\r\n\r\nd4aa7a1f-a8f4-43ee-a5b9-5c0e4b92c016\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"priority\"\r\n\r\nHIGH\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"description\"\r\n\r\n[QA Runbox] OS-20\r\nItem 1: inspecionar soldas\r\nItem 2: medir espessura\r\n\r\n- marcador\r\n- outro marcador\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"notes\"\r\n\r\nLinha A\r\nLinha B\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"project\"\r\n\r\n   [QA Runbox] OS-20 · espaços nas pontas   \r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"epi\"\r\n\r\ndatabase.epi.hearingProtection,database.epi.safetyBoots\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"tagId\"\r\n\r\n  TAG-20  \r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"component\"\r\n\r\nLinha 20\"-P-1001\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"isometricDrawingNumber\"\r\n\r\nISO 20 0001\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"wpsEpsNumber\"\r\n\r\nWPS-20\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"userAssignedToId\"\r\n\r\nd4aa7a1f-a8f4-43ee-a5b9-5c0e4b92c016\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"reportLanguage\"\r\n\r\nPT_BR\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"measurementSystem\"\r\n\r\nMETRIC\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB\r\nContent-Disposition: form-data; name=\"providerOperationalContextVersion\"\r\n\r\n2\r\n------WebKitFormBoundaryMAPUGH7xhBNuQAKB--\r\n",
+  "status": 201,
+  "res": {
+   "id": "08953a75-73fc-495b-b43c-3303d0850e6a",
+   "companyId": "56a26379-e8c5-4eb5-98cb-d489c899f16e",
+   "dueDate": "2027-01-01T00:00:00Z",
+   "plannedStartDate": "2026-12-28T00:00:00Z",
+   "plannedEndDate": "2027-01-03T00:00:00Z",
+   "shift": "integral",
+   "requireDailyWorkReports": false,
+   "lodging": "sim",
+   "mobilization": "veiculo_proprio",
+   "component": "Linha 20\"-P-1001",
+   "tagId": "  TAG-20  ",
+   "epi": "database.epi.hearingProtection,database.epi.safetyBoots",
+   "epiOtherDescription": null,
+   "respiratoryMaskModel": null,
+   "status": "PLANNING",
+   "origin": "MANUAL",
+   "type": "PERIODIC",
+   "numberOfInspections": 0,
+   "customerName": "QA Runbox Cliente Dois Ltda",
+   "customerId": "3800d42b-ac9d-4860-962f-9c38ce6b0ef4",
+   "targetCustomerAddressId": "96dd76f8-8ecc-4826-b311-5f312a419778",
+   "customerImageUrl": null,
+   "usersIdsInvolved": [
+    "d4aa7a1f-a8f4-43ee-a5b9-5c0e4b92c016"
+   ],
+   "usersInvolved": [
+    {
+     "id": "d4aa7a1f-a8f4-43ee-a5b9-5c0e4b92c016",
+     "name": "Testador Prestadora Um",
+     "email": "marvmms+inspemax-p1@gmail.com",
+     "userImage": ""
+    }
+   ],
+   "teamsIdsInvolved": [],
+   "teamsInvolved": [],
+   "userId": "d4aa7a1f-a8f4-43ee-a5b9-5c0e4b92c016",
+   "teamId": null,
+   "priority": "HIGH",
+   "reportLanguage": "PT_BR",
+   "measurementSystem": "METRIC",
+   "operationalContextVersion": 1,
+   "operationalContextLockedAtUtc": null,
+   "canChangeOperationalContext": true,
+   "hasMeasurementValues": false,
+   "description": "[QA Runbox] OS-20\r\nItem 1: inspecionar soldas\r\nItem 2: medir espessura\r\n\r\n- marcador\r\n- outro marcador",
+   "notes": "Linha A\r\nLinha B",
+   "project": "   [QA Runbox] OS-20 · espaços nas pontas   ",
+   "isometricDrawingNumber": "ISO 20 0001",
+   "wpsEpsNumber": "WPS-20",
+   "userAssignedToId": "d4aa7a1f-a8f4-43ee-a5b9-5c0e4b92c016",
+   "inspectorId": "d4aa7a1f-a8f4-43ee-a5b9-5c0e4b92c016",
+   "inspectorName": "Testador Prestadora Um",
+   "planning": {
+    "completedFields": 14,
+    "requiredFields": 15,
+    "pendingCount": 1,
+    "progressPercent": 93,
+    "isComplete": false,
+    "pendingFields": [
+     {
+      "code": "dueDate",
+      "translationKey": "planning.fields.dueDate"
+     }
+    ]
+   },
+   "finder": "OS-2026-0007",
+   "files": [],
+   "inspections": [],
+   "rdos": [],
+   "requestOrigin": null,
+   "correctsServiceOrder": null,
+   "correctiveOrders": []
+  }
+ },
+ "numero": "OS-2026-0007",
+ "pdf": "evidencias/pdf/PDFs-das-OS/P1-OS-20_OS-2026-0007.pdf",
+ "tela": "Ir para o conteúdo principal\nDashboard\nFila de OS\nOrdens de Serviço\nTarefas\nCalendário\nClientes\nUsuários\nEquipe\nEquipamentos\nTickets de Suporte\nAuditoria\nConfigurações\n🇧🇷\n16\nTestador Prestadora Um\nNova Ordem\nFiltros e busca\nOrdens de serviços (7)\nQA Runbox Cliente Dois Ltda\n[QA Runbox] OS-20 · espaços nas pontas\nOS-2026-0007\n31/12/2026\nEm planejamento\nAlta\n0 Inspeções\nPlanejamento incompleto\n1 informações pendentes\n14 de 15 informações preenchidas\nContinuar planejamento\nQA Runbox Cliente Um Ltda\n[QA Runbox] OS-16 · Parada geral 2026 – Unidade 3\nOS-2026-0006\n30/11/2026\nEm planejamento\nAlta\n0 Inspeções\nPlanejamento incompleto\n0 informações pendentes\n15 de 15 informações preenchidas\nContinuar planejamento\nQA Runbox Cliente Avulso P1 Ltda\n[QA Runbox] OS-14 · UT · cliente não cadastrado\nOS-2026-0005\n14/12/2026\nEm planejamento\nMédia\n1 Inspeções\nPlanejamento incompleto\n0 informações pendentes\n15 de 15 informações preenchidas\nContinuar planejamento\nQA Runbox Cliente Dois Ltda\nVaso de pressão OS-09\nOS-2026-0004\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\nQA Runbox Cliente Dois Ltda\nVaso de pressão OS-08\nOS-2026-0003\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\nQA Runbox Cliente Um Ltda\nVaso de pressão OS-03\nOS-2026-0002\n14/12/2026\nPlanejada\nMédia\n1 Inspeções\nQA Runbox Cliente Um Ltda\nVaso de pressão OS-02\nOS-2026-0001\n14/12/2026\nEm andamento\nMédia\n1 Inspeções\nOS-2026-0007\nJORNADA DA OS\nEm planejamento\n29%\nRESPONSÁVEL ATUAL\nTestador Prestadora Um\nPRAZO\n31/12/2026\nPRINCIPAL PENDÊNCIA\nPrazo\nPRÓXIMA MELHOR AÇÃO\nCompletar planejamento\nPendências para avançar o fluxo\nPrazo\nNenhuma inspeção ativa\nHistórico do ciclo de vida\nCriação → Em planejamento\nCriação\n11/28/26, 7:13 PM\nmarvmms+inspemax-p1@gmail.com · API\nCliente\nQA Runbox Cliente Dois Ltda\nIdioma do relatório\nPortuguês (Brasil)\nSistema de unidades\nSistema métrico\nData Limite\n31/12/2026 21:00\nData Início Prevista\n27/12/2026\nData Término Prevista\n02/01/2027\nTurno\nIntegral\nHospedagem\nSim\nMobilização\nVeículo próprio\nTipo\nPeriódica\nNúmero de Inspeção\n0\nProjeto\n[QA Runbox] OS-20 · espaços nas pontas\nPlanejamento incompleto\n1 informações pendentes\n14 de 15 informações preenchidas\nPrazo\n\nPara concluir o planejamento, preencha os campos destacados.\n\nContinuar Planejamento\nResponsável\nResponsável (ID: Testador Prestadora Um)\n\nCargo não disponível\n\nStatus\nEm planejamento\nPrioridade\nDescrição\n\n[QA Runbox] OS-20 Item 1: inspecionar soldas Item 2: medir espessura - marcador - outro marcador\n\nInformações Técnicas\nNúmero do Desenho Isométrico\n\nISO 20 0001\n\nNúmero WPS/EPS\n\nWPS-20\n\nTAG\n\nTAG-20\n\nComponente\n\nLinha 20\"-P-1001\n\nInspeção (0)\nNova Inspeção\nRDO (0)\nNovo RDO"
+}

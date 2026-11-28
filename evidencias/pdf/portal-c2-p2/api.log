@@ -1,0 +1,2 @@
+POST 200 https://api-dev.inspemax.com/api/portal/auth/login req={"email":"marvmms+inspemax-c2@gmail.com","password":"***"} res={"mfaRequired":false,"emailCodeSent":false,"initialToken":"***
+POST 200 https://api-dev.inspemax.com/api/portal/providers/b07b8fb0-f4fe-4fc7-bf22-7cb74ca9e6bb/select req={} res=

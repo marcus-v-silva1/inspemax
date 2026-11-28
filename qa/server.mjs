@@ -9,7 +9,7 @@ const DB = path.join(ROOT, 'qa', 'data.json');
 const COLS = ['achados', 'os', 'cenarios', 'contas'];
 const load = () => fs.existsSync(DB) ? JSON.parse(fs.readFileSync(DB, 'utf8')) : Object.fromEntries(COLS.map(c => [c, []]));
 const save = (d) => fs.writeFileSync(DB, JSON.stringify(d, null, 2));
-const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.txt': 'text/plain; charset=utf-8', '.log': 'text/plain; charset=utf-8', '.webm': 'video/webm', '.json': 'application/json', '.js': 'text/javascript' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.txt': 'text/plain; charset=utf-8', '.log': 'text/plain; charset=utf-8', '.webm': 'video/webm', '.json': 'application/json', '.pdf': 'application/pdf', '.js': 'text/javascript' };
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');

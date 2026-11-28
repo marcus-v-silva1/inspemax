@@ -1,0 +1,30 @@
+[
+ {
+  "os": "OS-2026-0003",
+  "baixarPdf": {
+   "desabilitado": true,
+   "dica": "O PDF estará disponível quando o relatório for enviado para análise.",
+   "testid": "portal-inspection-download-0e74c9a7-70ff-4524-b483-66c4a55c7876"
+  },
+  "aprovarEAssinar": {
+   "desabilitado": true,
+   "dica": "A aprovação está disponível somente durante a análise do cliente."
+  },
+  "pdf": null,
+  "aba": null
+ },
+ {
+  "os": "OS-2026-0004",
+  "baixarPdf": {
+   "desabilitado": true,
+   "dica": "O PDF estará disponível quando o relatório for enviado para análise.",
+   "testid": "portal-inspection-download-fd9e5b27-9b03-4174-ab9a-182dbc59cd13"
+  },
+  "aprovarEAssinar": {
+   "desabilitado": true,
+   "dica": "A aprovação está disponível somente durante a análise do cliente."
+  },
+  "pdf": null,
+  "aba": null
+ }
+]

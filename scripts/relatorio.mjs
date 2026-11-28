@@ -12,6 +12,7 @@ const NOTIF = JSON.parse(fs.readFileSync(path.join(ROOT, 'qa/notificacoes.json')
 const I18N = JSON.parse(fs.readFileSync(path.join(ROOT, 'qa/i18n.json'), 'utf8'));
 const KV = JSON.parse(fs.readFileSync(path.join(ROOT, 'qa/chave-valor.json'), 'utf8'));
 const LIM = JSON.parse(fs.readFileSync(path.join(ROOT, 'evidencias/limites/resultado.json'), 'utf8'));
+const PDFS = JSON.parse(fs.readFileSync(path.join(ROOT, 'qa/pdfs.json'), 'utf8'));
 const LIMENV = JSON.parse(fs.readFileSync(path.join(ROOT, 'evidencias/limites/envio/tentativas.json'), 'utf8'));
 const OUT = path.join(ROOT, 'relatorio');
 fs.mkdirSync(OUT, { recursive: true });
@@ -39,7 +40,6 @@ const secao = (n, titulo, lista, completo) => `<section><h2><span>${n}</span> ·
 const tipos = por('tipo');
 const bugs = A.filter(a => a.tipo === 'Bug');
 const sevs = bugs.reduce((m, a) => (m[a.severidade] = (m[a.severidade] || 0) + 1, m), {}); // proposta, seção 7: só bug recebe severidade
-const hoje = new Date().toLocaleDateString('pt-BR');
 const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório final de QA · Inspemax</title>
 <style>
   @page { size: A4; margin: 16mm 14mm; }
@@ -65,15 +65,15 @@ const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><tit
 <div class="capa">
   <div class="kicker">RELATÓRIO FINAL DE QA · INSPEMAX</div>
   <h1>Teste exploratório e operacional</h1>
-  <div>Ambiente de desenvolvimento (app-dev, portal-dev, field-dev) · execução em 17/11/2026 · relatório gerado em ${hoje}. Documento confidencial (Termo de Participação, cláusula 4).</div>
-  <div class="meta"><div><b>SISTEMA</b>Inspemax · app v0.1.320 · portal v0.0.287 · API v0.0.1211</div><div><b>ROTEIRO</b>15 OS · RT, UT e MT · 2 clientes, 2 prestadoras</div><div><b>ACHADOS</b>${A.length} · ${d.cenarios.length} cenários · ${d.contas.length} contas</div></div>
+  <div>Ambiente de desenvolvimento (app-dev, portal-dev, field-dev). Documento confidencial (Termo de Participação, cláusula 4).</div>
+  <div class="meta"><div><b>SISTEMA</b>Inspemax · app v0.1.320 · portal v0.0.287 · API v0.0.1211</div><div><b>ROTEIRO</b>15 OS · RT, UT e MT · + 5 OS de teste de campos · 2 clientes, 2 prestadoras</div><div><b>ACHADOS</b>${A.length} · ${d.cenarios.length} cenários · ${d.contas.length} contas</div></div>
 </div>
 
 <section><h2><span>01</span> · Resumo</h2>
-<p>O cadastro, a ativação das contas, a abertura de solicitações, o aceite pela prestadora, o planejamento e a execução do relatório no app de campo (inclusive sem sinal) funcionam. O isolamento entre empresas se manteve em todos os testes por URL. Porém <b>nenhuma das 15 OS chega à entrega ao cliente</b>: as 10 executáveis param em "Em execução" porque a inspeção não pode receber equipamento, e as 5 de radiografia (RT) não podem nem ser abertas, pois a técnica não está habilitada. A etapa de aprovação pelo Responsável Técnico e a aprovação/encerramento pelo cliente não puderam ser exercidas.</p>
+<p>O cadastro, a ativação das contas, a abertura de solicitações, o aceite pela prestadora, o planejamento e a execução do relatório no app de campo (inclusive sem sinal) funcionam. O isolamento entre empresas se manteve em todos os testes por URL. Porém <b>nenhum dos 15 PDFs de relatório de inspeção pôde ser gerado</b>. Pela API (<code>/lifecycle</code>), as 10 inspeções UT/MT ficam em planejamento: 8 com um único bloqueio, o equipamento (BUG-15), e as 2 abertas pela própria prestadora também com a referência normativa, que não tem campo em nenhuma tela (BUG-31). No portal, o "Baixar PDF" só é liberado quando o relatório é enviado para análise. As 5 de radiografia (RT) não podem nem ser abertas, pois a técnica não está habilitada (BUG-11). O PDF da <i>Ordem de Serviço</i> foi gerado nas 10 OS abertas e conferido campo a campo (seção 15). A etapa de aprovação pelo Responsável Técnico e a aprovação/encerramento pelo cliente não puderam ser exercidas.</p>
 <p><b>Os três problemas mais graves:</b></p>
 <ol class="top">
-  <li><b>BUG-15 (crítica)</b> — não existem tipos de equipamento: a prestadora não cadastra equipamento, a inspeção fica com pendência e nenhuma OS avança para revisão/entrega.</li>
+  <li><b>BUG-15 (crítica)</b> — prestadora criada pelo cadastro público não tem tipos de equipamento (<code>GET /EquipmentType?contractId=…</code> devolve <code>[]</code>) e não há tela para cadastrá-los (são do Backoffice). Sem equipamento, nenhuma inspeção sai do planejamento e nenhum PDF de relatório é gerado. Com um contrato configurado no Backoffice o problema não aparece — por isso não reproduz em contas internas; o passo a passo está no achado.</li>
   <li><b>BUG-23 (crítica)</b> — a recuperação de senha do app deixa o usuário sem acesso: a senha antiga é invalidada na hora e a senha temporária enviada por e-mail não entra, porque não existe a tela de troca obrigatória. Junto com o BUG-24, qualquer pessoa que saiba o e-mail de um usuário consegue tirar o acesso dele.</li>
   <li><b>BUG-12 (alta)</b> — os dados da solicitação mudam de campo no caminho (Ativo vira "Projeto", Área vira "Componente"), contaminando a OS, os títulos das inspeções no app de campo e a coluna "técnica" no portal.</li>
 </ol>
@@ -93,7 +93,7 @@ ${secao('05b', 'Erros de tradução', A.filter(a => a.tipo === 'Tradução'), fa
 ${secao('05c', 'Erros de digitação e textos', A.filter(a => a.tipo === 'Digitação'), false)}
 ${secao('06', 'Melhorias de fluxo', A.filter(a => a.tipo === 'Melhoria'), false)}
 
-<section><h2><span>07</span> · Matriz das 15 OS</h2>
+<section><h2><span>07</span> · Matriz das OS (15 do roteiro + OS-16 a OS-20 de teste de campos)</h2>
 <table class="os"><thead><tr><th>OS</th><th>Origem → destino</th><th>Téc.</th><th>Status final</th><th>Percurso</th><th>Impedimento</th></tr></thead><tbody>
 ${d.os.map(o => `<tr><td><b>${esc(o.id)}</b></td><td>${esc(o.origem)}</td><td>${esc(o.metodo)}</td><td>${esc(o.status)}</td><td>${esc(o.etapas)}</td><td>${esc(o.impedimento)}</td></tr>`).join('')}
 </tbody></table>
@@ -123,9 +123,10 @@ ${d.cenarios.map(c => `<tr><td>${esc(c.id)}</td><td>${esc(c.area)}</td><td>${esc
 </section>
 
 <section><h2><span>09</span> · Próximos passos</h2>
-<p><b>Antes do reteste (Backoffice Inspemax):</b></p>
+<p><b>Antes do reteste (Backoffice Inspemax):</b> nenhum perfil do app ou do portal faz esses cadastros. O maior perfil da prestadora é o Administrador, que as contas de teste já têm, e Configurações é somente leitura (CT-62). O caminho é a Inspemax fazer os itens abaixo em <code>backoffice-dev.inspemax.com</code>, ou nos dar um usuário do Backoffice de dev (SUPER_ADMIN).</p>
 <ol>
-  <li>Cadastrar tipos de equipamento (UT e MT) — destrava BUG-15 e todas as OS.</li>
+  <li>Cadastrar tipos de equipamento (UT e MT) nos contratos <code>03b51a85-77d1-46d7-8c2c-c480e132d91f</code> (Prestadora 1) e <code>302f845b-060a-4408-8e22-c738156e2c65</code> (Prestadora 2) — destrava BUG-15 e 8 das 10 inspeções.</li>
+  <li>Corrigir o BUG-31 (campo de referência normativa na Nova Ordem ou no planejamento) — destrava OS-14 e OS-15.</li>
   <li>Habilitar RT nas prestadoras de teste e cadastrar procedimentos e instruções de trabalho.</li>
   <li>Ajustar o plano das prestadoras de teste para comportar Inspetor e Responsável Técnico.</li>
 </ol>
@@ -145,6 +146,7 @@ ${d.cenarios.map(c => `<tr><td>${esc(c.id)}</td><td>${esc(c.area)}</td><td>${esc
 <table class="cob"><thead><tr><th>Critério</th><th>Situação</th><th>Onde está</th></tr></thead><tbody>
 <tr><td>As 15 OS identificadas, cada uma com o percurso concluído ou o impedimento registrado</td><td><b>Atendido</b>: 10 com percurso até o relatório de campo; 5 com impedimento (RT)</td><td>Seção 07 · painel "Matriz 15 OS"</td></tr>
 <tr><td>Os 15 relatórios técnicos preenchidos pelo app de campo ou com o impedimento documentado com evidência</td><td><b>Atendido</b>: 10 preenchidos e sincronizados no app de campo; 5 impedidos (BUG-11). A entrega ao cliente está bloqueada (BUG-15)</td><td><code>evidencias/field/relatorio-OS-*</code></td></tr>
+<tr><td>Os 15 PDFs de relatório de inspeção gerados e conferidos</td><td><b>Não atendido — bloqueado pelo sistema</b>: 0 de 15. Impedimento documentado com a resposta da API em cada inspeção (BUG-15, BUG-31, BUG-11). Em compensação, o PDF da Ordem de Serviço foi gerado e conferido nas 10 OS abertas</td><td>Seção 15 · <code>evidencias/pdf/</code> · <code>evidencias/reteste-bug15/</code></td></tr>
 <tr><td>Cobertura exploratória registrada, mesmo com o roteiro travado</td><td><b>Atendido</b>, com as lacunas listadas na seção 08</td><td>Seção 08 · ${d.cenarios.length} cenários</td></tr>
 </tbody></table>
 </section>
@@ -186,6 +188,22 @@ ${LIM.map(r => `<tr><td>${esc(r.form)}</td><td>${esc(r.campo)}</td><td>${r.maxle
 ${I18N.linhas.map(l => `<tr><td>${esc(l.sistema)}</td><td>${esc(l.papel)}</td><td>${esc(l.topico)}</td><td>${esc(l.pt)}</td><td>${esc(l.en)}</td><td>${esc(l.es)}</td></tr>`).join('')}
 </tbody></table>
 <p>Evidências: <code>evidencias/i18n/</code> — um print e o texto de cada tela em cada idioma (app-p2, portal-c2, portal-c1op, field-p2-en, field-p2-es) e <code>marcas.json</code> com as linhas em outro idioma.</p>
+</section>
+
+<section><h2><span>15</span> · PDFs das 15 OS: Ordem de Serviço e relatório de inspeção</h2>
+<p>Há dois documentos por OS. O <b>PDF da Ordem de Serviço</b> sai no app da prestadora (OS ⋮ → Imprimir / PDF, <code>GET /api/ServiceOrder/&lt;id&gt;/pdf</code>) em qualquer estágio. O <b>PDF do relatório de inspeção</b> sai no portal do cliente (botão "Baixar PDF" do cartão da inspeção) e só é liberado quando o relatório é enviado para análise; no app, enquanto a inspeção está em planejamento, o menu dela só tem "Cancelar" (a API devolve como única ação <code>CANCEL</code>).</p>
+<p><b>Resultado:</b> PDF da OS ${PDFS.resumo.pdfOsGerados} de ${PDFS.resumo.total}; PDF do relatório ${PDFS.resumo.pdfRelatorioGerados} de ${PDFS.resumo.total}. Reteste do BUG-15 em 28/11 com a resposta da API registrada; a espessura que faltava nas 10 inspeções (falha do nosso script na 1ª rodada, BUG-16) foi preenchida e deixou de bloquear.</p>
+<table class="cob"><thead><tr><th>OS</th><th>Origem → destino</th><th>Téc.</th><th>PDF da OS</th><th>Conferência do PDF da OS</th><th>PDF do relatório</th><th>O que falta (API)</th></tr></thead><tbody>
+${PDFS.linhas.map(l => `<tr><td><b>${esc(l.os)}</b></td><td>${esc(l.origem)}</td><td>${esc(l.metodo)}</td><td>${esc(l.pdfOs)}</td><td>${esc(l.conferencia)}</td><td>${esc(l.pdfRelatorio)}</td><td>${esc(l.bloqueios)}</td></tr>`).join('')}
+</tbody></table>
+<p style="margin-top:8px"><b>Conferência campo a campo do PDF da OS</b> (14 campos × 10 PDFs, <code>evidencias/pdf/comparacao-os.json</code>): cliente, projeto, turno, mobilização, hospedagem, TAG, norma e contrato chegam iguais. As datas do PDF batem com o que foi digitado e com a API; é a tela que mostra um dia a menos (BUG-17). Dois alarmes da comparação automática foram descartados depois de conferidos: o "CONTRATO / PO 200" é o número de contrato que o próprio teste cadastrou, e o idioma Português no lugar do Inglês pedido foi escolhido pelo teste no aceite.</p>
+<p>Evidências: <code>evidencias/pdf/os-p1/</code> e <code>os-p2/</code> (os 10 PDFs, o texto extraído e a tela de cada OS), <code>evidencias/pdf/portal-c*-p*/</code> (botão do relatório no portal, PT e EN), <code>evidencias/reteste-bug15/</code> (respostas da API).</p>
+<h3 style="margin-top:14px">OS-16 a OS-20: teste dos campos da Ordem de Serviço</h3>
+<p>Cinco OS a mais, abertas pela prestadora (Nova Ordem), cada uma com uma combinação de campos que as 15 do roteiro não cobriam. Todas foram criadas e o PDF da OS foi gerado (<code>evidencias/pdf/PDFs-das-OS/</code>, junto com os 10 anteriores). Não têm inspeção: criar uma cai no mesmo bloqueio de equipamento (BUG-15).</p>
+<table class="cob"><thead><tr><th>OS</th><th>Número</th><th>O que testa</th></tr></thead><tbody>
+${d.os.filter(o => /^OS-(1[6-9]|20)$/.test(o.id)).map(o => `<tr><td><b>${esc(o.id)}</b></td><td>${esc(o.status.replace('OS Em planejamento · ', ''))}</td><td>${esc(o.origem)} · ${esc(o.etapas.match(/Nova Ordem ✓ \((.*?)\) ·/)?.[1] || '')}</td></tr>`).join('')}
+</tbody></table>
+<p style="margin-top:8px"><b>Funciona:</b> HTML e <code>&lt;script&gt;</code> digitados saem como texto (sem execução) na tela e no PDF; textos no limite quebram certo no PDF; prazo em dias certo no mesmo dia e na virada de ano. <b>Achados:</b> prioridade deslocada entre formulário, lista e PDF (BUG-35); descrição obrigatória só na API, com aviso em inglês (BUG-36); limites diferentes entre tela e API (BUG-37); chave de tradução crua na máscara (TRA-21); PDF em inglês com textos em português (TRA-22); TAG, componente, isométrico e WPS fora do PDF (INC-41); contato do cliente é usuário da prestadora (INC-42); sem trim e emoji fora do PDF (INC-43). Três envios inválidos foram recusados, sem criar OS (CT-64).</p>
 </section>
 </body></html>`;
 

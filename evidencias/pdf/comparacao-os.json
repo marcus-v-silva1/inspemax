@@ -1,0 +1,982 @@
+[
+ {
+  "ref": "OS-02",
+  "campo": "Cliente",
+  "tela": "QA Runbox Cliente Um Ltda",
+  "pdf": "QA Runbox Cliente Um Ltda",
+  "ok": true
+ },
+ {
+  "ref": "OS-02",
+  "campo": "Projeto",
+  "tela": "Vaso de pressão OS-02",
+  "pdf": "Vaso de pressão OS-02",
+  "ok": true
+ },
+ {
+  "ref": "OS-02",
+  "campo": "Data início prevista",
+  "tela": "17/11/2026",
+  "pdf": "18/11/2026",
+  "ok": false
+ },
+ {
+  "ref": "OS-02",
+  "campo": "Data término prevista",
+  "tela": "17/11/2026",
+  "pdf": "18/11/2026",
+  "ok": false
+ },
+ {
+  "ref": "OS-02",
+  "campo": "Turno",
+  "tela": "Diurno",
+  "pdf": "Diurno",
+  "ok": true
+ },
+ {
+  "ref": "OS-02",
+  "campo": "Mobilização",
+  "tela": "Veículo próprio",
+  "pdf": "Veículo próprio",
+  "ok": true
+ },
+ {
+  "ref": "OS-02",
+  "campo": "Hospedagem",
+  "tela": "Sim",
+  "pdf": "Sim",
+  "ok": true
+ },
+ {
+  "ref": "OS-02",
+  "campo": "Status",
+  "tela": "Em andamento",
+  "pdf": "Em andamento",
+  "ok": true
+ },
+ {
+  "ref": "OS-02",
+  "campo": "Prioridade",
+  "tela": "Média",
+  "pdf": "Normal",
+  "ok": false
+ },
+ {
+  "ref": "OS-02",
+  "campo": "Método END",
+  "tela": "UT",
+  "pdf": "Ultrasound Área",
+  "ok": false
+ },
+ {
+  "ref": "OS-02",
+  "campo": "TAG",
+  "tela": "TAG-OS-02",
+  "pdf": "TAG-OS-02",
+  "ok": true
+ },
+ {
+  "ref": "OS-02",
+  "campo": "Contrato / PO",
+  "tela": "(sem campo de contrato na OS)",
+  "pdf": "ENDEREÇO",
+  "ok": false
+ },
+ {
+  "ref": "OS-02",
+  "campo": "Equipamentos a mobilizar",
+  "tela": "(nenhum equipamento: BUG-15)",
+  "pdf": "[Aparelho UT / projetor Ir-192 / kit LP / kit RX — listar principais]",
+  "ok": false
+ },
+ {
+  "ref": "OS-02",
+  "campo": "Nome do arquivo",
+  "tela": "OS-2026-0001.pdf",
+  "pdf": "OS-OS-2026-0001.pdf",
+  "ok": false
+ },
+ {
+  "ref": "OS-03",
+  "campo": "Cliente",
+  "tela": "QA Runbox Cliente Um Ltda",
+  "pdf": "QA Runbox Cliente Um Ltda",
+  "ok": true
+ },
+ {
+  "ref": "OS-03",
+  "campo": "Projeto",
+  "tela": "Vaso de pressão OS-03",
+  "pdf": "Vaso de pressão OS-03",
+  "ok": true
+ },
+ {
+  "ref": "OS-03",
+  "campo": "Data início prevista",
+  "tela": "17/11/2026",
+  "pdf": "18/11/2026",
+  "ok": false
+ },
+ {
+  "ref": "OS-03",
+  "campo": "Data término prevista",
+  "tela": "17/11/2026",
+  "pdf": "18/11/2026",
+  "ok": false
+ },
+ {
+  "ref": "OS-03",
+  "campo": "Turno",
+  "tela": "Diurno",
+  "pdf": "Diurno",
+  "ok": true
+ },
+ {
+  "ref": "OS-03",
+  "campo": "Mobilização",
+  "tela": "Veículo próprio",
+  "pdf": "Veículo próprio",
+  "ok": true
+ },
+ {
+  "ref": "OS-03",
+  "campo": "Hospedagem",
+  "tela": "Sim",
+  "pdf": "Sim",
+  "ok": true
+ },
+ {
+  "ref": "OS-03",
+  "campo": "Status",
+  "tela": "Planejada",
+  "pdf": "(nenhum)",
+  "ok": false
+ },
+ {
+  "ref": "OS-03",
+  "campo": "Prioridade",
+  "tela": "Média",
+  "pdf": "Normal",
+  "ok": false
+ },
+ {
+  "ref": "OS-03",
+  "campo": "Método END",
+  "tela": "MT",
+  "pdf": "MagneticParticle Área",
+  "ok": false
+ },
+ {
+  "ref": "OS-03",
+  "campo": "TAG",
+  "tela": "TAG-OS-03",
+  "pdf": "TAG-OS-03",
+  "ok": true
+ },
+ {
+  "ref": "OS-03",
+  "campo": "Contrato / PO",
+  "tela": "(sem campo de contrato na OS)",
+  "pdf": "ENDEREÇO",
+  "ok": false
+ },
+ {
+  "ref": "OS-03",
+  "campo": "Equipamentos a mobilizar",
+  "tela": "(nenhum equipamento: BUG-15)",
+  "pdf": "[Aparelho UT / projetor Ir-192 / kit LP / kit RX — listar principais]",
+  "ok": false
+ },
+ {
+  "ref": "OS-03",
+  "campo": "Nome do arquivo",
+  "tela": "OS-2026-0002.pdf",
+  "pdf": "OS-OS-2026-0002.pdf",
+  "ok": false
+ },
+ {
+  "ref": "OS-08",
+  "campo": "Cliente",
+  "tela": "QA Runbox Cliente Dois Ltda",
+  "pdf": "QA Runbox Cliente Dois Ltda",
+  "ok": true
+ },
+ {
+  "ref": "OS-08",
+  "campo": "Projeto",
+  "tela": "Vaso de pressão OS-08",
+  "pdf": "Vaso de pressão OS-08",
+  "ok": true
+ },
+ {
+  "ref": "OS-08",
+  "campo": "Data início prevista",
+  "tela": "17/11/2026",
+  "pdf": "18/11/2026",
+  "ok": false
+ },
+ {
+  "ref": "OS-08",
+  "campo": "Data término prevista",
+  "tela": "17/11/2026",
+  "pdf": "18/11/2026",
+  "ok": false
+ },
+ {
+  "ref": "OS-08",
+  "campo": "Turno",
+  "tela": "Diurno",
+  "pdf": "Diurno",
+  "ok": true
+ },
+ {
+  "ref": "OS-08",
+  "campo": "Mobilização",
+  "tela": "Veículo próprio",
+  "pdf": "Veículo próprio",
+  "ok": true
+ },
+ {
+  "ref": "OS-08",
+  "campo": "Hospedagem",
+  "tela": "Sim",
+  "pdf": "Sim",
+  "ok": true
+ },
+ {
+  "ref": "OS-08",
+  "campo": "Status",
+  "tela": "Planejada",
+  "pdf": "(nenhum)",
+  "ok": false
+ },
+ {
+  "ref": "OS-08",
+  "campo": "Prioridade",
+  "tela": "Média",
+  "pdf": "Normal",
+  "ok": false
+ },
+ {
+  "ref": "OS-08",
+  "campo": "Método END",
+  "tela": "UT",
+  "pdf": "Ultrasound Área",
+  "ok": false
+ },
+ {
+  "ref": "OS-08",
+  "campo": "TAG",
+  "tela": "TAG-OS-08",
+  "pdf": "TAG-OS-08",
+  "ok": true
+ },
+ {
+  "ref": "OS-08",
+  "campo": "Contrato / PO",
+  "tela": "(sem campo de contrato na OS)",
+  "pdf": "ENDEREÇO",
+  "ok": false
+ },
+ {
+  "ref": "OS-08",
+  "campo": "Equipamentos a mobilizar",
+  "tela": "(nenhum equipamento: BUG-15)",
+  "pdf": "[Aparelho UT / projetor Ir-192 / kit LP / kit RX — listar principais]",
+  "ok": false
+ },
+ {
+  "ref": "OS-08",
+  "campo": "Nome do arquivo",
+  "tela": "OS-2026-0003.pdf",
+  "pdf": "OS-OS-2026-0003.pdf",
+  "ok": false
+ },
+ {
+  "ref": "OS-09",
+  "campo": "Cliente",
+  "tela": "QA Runbox Cliente Dois Ltda",
+  "pdf": "QA Runbox Cliente Dois Ltda",
+  "ok": true
+ },
+ {
+  "ref": "OS-09",
+  "campo": "Projeto",
+  "tela": "Vaso de pressão OS-09",
+  "pdf": "Vaso de pressão OS-09",
+  "ok": true
+ },
+ {
+  "ref": "OS-09",
+  "campo": "Data início prevista",
+  "tela": "17/11/2026",
+  "pdf": "18/11/2026",
+  "ok": false
+ },
+ {
+  "ref": "OS-09",
+  "campo": "Data término prevista",
+  "tela": "17/11/2026",
+  "pdf": "18/11/2026",
+  "ok": false
+ },
+ {
+  "ref": "OS-09",
+  "campo": "Turno",
+  "tela": "Diurno",
+  "pdf": "Diurno",
+  "ok": true
+ },
+ {
+  "ref": "OS-09",
+  "campo": "Mobilização",
+  "tela": "Veículo próprio",
+  "pdf": "Veículo próprio",
+  "ok": true
+ },
+ {
+  "ref": "OS-09",
+  "campo": "Hospedagem",
+  "tela": "Sim",
+  "pdf": "Sim",
+  "ok": true
+ },
+ {
+  "ref": "OS-09",
+  "campo": "Status",
+  "tela": "Planejada",
+  "pdf": "(nenhum)",
+  "ok": false
+ },
+ {
+  "ref": "OS-09",
+  "campo": "Prioridade",
+  "tela": "Média",
+  "pdf": "Normal",
+  "ok": false
+ },
+ {
+  "ref": "OS-09",
+  "campo": "Método END",
+  "tela": "MT",
+  "pdf": "MagneticParticle Área",
+  "ok": false
+ },
+ {
+  "ref": "OS-09",
+  "campo": "TAG",
+  "tela": "TAG-OS-09",
+  "pdf": "TAG-OS-09",
+  "ok": true
+ },
+ {
+  "ref": "OS-09",
+  "campo": "Contrato / PO",
+  "tela": "(sem campo de contrato na OS)",
+  "pdf": "ENDEREÇO",
+  "ok": false
+ },
+ {
+  "ref": "OS-09",
+  "campo": "Equipamentos a mobilizar",
+  "tela": "(nenhum equipamento: BUG-15)",
+  "pdf": "[Aparelho UT / projetor Ir-192 / kit LP / kit RX — listar principais]",
+  "ok": false
+ },
+ {
+  "ref": "OS-09",
+  "campo": "Nome do arquivo",
+  "tela": "OS-2026-0004.pdf",
+  "pdf": "OS-OS-2026-0004.pdf",
+  "ok": false
+ },
+ {
+  "ref": "OS-14",
+  "campo": "Cliente",
+  "tela": "QA Runbox Cliente Avulso P1 Ltda",
+  "pdf": "QA Runbox Cliente Avulso P1 Ltda",
+  "ok": true
+ },
+ {
+  "ref": "OS-14",
+  "campo": "Projeto",
+  "tela": "[QA Runbox] OS-14 · UT · cliente não cadastrado",
+  "pdf": "[QA Runbox] OS-14 · UT · cliente não cadastrado",
+  "ok": true
+ },
+ {
+  "ref": "OS-14",
+  "campo": "Data início prevista",
+  "tela": "18/11/2026",
+  "pdf": "19/11/2026",
+  "ok": false
+ },
+ {
+  "ref": "OS-14",
+  "campo": "Data término prevista",
+  "tela": "18/11/2026",
+  "pdf": "19/11/2026",
+  "ok": false
+ },
+ {
+  "ref": "OS-14",
+  "campo": "Turno",
+  "tela": "Diurno",
+  "pdf": "Diurno",
+  "ok": true
+ },
+ {
+  "ref": "OS-14",
+  "campo": "Mobilização",
+  "tela": "Veículo próprio",
+  "pdf": "Veículo próprio",
+  "ok": true
+ },
+ {
+  "ref": "OS-14",
+  "campo": "Hospedagem",
+  "tela": "Sim",
+  "pdf": "Sim",
+  "ok": true
+ },
+ {
+  "ref": "OS-14",
+  "campo": "Status",
+  "tela": "Em planejamento",
+  "pdf": "Aberta",
+  "ok": false
+ },
+ {
+  "ref": "OS-14",
+  "campo": "Prioridade",
+  "tela": "Média",
+  "pdf": "Normal",
+  "ok": false
+ },
+ {
+  "ref": "OS-14",
+  "campo": "Método END",
+  "tela": "OS-14",
+  "pdf": "Ultrasound Tubulação",
+  "ok": false
+ },
+ {
+  "ref": "OS-14",
+  "campo": "TAG",
+  "tela": "TAG-OS-14",
+  "pdf": "TAG-OS-14",
+  "ok": true
+ },
+ {
+  "ref": "OS-14",
+  "campo": "Contrato / PO",
+  "tela": "(sem campo de contrato na OS)",
+  "pdf": "200",
+  "ok": false
+ },
+ {
+  "ref": "OS-14",
+  "campo": "Equipamentos a mobilizar",
+  "tela": "(nenhum equipamento: BUG-15)",
+  "pdf": "[Aparelho UT / projetor Ir-192 / kit LP / kit RX — listar principais]",
+  "ok": false
+ },
+ {
+  "ref": "OS-14",
+  "campo": "Nome do arquivo",
+  "tela": "OS-2026-0005.pdf",
+  "pdf": "OS-OS-2026-0005.pdf",
+  "ok": false
+ },
+ {
+  "ref": "OS-05",
+  "campo": "Cliente",
+  "tela": "QA Runbox Cliente Um Ltda",
+  "pdf": "QA Runbox Cliente Um Ltda",
+  "ok": true
+ },
+ {
+  "ref": "OS-05",
+  "campo": "Projeto",
+  "tela": "Vaso de pressão OS-05",
+  "pdf": "Vaso de pressão OS-05",
+  "ok": true
+ },
+ {
+  "ref": "OS-05",
+  "campo": "Data início prevista",
+  "tela": "17/11/2026",
+  "pdf": "18/11/2026",
+  "ok": false
+ },
+ {
+  "ref": "OS-05",
+  "campo": "Data término prevista",
+  "tela": "17/11/2026",
+  "pdf": "18/11/2026",
+  "ok": false
+ },
+ {
+  "ref": "OS-05",
+  "campo": "Turno",
+  "tela": "Diurno",
+  "pdf": "Diurno",
+  "ok": true
+ },
+ {
+  "ref": "OS-05",
+  "campo": "Mobilização",
+  "tela": "Veículo próprio",
+  "pdf": "Veículo próprio",
+  "ok": true
+ },
+ {
+  "ref": "OS-05",
+  "campo": "Hospedagem",
+  "tela": "Sim",
+  "pdf": "Sim",
+  "ok": true
+ },
+ {
+  "ref": "OS-05",
+  "campo": "Status",
+  "tela": "Planejada",
+  "pdf": "(nenhum)",
+  "ok": false
+ },
+ {
+  "ref": "OS-05",
+  "campo": "Prioridade",
+  "tela": "Média",
+  "pdf": "Normal",
+  "ok": false
+ },
+ {
+  "ref": "OS-05",
+  "campo": "Método END",
+  "tela": "UT",
+  "pdf": "Ultrasound Área",
+  "ok": false
+ },
+ {
+  "ref": "OS-05",
+  "campo": "TAG",
+  "tela": "TAG-OS-05",
+  "pdf": "TAG-OS-05",
+  "ok": true
+ },
+ {
+  "ref": "OS-05",
+  "campo": "Contrato / PO",
+  "tela": "(sem campo de contrato na OS)",
+  "pdf": "ENDEREÇO",
+  "ok": false
+ },
+ {
+  "ref": "OS-05",
+  "campo": "Equipamentos a mobilizar",
+  "tela": "(nenhum equipamento: BUG-15)",
+  "pdf": "[Aparelho UT / projetor Ir-192 / kit LP / kit RX — listar principais]",
+  "ok": false
+ },
+ {
+  "ref": "OS-05",
+  "campo": "Nome do arquivo",
+  "tela": "OS-2026-0001.pdf",
+  "pdf": "OS-OS-2026-0001.pdf",
+  "ok": false
+ },
+ {
+  "ref": "OS-06",
+  "campo": "Cliente",
+  "tela": "QA Runbox Cliente Um Ltda",
+  "pdf": "QA Runbox Cliente Um Ltda",
+  "ok": true
+ },
+ {
+  "ref": "OS-06",
+  "campo": "Projeto",
+  "tela": "Vaso de pressão OS-06",
+  "pdf": "Vaso de pressão OS-06",
+  "ok": true
+ },
+ {
+  "ref": "OS-06",
+  "campo": "Data início prevista",
+  "tela": "17/11/2026",
+  "pdf": "18/11/2026",
+  "ok": false
+ },
+ {
+  "ref": "OS-06",
+  "campo": "Data término prevista",
+  "tela": "17/11/2026",
+  "pdf": "18/11/2026",
+  "ok": false
+ },
+ {
+  "ref": "OS-06",
+  "campo": "Turno",
+  "tela": "Diurno",
+  "pdf": "Diurno",
+  "ok": true
+ },
+ {
+  "ref": "OS-06",
+  "campo": "Mobilização",
+  "tela": "Veículo próprio",
+  "pdf": "Veículo próprio",
+  "ok": true
+ },
+ {
+  "ref": "OS-06",
+  "campo": "Hospedagem",
+  "tela": "Sim",
+  "pdf": "Sim",
+  "ok": true
+ },
+ {
+  "ref": "OS-06",
+  "campo": "Status",
+  "tela": "Planejada",
+  "pdf": "(nenhum)",
+  "ok": false
+ },
+ {
+  "ref": "OS-06",
+  "campo": "Prioridade",
+  "tela": "Média",
+  "pdf": "Normal",
+  "ok": false
+ },
+ {
+  "ref": "OS-06",
+  "campo": "Método END",
+  "tela": "MT",
+  "pdf": "MagneticParticle Área",
+  "ok": false
+ },
+ {
+  "ref": "OS-06",
+  "campo": "TAG",
+  "tela": "TAG-OS-06",
+  "pdf": "TAG-OS-06",
+  "ok": true
+ },
+ {
+  "ref": "OS-06",
+  "campo": "Contrato / PO",
+  "tela": "(sem campo de contrato na OS)",
+  "pdf": "ENDEREÇO",
+  "ok": false
+ },
+ {
+  "ref": "OS-06",
+  "campo": "Equipamentos a mobilizar",
+  "tela": "(nenhum equipamento: BUG-15)",
+  "pdf": "[Aparelho UT / projetor Ir-192 / kit LP / kit RX — listar principais]",
+  "ok": false
+ },
+ {
+  "ref": "OS-06",
+  "campo": "Nome do arquivo",
+  "tela": "OS-2026-0002.pdf",
+  "pdf": "OS-OS-2026-0002.pdf",
+  "ok": false
+ },
+ {
+  "ref": "OS-11",
+  "campo": "Cliente",
+  "tela": "QA Runbox Cliente Dois Ltda",
+  "pdf": "QA Runbox Cliente Dois Ltda",
+  "ok": true
+ },
+ {
+  "ref": "OS-11",
+  "campo": "Projeto",
+  "tela": "Vaso de pressão OS-11",
+  "pdf": "Vaso de pressão OS-11",
+  "ok": true
+ },
+ {
+  "ref": "OS-11",
+  "campo": "Data início prevista",
+  "tela": "17/11/2026",
+  "pdf": "18/11/2026",
+  "ok": false
+ },
+ {
+  "ref": "OS-11",
+  "campo": "Data término prevista",
+  "tela": "17/11/2026",
+  "pdf": "18/11/2026",
+  "ok": false
+ },
+ {
+  "ref": "OS-11",
+  "campo": "Turno",
+  "tela": "Diurno",
+  "pdf": "Diurno",
+  "ok": true
+ },
+ {
+  "ref": "OS-11",
+  "campo": "Mobilização",
+  "tela": "Veículo próprio",
+  "pdf": "Veículo próprio",
+  "ok": true
+ },
+ {
+  "ref": "OS-11",
+  "campo": "Hospedagem",
+  "tela": "Sim",
+  "pdf": "Sim",
+  "ok": true
+ },
+ {
+  "ref": "OS-11",
+  "campo": "Status",
+  "tela": "Planejada",
+  "pdf": "(nenhum)",
+  "ok": false
+ },
+ {
+  "ref": "OS-11",
+  "campo": "Prioridade",
+  "tela": "Média",
+  "pdf": "Normal",
+  "ok": false
+ },
+ {
+  "ref": "OS-11",
+  "campo": "Método END",
+  "tela": "UT",
+  "pdf": "Ultrasound Área",
+  "ok": false
+ },
+ {
+  "ref": "OS-11",
+  "campo": "TAG",
+  "tela": "TAG-OS-11",
+  "pdf": "TAG-OS-11",
+  "ok": true
+ },
+ {
+  "ref": "OS-11",
+  "campo": "Contrato / PO",
+  "tela": "(sem campo de contrato na OS)",
+  "pdf": "ENDEREÇO",
+  "ok": false
+ },
+ {
+  "ref": "OS-11",
+  "campo": "Equipamentos a mobilizar",
+  "tela": "(nenhum equipamento: BUG-15)",
+  "pdf": "[Aparelho UT / projetor Ir-192 / kit LP / kit RX — listar principais]",
+  "ok": false
+ },
+ {
+  "ref": "OS-11",
+  "campo": "Nome do arquivo",
+  "tela": "OS-2026-0003.pdf",
+  "pdf": "OS-OS-2026-0003.pdf",
+  "ok": false
+ },
+ {
+  "ref": "OS-12",
+  "campo": "Cliente",
+  "tela": "QA Runbox Cliente Dois Ltda",
+  "pdf": "QA Runbox Cliente Dois Ltda",
+  "ok": true
+ },
+ {
+  "ref": "OS-12",
+  "campo": "Projeto",
+  "tela": "Vaso de pressão OS-12",
+  "pdf": "Vaso de pressão OS-12",
+  "ok": true
+ },
+ {
+  "ref": "OS-12",
+  "campo": "Data início prevista",
+  "tela": "17/11/2026",
+  "pdf": "18/11/2026",
+  "ok": false
+ },
+ {
+  "ref": "OS-12",
+  "campo": "Data término prevista",
+  "tela": "17/11/2026",
+  "pdf": "18/11/2026",
+  "ok": false
+ },
+ {
+  "ref": "OS-12",
+  "campo": "Turno",
+  "tela": "Diurno",
+  "pdf": "Diurno",
+  "ok": true
+ },
+ {
+  "ref": "OS-12",
+  "campo": "Mobilização",
+  "tela": "Veículo próprio",
+  "pdf": "Veículo próprio",
+  "ok": true
+ },
+ {
+  "ref": "OS-12",
+  "campo": "Hospedagem",
+  "tela": "Sim",
+  "pdf": "Sim",
+  "ok": true
+ },
+ {
+  "ref": "OS-12",
+  "campo": "Status",
+  "tela": "Planejada",
+  "pdf": "(nenhum)",
+  "ok": false
+ },
+ {
+  "ref": "OS-12",
+  "campo": "Prioridade",
+  "tela": "Média",
+  "pdf": "Normal",
+  "ok": false
+ },
+ {
+  "ref": "OS-12",
+  "campo": "Método END",
+  "tela": "MT",
+  "pdf": "MagneticParticle Área",
+  "ok": false
+ },
+ {
+  "ref": "OS-12",
+  "campo": "TAG",
+  "tela": "TAG-OS-12",
+  "pdf": "TAG-OS-12",
+  "ok": true
+ },
+ {
+  "ref": "OS-12",
+  "campo": "Contrato / PO",
+  "tela": "(sem campo de contrato na OS)",
+  "pdf": "ENDEREÇO",
+  "ok": false
+ },
+ {
+  "ref": "OS-12",
+  "campo": "Equipamentos a mobilizar",
+  "tela": "(nenhum equipamento: BUG-15)",
+  "pdf": "[Aparelho UT / projetor Ir-192 / kit LP / kit RX — listar principais]",
+  "ok": false
+ },
+ {
+  "ref": "OS-12",
+  "campo": "Nome do arquivo",
+  "tela": "OS-2026-0004.pdf",
+  "pdf": "OS-OS-2026-0004.pdf",
+  "ok": false
+ },
+ {
+  "ref": "OS-15",
+  "campo": "Cliente",
+  "tela": "QA Runbox Cliente Avulso P2 Ltda",
+  "pdf": "QA Runbox Cliente Avulso P2 Ltda",
+  "ok": true
+ },
+ {
+  "ref": "OS-15",
+  "campo": "Projeto",
+  "tela": "[QA Runbox] OS-15 · MT · cliente não cadastrado",
+  "pdf": "[QA Runbox] OS-15 · MT · cliente não cadastrado",
+  "ok": true
+ },
+ {
+  "ref": "OS-15",
+  "campo": "Data início prevista",
+  "tela": "18/11/2026",
+  "pdf": "19/11/2026",
+  "ok": false
+ },
+ {
+  "ref": "OS-15",
+  "campo": "Data término prevista",
+  "tela": "18/11/2026",
+  "pdf": "19/11/2026",
+  "ok": false
+ },
+ {
+  "ref": "OS-15",
+  "campo": "Turno",
+  "tela": "Diurno",
+  "pdf": "Diurno",
+  "ok": true
+ },
+ {
+  "ref": "OS-15",
+  "campo": "Mobilização",
+  "tela": "Veículo próprio",
+  "pdf": "Veículo próprio",
+  "ok": true
+ },
+ {
+  "ref": "OS-15",
+  "campo": "Hospedagem",
+  "tela": "Sim",
+  "pdf": "Sim",
+  "ok": true
+ },
+ {
+  "ref": "OS-15",
+  "campo": "Status",
+  "tela": "Em planejamento",
+  "pdf": "Aberta",
+  "ok": false
+ },
+ {
+  "ref": "OS-15",
+  "campo": "Prioridade",
+  "tela": "Média",
+  "pdf": "Normal",
+  "ok": false
+ },
+ {
+  "ref": "OS-15",
+  "campo": "Método END",
+  "tela": "OS-15",
+  "pdf": "MagneticParticle Tubulação",
+  "ok": false
+ },
+ {
+  "ref": "OS-15",
+  "campo": "TAG",
+  "tela": "TAG-OS-15",
+  "pdf": "TAG-OS-15",
+  "ok": true
+ },
+ {
+  "ref": "OS-15",
+  "campo": "Contrato / PO",
+  "tela": "(sem campo de contrato na OS)",
+  "pdf": "200",
+  "ok": false
+ },
+ {
+  "ref": "OS-15",
+  "campo": "Equipamentos a mobilizar",
+  "tela": "(nenhum equipamento: BUG-15)",
+  "pdf": "[Aparelho UT / projetor Ir-192 / kit LP / kit RX — listar principais]",
+  "ok": false
+ },
+ {
+  "ref": "OS-15",
+  "campo": "Nome do arquivo",
+  "tela": "OS-2026-0005.pdf",
+  "pdf": "OS-OS-2026-0005.pdf",
+  "ok": false
+ }
+]

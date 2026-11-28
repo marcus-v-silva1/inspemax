@@ -1,0 +1,57 @@
+{
+ "ref": "NEG-limites",
+ "desc": "Acima dos limites: projeto 252, TAG 120, descrição 3000",
+ "digitado": {
+  "selects": {
+   "Cliente": "/Avulso/",
+   "Idioma": "/Português/",
+   "EPI": "/Capacete/",
+   "Tipo": "/Preventiva/",
+   "Turno": "/Diurno/",
+   "Hospedagem": "/Não/",
+   "Mobilização": "/Veículo/",
+   "Prioridade": "/Normal/",
+   "Responsável": "/Um/"
+  },
+  "datas": [
+   "2026-12-31",
+   "2026-12-30",
+   "2026-12-31"
+  ],
+  "textos": {
+   "Nome do projeto": "[QA Runbox] NEG limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limit",
+   "TAG do equipamento": "TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG ",
+   "Descreva os detalhes": "Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição "
+  }
+ },
+ "log": [],
+ "erros": [],
+ "invalidos": [],
+ "toast": [
+  "O TAG/ID não pode ultrapassar 100 caracteres.",
+  "Erro ao criar ordem de serviço. Tente novamente."
+ ],
+ "post": {
+  "req": "------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"companyId\"\r\n\r\n56a26379-e8c5-4eb5-98cb-d489c899f16e\r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"customerId\"\r\n\r\n8cef9ec2-084c-4af1-8e55-d4e21825d6ea\r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"targetCustomerAddressId\"\r\n\r\ncb9a8f27-a8d8-4c8d-b4df-5e8f5686f057\r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"dueDate\"\r\n\r\n2026-12-31\r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"plannedStartDate\"\r\n\r\n2026-12-30\r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"plannedEndDate\"\r\n\r\n2026-12-31\r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"shift\"\r\n\r\ndiurno\r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"requireDailyWorkReports\"\r\n\r\nfalse\r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"lodging\"\r\n\r\nnao\r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"mobilization\"\r\n\r\nveiculo_proprio\r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"type\"\r\n\r\nPREVENTIVE\r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"userId\"\r\n\r\nd4aa7a1f-a8f4-43ee-a5b9-5c0e4b92c016\r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"priority\"\r\n\r\nNORMAL\r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"description\"\r\n\r\nDescrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição Descrição \r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"project\"\r\n\r\n[QA Runbox] NEG limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limite limit\r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"epi\"\r\n\r\ndatabase.epi.safetyHelmet\r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"tagId\"\r\n\r\nTAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG TAG \r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"userAssignedToId\"\r\n\r\nd4aa7a1f-a8f4-43ee-a5b9-5c0e4b92c016\r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"reportLanguage\"\r\n\r\nPT_BR\r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"measurementSystem\"\r\n\r\nMETRIC\r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o\r\nContent-Disposition: form-data; name=\"providerOperationalContextVersion\"\r\n\r\n2\r\n------WebKitFormBoundaryEAkQ8rLji6Ah5M7o--\r\n",
+  "status": 400,
+  "res": {
+   "type": "https://httpstatuses.com/400",
+   "title": "Invalid request",
+   "status": 400,
+   "instance": "/api/ServiceOrder",
+   "errors": {
+    "TagId": [
+     "O TAG/ID não pode ultrapassar 100 caracteres."
+    ],
+    "Project": [
+     "O nome do projeto não pode ultrapassar 200 caracteres."
+    ],
+    "Description": [
+     "A descrição não pode ultrapassar 2000 caracteres."
+    ]
+   },
+   "traceId": "b031e1ccffbd4457947843ba855d58b0"
+  }
+ },
+ "pdf": null
+}

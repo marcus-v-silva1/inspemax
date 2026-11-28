@@ -1,0 +1,13 @@
+POST 200 https://api-dev.inspemax.com/Auth/login req={"email":"marvmms+inspemax-p1@gmail.com","password":"***"} res={"tokens":{"token":"***
+POST 201 https://api-dev.inspemax.com/api/ServiceOrder req=------WebKitFormBoundaryMAPUGH7xhBNuQAKB
+Content-Disposition: form-data; name="companyId"
+
+56a26379-e8c5-4eb5-98cb-d489c899f16e
+------WebKitFormBoundaryMAPUGH7xhBNuQAKB
+Content-Disposition: form-data; name="customerId"
+
+3800d42b-ac9d-4860-962f-9c38ce6b0ef4
+------WebKitFormBoundaryMAPUGH7xhBNuQAKB
+Content-Disposition: form-data; name="targetCustomerAddressId"
+
+96dd76f8-8ecc-4826-b311-5f3 res={"id":"08953a75-73fc-495b-b43c-3303d0850e6a","companyId":"56a26379-e8c5-4eb5-98cb-d489c899f16e","dueDate":"2027-01-01T00:00:00Z","plannedStartDate":"2026-12-28T00:00:00Z","plannedEndDate":"2027-01-03T00:00:00Z","shift":"integral","requireDailyWorkReports":false,"lodging":"sim","mobilization":"veiculo_proprio","component":"Linha 20\"-P-1001","tagId":"  TAG-20  ","epi":"database.epi.hearingProtectio

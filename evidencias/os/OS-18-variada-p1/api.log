@@ -1,0 +1,40 @@
+POST 200 https://api-dev.inspemax.com/Auth/login req={"email":"marvmms+inspemax-p1@gmail.com","password":"***"} res={"tokens":{"token":"***
+POST 200 https://api-dev.inspemax.com/Auth/login req={"email":"marvmms+inspemax-p1@gmail.com","password":"***"} res={"tokens":{"token":"***
+POST 400 https://api-dev.inspemax.com/api/ServiceOrder req=------WebKitFormBoundaryVoApGgBv3MYSU9Du
+Content-Disposition: form-data; name="companyId"
+
+56a26379-e8c5-4eb5-98cb-d489c899f16e
+------WebKitFormBoundaryVoApGgBv3MYSU9Du
+Content-Disposition: form-data; name="customerId"
+
+8cef9ec2-084c-4af1-8e55-d4e21825d6ea
+------WebKitFormBoundaryVoApGgBv3MYSU9Du
+Content-Disposition: form-data; name="targetCustomerAddressId"
+
+cb9a8f27-a8d8-4c8d-b4df-5e8 res={"type":"https://httpstatuses.com/400","title":"Invalid request","status":400,"instance":"/api/ServiceOrder","errors":{"TagId":["O TAG/ID não pode ultrapassar 100 caracteres."],"Project":["O nome do projeto não pode ultrapassar 200 caracteres."],"Description":["A descrição não pode ultrapassar 2000 caracteres."]},"traceId":"4f1dc1d7874d4ad2a59d66a7cc8cc3b8"}
+POST 200 https://api-dev.inspemax.com/Auth/login req={"email":"marvmms+inspemax-p1@gmail.com","password":"***"} res={"tokens":{"token":"***
+POST 400 https://api-dev.inspemax.com/api/ServiceOrder req=------WebKitFormBoundaryAdLz9b9J9P9mB9Ln
+Content-Disposition: form-data; name="companyId"
+
+56a26379-e8c5-4eb5-98cb-d489c899f16e
+------WebKitFormBoundaryAdLz9b9J9P9mB9Ln
+Content-Disposition: form-data; name="customerId"
+
+8cef9ec2-084c-4af1-8e55-d4e21825d6ea
+------WebKitFormBoundaryAdLz9b9J9P9mB9Ln
+Content-Disposition: form-data; name="targetCustomerAddressId"
+
+cb9a8f27-a8d8-4c8d-b4df-5e8 res={"type":"https://httpstatuses.com/400","title":"Invalid request","status":400,"instance":"/api/ServiceOrder","errors":{"Project":["O nome do projeto não pode ultrapassar 200 caracteres."],"Description":["A descrição não pode ultrapassar 2000 caracteres."]},"traceId":"c8a220a25d344b519ba53ef659a2b92d"}
+POST 200 https://api-dev.inspemax.com/Auth/login req={"email":"marvmms+inspemax-p1@gmail.com","password":"***"} res={"tokens":{"token":"***
+POST 201 https://api-dev.inspemax.com/api/ServiceOrder req=------WebKitFormBoundaryBcyWSbXzHxDSiOrF
+Content-Disposition: form-data; name="companyId"
+
+56a26379-e8c5-4eb5-98cb-d489c899f16e
+------WebKitFormBoundaryBcyWSbXzHxDSiOrF
+Content-Disposition: form-data; name="customerId"
+
+8cef9ec2-084c-4af1-8e55-d4e21825d6ea
+------WebKitFormBoundaryBcyWSbXzHxDSiOrF
+Content-Disposition: form-data; name="targetCustomerAddressId"
+
+cb9a8f27-a8d8-4c8d-b4df-5e8 res={"id":"96267e88-bffb-4000-ba5a-8980d4ede0d9","companyId":"56a26379-e8c5-4eb5-98cb-d489c899f16e","dueDate":"2027-01-29T00:00:00Z","plannedStartDate":"2027-01-04T00:00:00Z","plannedEndDate":"2027-01-29T00:00:00Z","shift":"diurno","requireDailyWorkReports":false,"lodging":"nao","mobilization":"cliente_fornece","component":"Componente longo Componente longo Componente longo Componente longo Componente

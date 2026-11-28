@@ -1,0 +1,19 @@
+{
+  "url": "https://portal-dev.inspemax.com/os",
+  "texto": "Skip to content\nCUSTOMER PORTAL\n☰\nQR\nQA Runbox Cliente Um Ltda\nTC\nTestador Cliente Um\nCustomer administrator\nMAIN\nDashboard\nRequest work order\n+\nMy requests\nMy work orders\n1\nNotifications\nADMINISTRATION\nMy company\nUsers\nAudit\nUnits / Plants\nProviders\nDOCUMENTS\nReports & Daily reports\nSUPPORT\nChange password\nSupport tickets\nv0.0.287 · build 286\nMy work orders\n🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español\nQA Runbox Prestadora Um Ltda\nTC\nTestador Cliente Um\nmarvmms+inspemax-c1@gmail.com\nSign out\nNew work order\nOPERATIONS AND TRACKING\nMy work orders\n\nTrack the planning, execution, and results of your work orders.\n\nRefresh\nIn progress\n1\nCompleted\n0\nPlanned\n1\nTotal work orders\n2\nAll\n2\nPending/planned\n1\nIn progress\n1\nCompleted\n0\n2 work order(s) found\nWORK ORDER\nWO-2026-0002\nPlanned\nTAG-OS-03\nVaso de pressão OS-03\nUnit\nPlanta QA Cliente 1\nTechniques\nÁrea de testes QA\nPlanned start\n2026-11-18T00:00:00Z\nView details\nWORK ORDER\nWO-2026-0001\nIn progress\nTAG-OS-02\nVaso de pressão OS-02\nUnit\nPlanta QA Cliente 1\nTechniques\nÁrea de testes QA\nPlanned start\n2026-11-18T00:00:00Z\nView details\nWORK ORDER\nWO-2026-0002\nRequest SOL-2026-0002\n✕\nASSET\nTAG-OS-03\nVaso de pressão OS-03\nREPORT LANGUAGE\nPortuguese (Brazil)\nMEASUREMENT SYSTEM\nMetric system\nSTATUS\nPlanned\nUNIT\nPlanta QA Cliente 1\nOperational time zone: Planta QA Cliente 1\nTECHNIQUES\nRESPONSIBLE\nTestador Prestadora Um\nTEAM\n—\nPLANNED START\n2026-11-18T00:00:00Z\nPLANNED END\n2026-11-18T00:00:00Z\nWORK-ORDER JOURNEY\nReady to execute\n43%\nCURRENT OWNER\nTestador Prestadora Um\nDUE DATE\n2026-12-15T00:00:00Z\nMAIN PENDING ITEM\nNo pending items at this stage\nNEXT BEST ACTION\nWait for provider\nINSPECTIONS\nÁrea de testes QA (MagneticParticle)\nInspector: Testador Prestadora Um\nPlanning\nResult: Conforming\nClose",
+  "campos": [
+    {
+      "type": "select-one",
+      "label": "🇧🇷 Português\n🇺🇸 English\n🇪🇸 Español",
+      "required": false
+    },
+    {
+      "type": "search",
+      "label": "Search work order, asset or unit...",
+      "placeholder": "Search work order, asset or unit...",
+      "required": false,
+      "maxlength": -1
+    }
+  ],
+  "erros": []
+}

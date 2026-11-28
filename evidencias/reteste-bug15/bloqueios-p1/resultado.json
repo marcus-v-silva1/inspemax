@@ -1,0 +1,83 @@
+[
+ {
+  "ref": "OS-02",
+  "os": "OS-2026-0001",
+  "osStatus": "IN_PROGRESS",
+  "osBloqueios": [
+   "INSPECTION_NOT_FINAL:INS-2026-0001-1"
+  ],
+  "inspecao": "PLANNING",
+  "completude": "14/15",
+  "bloqueios": [
+   "providerEquipment"
+  ],
+  "acoes": [
+   "CANCEL"
+  ]
+ },
+ {
+  "ref": "OS-03",
+  "os": "OS-2026-0002",
+  "osStatus": "PLANNED",
+  "osBloqueios": [
+   "INSPECTION_NOT_FINAL:INS-2026-0002-1"
+  ],
+  "inspecao": "PLANNING",
+  "completude": "14/15",
+  "bloqueios": [
+   "providerEquipment"
+  ],
+  "acoes": [
+   "CANCEL"
+  ]
+ },
+ {
+  "ref": "OS-08",
+  "os": "OS-2026-0003",
+  "osStatus": "PLANNED",
+  "osBloqueios": [
+   "INSPECTION_NOT_FINAL:INS-2026-0003-1"
+  ],
+  "inspecao": "PLANNING",
+  "completude": "14/15",
+  "bloqueios": [
+   "providerEquipment"
+  ],
+  "acoes": [
+   "CANCEL"
+  ]
+ },
+ {
+  "ref": "OS-09",
+  "os": "OS-2026-0004",
+  "osStatus": "PLANNED",
+  "osBloqueios": [
+   "INSPECTION_NOT_FINAL:INS-2026-0004-1"
+  ],
+  "inspecao": "PLANNING",
+  "completude": "14/15",
+  "bloqueios": [
+   "providerEquipment"
+  ],
+  "acoes": [
+   "CANCEL"
+  ]
+ },
+ {
+  "ref": "OS-14",
+  "os": "OS-2026-0005",
+  "osStatus": "PLANNING",
+  "osBloqueios": [
+   "INSPECTION_NOT_FINAL:INS-2026-0005-1"
+  ],
+  "inspecao": "PLANNING",
+  "completude": "13/15",
+  "bloqueios": [
+   "standardReference",
+   "providerEquipment"
+  ],
+  "acoes": [
+   "CANCEL"
+  ]
+ }
+]
